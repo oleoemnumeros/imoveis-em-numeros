@@ -1,0 +1,23 @@
+[
+ {
+  "url": "https://www.tjmg.jus.br/portal-tjmg/processos/custas-emolumentos/tabela-de-custas-e-emolumentos.htm",
+  "status": 403,
+  "tamanho": 520,
+  "texto": "semente"
+ },
+ {
+  "url": "https://www.tjmg.jus.br/portal-tjmg/informes/tabela-de-custas-e-de-emolumentos-2026.htm",
+  "status": 403,
+  "tamanho": 520,
+  "texto": "semente"
+ },
+ {
+  "url": "https://www8.tjmg.jus.br/institucional/at/pdf/cpo86642025.pdf",
+  "final": "https://www8.tjmg.jus.br/institucional/at/pdf/cpo86642025.pdf",
+  "arquivo": "1aac0827_cpo86642025.pdf",
+  "tipo": "application/pdf",
+  "tamanho": 463939,
+  "texto": "semente",
+  "nivel": 0
+ }
+]
