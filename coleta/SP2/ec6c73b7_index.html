@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="pt-BR" style="scroll-behavior: smooth;">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Primeiro Registro de Imóveis de Campinas</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;800&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        .font-title { font-family: 'Inter', sans-serif; font-weight: 800; }
+        .card-hover { transition: transform 0.3s ease, box-shadow 0.3s ease; }
+        .card-hover:hover { transform: translateY(-5px); box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05); }
+        .animate-fade-in { animation: fadeIn 0.8s ease-in; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+        /* Custom Colors */
+        .brand-green-900 { color: #134e4a; }
+        .bg-brand-green-900 { background-color: #134e4a; }
+        .brand-green-700 { color: #0f766e; }
+        .border-brand-green-700 { border-color: #0f766e; }
+        .hover\:brand-green-700:hover { color: #0f766e; }
+        .text-teal-900 { color: #134e4a; }
+        .hover\:text-teal-900:hover { color: #134e4a; }
+        .bg-teal-600 { background-color: #0d9488; }
+        .hover\:bg-teal-700:hover { background-color: #0f766e; }
+        .hover\:bg-brand-green-700:hover { background-color: #0f766e; }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Header/Navigation -->
+    <header class="bg-white shadow-md fixed w-full top-0 z-50">
+        <nav class="container mx-auto px-6 py-2">
+            <div class="flex justify-between items-center">
+                <a href="#inicio" class="flex items-center space-x-4">
+                    <img src="logo.png" alt="Logo do Primeiro Registro de Imóveis de Campinas" class="h-14 w-14">
+                    <div>
+                        <h1 class="text-2xl font-bold brand-green-900">Primeiro Registro de Imóveis de Campinas</h1>
+                    </div>
+                </a>
+                <div class="hidden md:flex space-x-6">
+                    <a href="#inicio" class="text-gray-700 hover:brand-green-700 font-medium transition">Início</a>
+                    <a href="#servicos" class="text-gray-700 hover:brand-green-700 font-medium transition">Serviços</a>
+                    <a href="#localizacao" class="text-gray-700 hover:brand-green-700 font-medium transition">Localização</a>
+                    <a href="#duvidas" class="text-gray-700 hover:brand-green-700 font-medium transition">Dúvidas</a>
+                    <a href="#politica-privacidade" class="text-gray-700 hover:brand-green-700 font-medium transition">LGPD</a>
+                    <a href="#contato" class="text-gray-700 hover:brand-green-700 font-medium transition">Contato</a>
+                </div>
+                <div class="md:hidden">
+                    <button id="mobile-menu-btn" class="text-gray-700 hover:brand-green-700 focus:outline-none"><i class="fas fa-bars text-xl"></i></button>
+                </div>
+            </div>
+            <div id="mobile-menu" class="md:hidden hidden mt-4 pb-4">
+                <a href="#inicio" class="block py-2 text-gray-700 hover:brand-green-700">Início</a>
+                <a href="#servicos" class="block py-2 text-gray-700 hover:brand-green-700">Serviços</a>
+                <a href="#localizacao" class="block py-2 text-gray-700 hover:brand-green-700">Localização</a>
+                <a href="#duvidas" class="block py-2 text-gray-700 hover:brand-green-700">Dúvidas Frequentes</a>
+                <a href="#politica-privacidade" class="block py-2 text-gray-700 hover:brand-green-700">Política de Privacidade</a>
+                <a href="#contato" class="block py-2 text-gray-700 hover:brand-green-700">Contato</a>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="inicio" class="bg-brand-green-900 text-white pt-32 pb-20">
+        <div class="container mx-auto px-6 text-center animate-fade-in">
+            <h1 class="text-4xl lg:text-5xl font-bold mb-6 font-title">Bem-vindo ao Primeiro Registro de Imóveis de Campinas</h1>
+            <p class="text-lg mb-8 text-teal-100 max-w-3xl mx-auto">Aqui você poderá acompanhar o andamento do seu pedido de registro ou de certidão, fazer seu pedido de certidão, encontrar modelos de requerimento e obter diversas outras informações sobre nossos serviços.</p>
+            <div class="flex flex-col sm:flex-row space-y-4 sm:space-y-0 sm:space-x-4 justify-center">
+                <a href="https://ridigital.org.br/servicos/actitulo/frmAcompanhamentoTitulo.aspx#Acompanhamento" class="bg-teal-600 text-white px-8 py-3 rounded-md font-semibold hover:bg-teal-700 transition text-center"><i class="fas fa-search mr-2"></i>Acompanhar Pedido</a>
+                <a href="https://ridigital.org.br/CertidaoDigital/frmPedidosCertidao.aspx" class="bg-teal-600 text-white px-8 py-3 rounded-md font-semibold hover:bg-teal-700 transition text-center"><i class="fas fa-file-alt mr-2"></i>Pedir Certidão</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="servicos" class="py-20 bg-white">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16"><h2 class="text-4xl font-bold text-gray-800 mb-4 font-title">Nossos Serviços</h2><p class="text-xl text-gray-600 max-w-3xl mx-auto">Acesse nossos principais serviços de forma rápida e segura.</p></div>
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="bg-gray-50 rounded-lg shadow-lg p-8 card-hover"><div class="brand-green-700 text-4xl mb-4"><i class="fas fa-tasks"></i></div><h3 class="text-xl font-semibold mb-3 text-gray-800">Consultas de Andamentos</h3><p class="text-gray-600 mb-4">Para consultar o andamento de títulos, utilize o portal RIdigital. O código para acesso está no seu protocolo de atendimento.</p><a href="https://ridigital.org.br/servicos/actitulo/frmAcompanhamentoTitulo.aspx#Acompanhamento" class="font-semibold brand-green-700 hover:brand-green-900">Acessar Consulta &rarr;</a></div>
+                <div class="bg-gray-50 rounded-lg shadow-lg p-8 card-hover"><div class="brand-green-700 text-4xl mb-4"><i class="fas fa-file-signature"></i></div><h3 class="text-xl font-semibold mb-3 text-gray-800">Pedidos de Certidões</h3><p class="text-gray-600 mb-4">Pedidos de certidões de matrícula e transcrição podem ser feitos eletronicamente através do portal Registradores ONR ou pessoalmente no cartório.</p><a href="https://ridigital.org.br/CertidaoDigital/frmPedidosCertidao.aspx?from=menu&digital=1" class="font-semibold brand-green-700 hover:brand-green-900">Solicitar Certidão Digital &rarr;</a></div>
+                <div class="bg-gray-50 rounded-lg shadow-lg p-8 card-hover"><div class="brand-green-700 text-4xl mb-4"><i class="fas fa-folder-open"></i></div><h3 class="text-xl font-semibold mb-3 text-gray-800">Modelos de Requerimentos</h3><p class="text-gray-600 mb-4">Encontre modelos padronizados de requerimentos para os mais diversos atos registrais no portal RIdigital.</p><a href="https://ridigital.org.br/Servicos/frmRequerimentos.aspx" class="font-semibold brand-green-700 hover:brand-green-900">Ver Modelos &rarr;</a></div>
+            </div>
+            <div class="text-center mt-16"><h2 class="text-3xl font-bold text-gray-800 mb-4 font-title">Tabela de Emolumentos</h2><p id="tabela-emolumentos" class="text-lg text-gray-600 mb-4">Valores baseados na Lei Estadual n° 11.331, de 26 de dezembro de 2002.</p><a href="https://arisp.com.br/#cartorio" class="brand-green-700 font-semibold border-2 border-brand-green-700 rounded-full px-6 py-2 transition hover:bg-brand-green-700 hover:text-white">Consultar Tabela de Custas e Emolumentos</a></div>
+        </div>
+    </section>
+
+    <!-- Localização Section -->
+    <section id="localizacao" class="py-20 bg-gray-100">
+        <div class="container mx-auto px-6"><div class="flex flex-col lg:flex-row items-center gap-12"><div class="lg:w-1/2"><h2 class="text-4xl font-bold text-gray-800 mb-6 font-title">Nossa Localização</h2><div class="space-y-4 text-lg"><p><strong>Endereço:</strong> R. Dr. José Inocêncio de Campos, 153 - Edifício Metropolitan Plaza - Térreo - Cambuí - Campinas - SP - CEP 13024-230</p><p><strong>E-mail:</strong> contato@1ri.com.br</p><p><strong>Horário de Atendimento:</strong> das 9h00min às 16h00min.</p></div></div></div></div>
+    </section>
+    
+    <!-- Dúvidas Frequentes Section -->
+    <section id="duvidas" class="py-20 bg-white">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold text-gray-800 mb-4 font-title">Dúvidas Frequentes</h2>
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto">Informações sobre validade, busca de certidões e a Lei Geral de Proteção de Dados (LGPD).</p>
+            </div>
+            <div class="max-w-4xl mx-auto space-y-6">
+                <div class="bg-gray-50 p-6 rounded-lg">
+                    <h3 class="font-semibold text-lg brand-green-900">Validade das Certidões</h3>
+                    <p class="mt-2 text-gray-700">Para a lavratura de escrituras públicas e outros atos notariais que exijam a comprovação da situação jurídica do imóvel, a certidão de matrícula tem o prazo de validade de 30 dias, contados da data de sua expedição.</p>
+                </div>
+<div class="bg-gray-50 p-6 rounded-lg">
+<h3 class="font-semibold text-lg brand-green-900">Busca de Certidões e a LGPD</h3>
+<p class="mt-2 text-gray-700">
+O princípio da publicidade é a base dos registros públicos, garantindo transparência e segurança jurídica. Conforme o Art. 17 da Lei de Registros Públicos (Lei nº 6.015/73), qualquer pessoa pode solicitar uma certidão, e a regra geral é a dispensa de justificativa para o pedido.
+</p>
+<p class="mt-2 text-gray-700">
+<strong>Não é necessário justificar o motivo do pedido nos seguintes casos:</strong>
+</p>
+<ul class="list-disc list-inside mt-2 text-gray-700 space-y-1">
+<li>Quando o solicitante informa o <strong>número da matrícula</strong> do imóvel.</li>
+<li>Quando a certidão é solicitada pelo <strong>próprio titular de direitos</strong> sobre o imóvel (proprietário, usufrutuário, etc.), mediante simples comprovação de sua identidade.</li>
+</ul>
+<p class="mt-2 text-gray-700">
+Contudo, em alinhamento com a Lei Geral de Proteção de Dados (LGPD) e com o Código Nacional de Normas do CNJ, para preservar a privacidade e a segurança dos dados pessoais, <strong>será necessário que o solicitante se identifique e declare a finalidade</strong> em situações específicas, como:
+</p>
+<ul class="list-disc list-inside mt-2 text-gray-700 space-y-1">
+<li>Pedidos de busca baseados apenas no <strong>nome ou CPF/CNPJ</strong> de uma pessoa, sem a indicação do imóvel.</li>
+<li>Solicitações de certidões de documentos arquivados que contenham dados pessoais sensíveis ou que não tenham relação direta com a publicidade do ato registral.</li>
+</ul>
+</div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Política de Privacidade Section -->
+    <section id="politica-privacidade" class="py-20 bg-gray-100">
+        <div class="container mx-auto px-6 max-w-5xl"><div class="text-center mb-12"><h2 class="text-4xl font-bold text-gray-800 mb-4 font-title">Política de Privacidade e Proteção de Dados (LGPD)</h2><p class="text-xl text-gray-600">Nosso compromisso com a proteção dos seus dados pessoais.</p></div><h3 class="text-3xl font-bold text-center brand-green-900 font-title">Lei Geral de Proteção de Dados</h3><p class="text-center mt-4 text-gray-700 max-w-3xl mx-auto">Esta serventia observa o regime estabelecido pela Lei n. 13.709/2018 (LGPD) em todas as operações de tratamento de dados. As solicitações relativas à LGPD devem ser feitas ao Encarregado de Proteção de Dados, Katharine Vedovato de Carvalho, através do e-mail: lgpd@1ri.com.br.</p><div class="mt-10 text-center"><p class="text-lg text-gray-700">Para detalhes completos sobre nossas práticas, consulte os documentos oficiais:</p><div class="flex flex-col sm:flex-row gap-4 justify-center mt-4"><a href="politica-de-privacidade.html" class="font-semibold brand-green-700 hover:brand-green-900">Política de Privacidade</a><a href="termos-de-uso.html" class="font-semibold brand-green-700 hover:brand-green-900">Termos de Uso</a></div></div></div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contato" class="py-20 bg-brand-green-900 text-white">
+        <div class="container mx-auto px-6"><div class="text-center mb-12"><h2 class="text-4xl font-bold mb-4 font-title">Fale Conosco</h2><p class="text-xl text-teal-100">Utilize os canais abaixo para entrar em contato.</p></div><div class="flex justify-center"><div class="max-w-2xl w-full"><div class="space-y-6 bg-white bg-opacity-10 backdrop-blur-sm rounded-2xl p-8"><div class="flex items-center space-x-4"><div class="w-12 h-12 bg-white rounded-full flex items-center justify-center"><i class="fas fa-map-marker-alt brand-green-900"></i></div><div><h4 class="font-semibold">Endereço</h4><p class="text-teal-100">R. Dr. José Inocêncio de Campos, 153 - Ed. Metropolitan Plaza - Térreo, Cambuí, Campinas - SP, 13024-230</p></div></div><div class="flex items-center space-x-4"><div class="w-12 h-12 bg-white rounded-full flex items-center justify-center"><i class="fas fa-envelope brand-green-900"></i></div><div><h4 class="font-semibold">E-mail para Contato Geral</h4><p class="text-teal-100">contato@1ri.com.br</p></div></div><div class="flex items-center space-x-4"><div class="w-12 h-12 bg-white rounded-full flex items-center justify-center"><i class="fas fa-shield-alt brand-green-900"></i></div><div><h4 class="font-semibold">E-mail para Assuntos de LGPD</h4><p class="text-teal-100">lgpd@1ri.com.br</p></div></div><div class="flex items-center space-x-4"><div class="w-12 h-12 bg-white rounded-full flex items-center justify-center"><i class="fas fa-clock brand-green-900"></i></div><div><h4 class="font-semibold">Horário de Atendimento</h4><p class="text-teal-100">Segunda a Sexta: 9h às 16h</p></div></div></div></div></div></div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-10">
+        <div class="container mx-auto px-6"><div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8"><div><h3 class="text-lg font-bold mb-3">Primeiro Registro de Imóveis de Campinas</h3><p class="text-gray-400 text-sm">Garantindo a publicidade, autenticidade, segurança e eficácia dos atos jurídicos.</p></div><div><h4 class="text-lg font-semibold mb-3">Links Úteis</h4><ul class="space-y-2 text-gray-400"><li><a href="#servicos" class="hover:text-white transition">Nossos Serviços</a></li><li><a href="https://www.registrodeimoveis.org.br/" class="hover:text-white transition">Portal Registro de Imóveis Brasil ONR</a></li><li><a href="https://ridigital.org.br/" class="hover:text-white transition">Portal RIdigital</a></li></ul></div><div><h4 class="text-lg font-semibold mb-3">Navegação</h4><ul class="space-y-2 text-gray-400"><li><a href="#inicio" class="hover:text-white transition">Início</a></li><li><a href="#localizacao" class="hover:text-white transition">Localização</a></li><li><a href="#duvidas" class="hover:text-white transition">Dúvidas</a></li><li><a href="#contato" class="hover:text-white transition">Contato</a></li></ul></div><div><h4 class="text-lg font-semibold mb-3">Informações Legais</h4><ul class="space-y-2 text-gray-400"><li><a href="politica-de-privacidade.html" class="hover:text-white transition">Política de Privacidade</a></li><li><a href="https://arisp.com.br/#cartorio" class="hover:text-white transition">Tabela de Emolumentos</a></li></ul></div></div><div class="border-t border-gray-800 mt-8 pt-6 text-center"><p class="text-gray-400 text-sm">© 2024 Primeiro Oficial de Registro de Imóveis de Campinas. Todos os direitos reservados.</p><p class="text-gray-500 text-xs mt-2">Este site não utiliza cookies e não coleta dados pessoais dos seus visitantes.</p></div></div>
+    </footer>
+
+    <!-- Back to Top Button -->
+    <button id="back-to-top" class="fixed bottom-6 right-6 bg-brand-green-900 text-white w-12 h-12 rounded-full shadow-lg hover:bg-teal-700 transition opacity-0 pointer-events-none z-50 flex items-center justify-center"><i class="fas fa-arrow-up"></i></button>
+
+    <script>
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const backToTopBtn = document.getElementById('back-to-top');
+
+        // Toggle mobile menu
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Show/hide back-to-top button based on scroll
+        window.addEventListener('scroll', () => {
+            if (window.pageYOffset > 300) {
+                backToTopBtn.classList.remove('opacity-0', 'pointer-events-none');
+            } else {
+                backToTopBtn.classList.add('opacity-0', 'pointer-events-none');
+            }
+        });
+        
+        // Scroll to top when the button is clicked
+        backToTopBtn.addEventListener('click', () => {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        // Close mobile menu when a navigation link inside it is clicked
+        document.querySelectorAll('#mobile-menu a').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+    </script>
+</body>
+</html>

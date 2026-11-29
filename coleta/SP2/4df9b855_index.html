@@ -1,0 +1,1637 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />		<title>Arisp &#8211; Associação dos Registradores Imobiliários de São Paulo</title>
+<meta name='robots' content='max-image-preview:large' />
+	<style>img:is([sizes="auto" i], [sizes^="auto," i]) { contain-intrinsic-size: 3000px 1500px }</style>
+	<link rel='dns-prefetch' href='//fonts.googleapis.com' />
+<link rel="alternate" type="application/rss+xml" title="Feed para Arisp &raquo;" href="https://arisp.com.br/feed/" />
+<link rel="alternate" type="application/rss+xml" title="Feed de comentários para Arisp &raquo;" href="https://arisp.com.br/comments/feed/" />
+		<!-- This site uses the Google Analytics by MonsterInsights plugin v11.3.0 - Using Analytics tracking - https://www.monsterinsights.com/ -->
+							<script src="//www.googletagmanager.com/gtag/js?id=G-Z49SSH5ZP3"  data-cfasync="false" data-wpfc-render="false" async></script>
+			<script data-cfasync="false" data-wpfc-render="false">
+				var mi_version = '11.3.0';
+				var mi_track_user = true;
+				var mi_no_track_reason = '';
+								var MonsterInsightsDefaultLocations = {"page_location":"https:\/\/arisp.com.br\/"};
+								if ( typeof MonsterInsightsPrivacyGuardFilter === 'function' ) {
+					var MonsterInsightsLocations = (typeof MonsterInsightsExcludeQuery === 'object') ? MonsterInsightsPrivacyGuardFilter( MonsterInsightsExcludeQuery ) : MonsterInsightsPrivacyGuardFilter( MonsterInsightsDefaultLocations );
+				} else {
+					var MonsterInsightsLocations = (typeof MonsterInsightsExcludeQuery === 'object') ? MonsterInsightsExcludeQuery : MonsterInsightsDefaultLocations;
+				}
+
+								var disableStrs = [
+										'ga-disable-G-Z49SSH5ZP3',
+									];
+
+				/* Function to detect opted out users */
+				function __gtagTrackerIsOptedOut() {
+					for (var index = 0; index < disableStrs.length; index++) {
+						if (document.cookie.indexOf(disableStrs[index] + '=true') > -1) {
+							return true;
+						}
+					}
+
+					return false;
+				}
+
+				/* Disable tracking if the opt-out cookie exists. */
+				if (__gtagTrackerIsOptedOut()) {
+					for (var index = 0; index < disableStrs.length; index++) {
+						window[disableStrs[index]] = true;
+					}
+				}
+
+				/* Opt-out function */
+				function __gtagTrackerOptout() {
+					for (var index = 0; index < disableStrs.length; index++) {
+						document.cookie = disableStrs[index] + '=true; expires=Thu, 31 Dec 2099 23:59:59 UTC; path=/';
+						window[disableStrs[index]] = true;
+					}
+				}
+
+				if ('undefined' === typeof gaOptout) {
+					function gaOptout() {
+						__gtagTrackerOptout();
+					}
+				}
+								window.dataLayer = window.dataLayer || [];
+
+				window.MonsterInsightsDualTracker = {
+					helpers: {},
+					trackers: {},
+				};
+				if (mi_track_user) {
+					function __gtagDataLayer() {
+						dataLayer.push(arguments);
+					}
+
+					function __gtagTracker(type, name, parameters) {
+						if (!parameters) {
+							parameters = {};
+						}
+
+						if (parameters.send_to) {
+							__gtagDataLayer.apply(null, arguments);
+							return;
+						}
+
+						if (type === 'event') {
+														parameters.send_to = monsterinsights_frontend.v4_id;
+							var hookName = name;
+							if (typeof parameters['event_category'] !== 'undefined') {
+								hookName = parameters['event_category'] + ':' + name;
+							}
+
+							if (typeof MonsterInsightsDualTracker.trackers[hookName] !== 'undefined') {
+								MonsterInsightsDualTracker.trackers[hookName](parameters);
+							} else {
+								__gtagDataLayer('event', name, parameters);
+							}
+							
+						} else {
+							__gtagDataLayer.apply(null, arguments);
+						}
+					}
+
+					__gtagTracker('js', new Date());
+					__gtagTracker('set', {
+						'developer_id.dZGIzZG': true,
+											});
+					if ( MonsterInsightsLocations.page_location ) {
+						__gtagTracker('set', MonsterInsightsLocations);
+					}
+										__gtagTracker('config', 'G-Z49SSH5ZP3', {"forceSSL":"true","link_attribution":"true"} );
+										window.gtag = __gtagTracker;										(function () {
+						/* https://developers.google.com/analytics/devguides/collection/analyticsjs/ */
+						/* ga and __gaTracker compatibility shim. */
+						var noopfn = function () {
+							return null;
+						};
+						var newtracker = function () {
+							return new Tracker();
+						};
+						var Tracker = function () {
+							return null;
+						};
+						var p = Tracker.prototype;
+						p.get = noopfn;
+						p.set = noopfn;
+						p.send = function () {
+							var args = Array.prototype.slice.call(arguments);
+							args.unshift('send');
+							__gaTracker.apply(null, args);
+						};
+						var __gaTracker = function () {
+							var len = arguments.length;
+							if (len === 0) {
+								return;
+							}
+							var f = arguments[len - 1];
+							if (typeof f !== 'object' || f === null || typeof f.hitCallback !== 'function') {
+								if ('send' === arguments[0]) {
+									var hitConverted, hitObject = false, action;
+									if ('event' === arguments[1]) {
+										if ('undefined' !== typeof arguments[3]) {
+											hitObject = {
+												'eventAction': arguments[3],
+												'eventCategory': arguments[2],
+												'eventLabel': arguments[4],
+												'value': arguments[5] ? arguments[5] : 1,
+											}
+										}
+									}
+									if ('pageview' === arguments[1]) {
+										if ('undefined' !== typeof arguments[2]) {
+											hitObject = {
+												'eventAction': 'page_view',
+												'page_path': arguments[2],
+											}
+										}
+									}
+									if (typeof arguments[2] === 'object') {
+										hitObject = arguments[2];
+									}
+									if (typeof arguments[5] === 'object') {
+										Object.assign(hitObject, arguments[5]);
+									}
+									if ('undefined' !== typeof arguments[1].hitType) {
+										hitObject = arguments[1];
+										if ('pageview' === hitObject.hitType) {
+											hitObject.eventAction = 'page_view';
+										}
+									}
+									if (hitObject) {
+										action = 'timing' === arguments[1].hitType ? 'timing_complete' : hitObject.eventAction;
+										hitConverted = mapArgs(hitObject);
+										__gtagTracker('event', action, hitConverted);
+									}
+								}
+								return;
+							}
+
+							function mapArgs(args) {
+								var arg, hit = {};
+								var gaMap = {
+									'eventCategory': 'event_category',
+									'eventAction': 'event_action',
+									'eventLabel': 'event_label',
+									'eventValue': 'event_value',
+									'nonInteraction': 'non_interaction',
+									'timingCategory': 'event_category',
+									'timingVar': 'name',
+									'timingValue': 'value',
+									'timingLabel': 'event_label',
+									'page': 'page_path',
+									'location': 'page_location',
+									'title': 'page_title',
+									'referrer' : 'page_referrer',
+								};
+								for (arg in args) {
+																		if (!(!args.hasOwnProperty(arg) || !gaMap.hasOwnProperty(arg))) {
+										hit[gaMap[arg]] = args[arg];
+									} else {
+										hit[arg] = args[arg];
+									}
+								}
+								return hit;
+							}
+
+							try {
+								f.hitCallback();
+							} catch (ex) {
+							}
+						};
+						__gaTracker.create = newtracker;
+						__gaTracker.getByName = newtracker;
+						__gaTracker.getAll = function () {
+							return [];
+						};
+						__gaTracker.remove = noopfn;
+						__gaTracker.loaded = true;
+						window['__gaTracker'] = __gaTracker;
+					})();
+									} else {
+										console.log("");
+					(function () {
+						function __gtagTracker() {
+							return null;
+						}
+
+						window['__gtagTracker'] = __gtagTracker;
+						window['gtag'] = __gtagTracker;
+					})();
+									}
+			</script>
+							<!-- / Google Analytics by MonsterInsights -->
+		<script>
+window._wpemojiSettings = {"baseUrl":"https:\/\/s.w.org\/images\/core\/emoji\/16.0.1\/72x72\/","ext":".png","svgUrl":"https:\/\/s.w.org\/images\/core\/emoji\/16.0.1\/svg\/","svgExt":".svg","source":{"concatemoji":"https:\/\/arisp.com.br\/wp-includes\/js\/wp-emoji-release.min.js?ver=6.8.13"}};
+/*! This file is auto-generated */
+!function(s,n){var o,i,e;function c(e){try{var t={supportTests:e,timestamp:(new Date).valueOf()};sessionStorage.setItem(o,JSON.stringify(t))}catch(e){}}function p(e,t,n){e.clearRect(0,0,e.canvas.width,e.canvas.height),e.fillText(t,0,0);var t=new Uint32Array(e.getImageData(0,0,e.canvas.width,e.canvas.height).data),a=(e.clearRect(0,0,e.canvas.width,e.canvas.height),e.fillText(n,0,0),new Uint32Array(e.getImageData(0,0,e.canvas.width,e.canvas.height).data));return t.every(function(e,t){return e===a[t]})}function u(e,t){e.clearRect(0,0,e.canvas.width,e.canvas.height),e.fillText(t,0,0);for(var n=e.getImageData(16,16,1,1),a=0;a<n.data.length;a++)if(0!==n.data[a])return!1;return!0}function f(e,t,n,a){switch(t){case"flag":return n(e,"\ud83c\udff3\ufe0f\u200d\u26a7\ufe0f","\ud83c\udff3\ufe0f\u200b\u26a7\ufe0f")?!1:!n(e,"\ud83c\udde8\ud83c\uddf6","\ud83c\udde8\u200b\ud83c\uddf6")&&!n(e,"\ud83c\udff4\udb40\udc67\udb40\udc62\udb40\udc65\udb40\udc6e\udb40\udc67\udb40\udc7f","\ud83c\udff4\u200b\udb40\udc67\u200b\udb40\udc62\u200b\udb40\udc65\u200b\udb40\udc6e\u200b\udb40\udc67\u200b\udb40\udc7f");case"emoji":return!a(e,"\ud83e\udedf")}return!1}function g(e,t,n,a){var r="undefined"!=typeof WorkerGlobalScope&&self instanceof WorkerGlobalScope?new OffscreenCanvas(300,150):s.createElement("canvas"),o=r.getContext("2d",{willReadFrequently:!0}),i=(o.textBaseline="top",o.font="600 32px Arial",{});return e.forEach(function(e){i[e]=t(o,e,n,a)}),i}function t(e){var t=s.createElement("script");t.src=e,t.defer=!0,s.head.appendChild(t)}"undefined"!=typeof Promise&&(o="wpEmojiSettingsSupports",i=["flag","emoji"],n.supports={everything:!0,everythingExceptFlag:!0},e=new Promise(function(e){s.addEventListener("DOMContentLoaded",e,{once:!0})}),new Promise(function(t){var n=function(){try{var e=JSON.parse(sessionStorage.getItem(o));if("object"==typeof e&&"number"==typeof e.timestamp&&(new Date).valueOf()<e.timestamp+604800&&"object"==typeof e.supportTests)return e.supportTests}catch(e){}return null}();if(!n){if("undefined"!=typeof Worker&&"undefined"!=typeof OffscreenCanvas&&"undefined"!=typeof URL&&URL.createObjectURL&&"undefined"!=typeof Blob)try{var e="postMessage("+g.toString()+"("+[JSON.stringify(i),f.toString(),p.toString(),u.toString()].join(",")+"));",a=new Blob([e],{type:"text/javascript"}),r=new Worker(URL.createObjectURL(a),{name:"wpTestEmojiSupports"});return void(r.onmessage=function(e){c(n=e.data),r.terminate(),t(n)})}catch(e){}c(n=g(i,f,p,u))}t(n)}).then(function(e){for(var t in e)n.supports[t]=e[t],n.supports.everything=n.supports.everything&&n.supports[t],"flag"!==t&&(n.supports.everythingExceptFlag=n.supports.everythingExceptFlag&&n.supports[t]);n.supports.everythingExceptFlag=n.supports.everythingExceptFlag&&!n.supports.flag,n.DOMReady=!1,n.readyCallback=function(){n.DOMReady=!0}}).then(function(){return e}).then(function(){var e;n.supports.everything||(n.readyCallback(),(e=n.source||{}).concatemoji?t(e.concatemoji):e.wpemoji&&e.twemoji&&(t(e.twemoji),t(e.wpemoji)))}))}((window,document),window._wpemojiSettings);
+</script>
+<style id='wp-emoji-styles-inline-css'>
+
+	img.wp-smiley, img.emoji {
+		display: inline !important;
+		border: none !important;
+		box-shadow: none !important;
+		height: 1em !important;
+		width: 1em !important;
+		margin: 0 0.07em !important;
+		vertical-align: -0.1em !important;
+		background: none !important;
+		padding: 0 !important;
+	}
+</style>
+<style id='classic-theme-styles-inline-css'>
+/*! This file is auto-generated */
+.wp-block-button__link{color:#fff;background-color:#32373c;border-radius:9999px;box-shadow:none;text-decoration:none;padding:calc(.667em + 2px) calc(1.333em + 2px);font-size:1.125em}.wp-block-file__button{background:#32373c;color:#fff;text-decoration:none}
+</style>
+<link rel='stylesheet' id='dashicons-css' href='https://arisp.com.br/wp-includes/css/dashicons.min.css?ver=6.8.13' media='all' />
+<link rel='stylesheet' id='editor-buttons-css' href='https://arisp.com.br/wp-includes/css/editor.min.css?ver=6.8.13' media='all' />
+<link rel='stylesheet' id='jet-fb-wysiwyg-css' href='https://arisp.com.br/wp-content/plugins/jetformbuilder/modules/wysiwyg/assets/build/wysiwyg.css?ver=ec5ee578c1142cfd608f' media='all' />
+<link rel='stylesheet' id='jet-engine-frontend-css' href='https://arisp.com.br/wp-content/plugins/jet-engine/assets/css/frontend.css?ver=3.6.0.1' media='all' />
+<style id='global-styles-inline-css'>
+:root{--wp--preset--aspect-ratio--square: 1;--wp--preset--aspect-ratio--4-3: 4/3;--wp--preset--aspect-ratio--3-4: 3/4;--wp--preset--aspect-ratio--3-2: 3/2;--wp--preset--aspect-ratio--2-3: 2/3;--wp--preset--aspect-ratio--16-9: 16/9;--wp--preset--aspect-ratio--9-16: 9/16;--wp--preset--color--black: #000000;--wp--preset--color--cyan-bluish-gray: #abb8c3;--wp--preset--color--white: #ffffff;--wp--preset--color--pale-pink: #f78da7;--wp--preset--color--vivid-red: #cf2e2e;--wp--preset--color--luminous-vivid-orange: #ff6900;--wp--preset--color--luminous-vivid-amber: #fcb900;--wp--preset--color--light-green-cyan: #7bdcb5;--wp--preset--color--vivid-green-cyan: #00d084;--wp--preset--color--pale-cyan-blue: #8ed1fc;--wp--preset--color--vivid-cyan-blue: #0693e3;--wp--preset--color--vivid-purple: #9b51e0;--wp--preset--color--primary: #000000;--wp--preset--color--secondary: #007cba;--wp--preset--color--foreground: #333333;--wp--preset--color--tertiary: #FAFAFA;--wp--preset--color--background: #FFFFFF;--wp--preset--gradient--vivid-cyan-blue-to-vivid-purple: linear-gradient(135deg,rgba(6,147,227,1) 0%,rgb(155,81,224) 100%);--wp--preset--gradient--light-green-cyan-to-vivid-green-cyan: linear-gradient(135deg,rgb(122,220,180) 0%,rgb(0,208,130) 100%);--wp--preset--gradient--luminous-vivid-amber-to-luminous-vivid-orange: linear-gradient(135deg,rgba(252,185,0,1) 0%,rgba(255,105,0,1) 100%);--wp--preset--gradient--luminous-vivid-orange-to-vivid-red: linear-gradient(135deg,rgba(255,105,0,1) 0%,rgb(207,46,46) 100%);--wp--preset--gradient--very-light-gray-to-cyan-bluish-gray: linear-gradient(135deg,rgb(238,238,238) 0%,rgb(169,184,195) 100%);--wp--preset--gradient--cool-to-warm-spectrum: linear-gradient(135deg,rgb(74,234,220) 0%,rgb(151,120,209) 20%,rgb(207,42,186) 40%,rgb(238,44,130) 60%,rgb(251,105,98) 80%,rgb(254,248,76) 100%);--wp--preset--gradient--blush-light-purple: linear-gradient(135deg,rgb(255,206,236) 0%,rgb(152,150,240) 100%);--wp--preset--gradient--blush-bordeaux: linear-gradient(135deg,rgb(254,205,165) 0%,rgb(254,45,45) 50%,rgb(107,0,62) 100%);--wp--preset--gradient--luminous-dusk: linear-gradient(135deg,rgb(255,203,112) 0%,rgb(199,81,192) 50%,rgb(65,88,208) 100%);--wp--preset--gradient--pale-ocean: linear-gradient(135deg,rgb(255,245,203) 0%,rgb(182,227,212) 50%,rgb(51,167,181) 100%);--wp--preset--gradient--electric-grass: linear-gradient(135deg,rgb(202,248,128) 0%,rgb(113,206,126) 100%);--wp--preset--gradient--midnight: linear-gradient(135deg,rgb(2,3,129) 0%,rgb(40,116,252) 100%);--wp--preset--gradient--hard-diagonal: linear-gradient(to bottom right, #3C8067 49.9%, #FAFBF6 50%);--wp--preset--gradient--hard-diagonal-inverted: linear-gradient(to top left, #3C8067 49.9%, #FAFBF6 50%);--wp--preset--gradient--hard-horizontal: linear-gradient(to bottom, #3C8067 50%, #FAFBF6 50%);--wp--preset--gradient--hard-horizontal-inverted: linear-gradient(to top, #3C8067 50%, #FAFBF6 50%);--wp--preset--gradient--diagonal: linear-gradient(to bottom right, #3C8067, #FAFBF6);--wp--preset--gradient--diagonal-inverted: linear-gradient(to top left, #3C8067, #FAFBF6);--wp--preset--gradient--horizontal: linear-gradient(to bottom, #3C8067, #FAFBF6);--wp--preset--gradient--horizontal-inverted: linear-gradient(to top, #3C8067, #FAFBF6);--wp--preset--gradient--stripe: linear-gradient(to bottom, transparent 20%, #3C8067 20%, #3C8067 80%, transparent 80%);--wp--preset--font-size--small: 16px;--wp--preset--font-size--medium: 20px;--wp--preset--font-size--large: 24px;--wp--preset--font-size--x-large: 42px;--wp--preset--font-size--tiny: 14px;--wp--preset--font-size--normal: 18px;--wp--preset--font-size--huge: 28px;--wp--preset--spacing--20: 0.44rem;--wp--preset--spacing--30: 0.67rem;--wp--preset--spacing--40: 1rem;--wp--preset--spacing--50: 1.5rem;--wp--preset--spacing--60: 2.25rem;--wp--preset--spacing--70: 3.38rem;--wp--preset--spacing--80: 5.06rem;--wp--preset--shadow--natural: 6px 6px 9px rgba(0, 0, 0, 0.2);--wp--preset--shadow--deep: 12px 12px 50px rgba(0, 0, 0, 0.4);--wp--preset--shadow--sharp: 6px 6px 0px rgba(0, 0, 0, 0.2);--wp--preset--shadow--outlined: 6px 6px 0px -3px rgba(255, 255, 255, 1), 6px 6px rgba(0, 0, 0, 1);--wp--preset--shadow--crisp: 6px 6px 0px rgba(0, 0, 0, 1);}:where(.is-layout-flex){gap: 0.5em;}:where(.is-layout-grid){gap: 0.5em;}body .is-layout-flex{display: flex;}.is-layout-flex{flex-wrap: wrap;align-items: center;}.is-layout-flex > :is(*, div){margin: 0;}body .is-layout-grid{display: grid;}.is-layout-grid > :is(*, div){margin: 0;}:where(.wp-block-columns.is-layout-flex){gap: 2em;}:where(.wp-block-columns.is-layout-grid){gap: 2em;}:where(.wp-block-post-template.is-layout-flex){gap: 1.25em;}:where(.wp-block-post-template.is-layout-grid){gap: 1.25em;}.has-black-color{color: var(--wp--preset--color--black) !important;}.has-cyan-bluish-gray-color{color: var(--wp--preset--color--cyan-bluish-gray) !important;}.has-white-color{color: var(--wp--preset--color--white) !important;}.has-pale-pink-color{color: var(--wp--preset--color--pale-pink) !important;}.has-vivid-red-color{color: var(--wp--preset--color--vivid-red) !important;}.has-luminous-vivid-orange-color{color: var(--wp--preset--color--luminous-vivid-orange) !important;}.has-luminous-vivid-amber-color{color: var(--wp--preset--color--luminous-vivid-amber) !important;}.has-light-green-cyan-color{color: var(--wp--preset--color--light-green-cyan) !important;}.has-vivid-green-cyan-color{color: var(--wp--preset--color--vivid-green-cyan) !important;}.has-pale-cyan-blue-color{color: var(--wp--preset--color--pale-cyan-blue) !important;}.has-vivid-cyan-blue-color{color: var(--wp--preset--color--vivid-cyan-blue) !important;}.has-vivid-purple-color{color: var(--wp--preset--color--vivid-purple) !important;}.has-black-background-color{background-color: var(--wp--preset--color--black) !important;}.has-cyan-bluish-gray-background-color{background-color: var(--wp--preset--color--cyan-bluish-gray) !important;}.has-white-background-color{background-color: var(--wp--preset--color--white) !important;}.has-pale-pink-background-color{background-color: var(--wp--preset--color--pale-pink) !important;}.has-vivid-red-background-color{background-color: var(--wp--preset--color--vivid-red) !important;}.has-luminous-vivid-orange-background-color{background-color: var(--wp--preset--color--luminous-vivid-orange) !important;}.has-luminous-vivid-amber-background-color{background-color: var(--wp--preset--color--luminous-vivid-amber) !important;}.has-light-green-cyan-background-color{background-color: var(--wp--preset--color--light-green-cyan) !important;}.has-vivid-green-cyan-background-color{background-color: var(--wp--preset--color--vivid-green-cyan) !important;}.has-pale-cyan-blue-background-color{background-color: var(--wp--preset--color--pale-cyan-blue) !important;}.has-vivid-cyan-blue-background-color{background-color: var(--wp--preset--color--vivid-cyan-blue) !important;}.has-vivid-purple-background-color{background-color: var(--wp--preset--color--vivid-purple) !important;}.has-black-border-color{border-color: var(--wp--preset--color--black) !important;}.has-cyan-bluish-gray-border-color{border-color: var(--wp--preset--color--cyan-bluish-gray) !important;}.has-white-border-color{border-color: var(--wp--preset--color--white) !important;}.has-pale-pink-border-color{border-color: var(--wp--preset--color--pale-pink) !important;}.has-vivid-red-border-color{border-color: var(--wp--preset--color--vivid-red) !important;}.has-luminous-vivid-orange-border-color{border-color: var(--wp--preset--color--luminous-vivid-orange) !important;}.has-luminous-vivid-amber-border-color{border-color: var(--wp--preset--color--luminous-vivid-amber) !important;}.has-light-green-cyan-border-color{border-color: var(--wp--preset--color--light-green-cyan) !important;}.has-vivid-green-cyan-border-color{border-color: var(--wp--preset--color--vivid-green-cyan) !important;}.has-pale-cyan-blue-border-color{border-color: var(--wp--preset--color--pale-cyan-blue) !important;}.has-vivid-cyan-blue-border-color{border-color: var(--wp--preset--color--vivid-cyan-blue) !important;}.has-vivid-purple-border-color{border-color: var(--wp--preset--color--vivid-purple) !important;}.has-vivid-cyan-blue-to-vivid-purple-gradient-background{background: var(--wp--preset--gradient--vivid-cyan-blue-to-vivid-purple) !important;}.has-light-green-cyan-to-vivid-green-cyan-gradient-background{background: var(--wp--preset--gradient--light-green-cyan-to-vivid-green-cyan) !important;}.has-luminous-vivid-amber-to-luminous-vivid-orange-gradient-background{background: var(--wp--preset--gradient--luminous-vivid-amber-to-luminous-vivid-orange) !important;}.has-luminous-vivid-orange-to-vivid-red-gradient-background{background: var(--wp--preset--gradient--luminous-vivid-orange-to-vivid-red) !important;}.has-very-light-gray-to-cyan-bluish-gray-gradient-background{background: var(--wp--preset--gradient--very-light-gray-to-cyan-bluish-gray) !important;}.has-cool-to-warm-spectrum-gradient-background{background: var(--wp--preset--gradient--cool-to-warm-spectrum) !important;}.has-blush-light-purple-gradient-background{background: var(--wp--preset--gradient--blush-light-purple) !important;}.has-blush-bordeaux-gradient-background{background: var(--wp--preset--gradient--blush-bordeaux) !important;}.has-luminous-dusk-gradient-background{background: var(--wp--preset--gradient--luminous-dusk) !important;}.has-pale-ocean-gradient-background{background: var(--wp--preset--gradient--pale-ocean) !important;}.has-electric-grass-gradient-background{background: var(--wp--preset--gradient--electric-grass) !important;}.has-midnight-gradient-background{background: var(--wp--preset--gradient--midnight) !important;}.has-small-font-size{font-size: var(--wp--preset--font-size--small) !important;}.has-medium-font-size{font-size: var(--wp--preset--font-size--medium) !important;}.has-large-font-size{font-size: var(--wp--preset--font-size--large) !important;}.has-x-large-font-size{font-size: var(--wp--preset--font-size--x-large) !important;}
+:where(.wp-block-post-template.is-layout-flex){gap: 1.25em;}:where(.wp-block-post-template.is-layout-grid){gap: 1.25em;}
+:where(.wp-block-columns.is-layout-flex){gap: 2em;}:where(.wp-block-columns.is-layout-grid){gap: 2em;}
+:root :where(.wp-block-pullquote){font-size: 1.5em;line-height: 1.6;}
+</style>
+<link rel='stylesheet' id='contact-form-7-css' href='https://arisp.com.br/wp-content/plugins/contact-form-7/includes/css/styles.css?ver=6.1.7' media='all' />
+<link rel='stylesheet' id='modal-window-css' href='https://arisp.com.br/wp-content/plugins/modal-window/public/assets/css/modal.min.css?ver=6.3.1' media='all' />
+<link rel='stylesheet' id='seedlet-fonts-css' href='https://fonts.googleapis.com/css?family=Fira+Sans%3Aital%2Cwght%400%2C400%3B0%2C500%3B1%2C400%7CPlayfair+Display%3Aital%2Cwght%400%2C400%3B0%2C700%3B1%2C400&#038;subset=latin%2Clatin-ext' media='all' />
+<link rel='stylesheet' id='seedlet-style-css' href='https://arisp.com.br/wp-content/themes/seedlet/style.css?ver=1.2.9' media='all' />
+<link rel='stylesheet' id='seedlet-print-style-css' href='https://arisp.com.br/wp-content/themes/seedlet/assets/css/print.css?ver=1.2.9' media='print' />
+<link rel='stylesheet' id='seedlet-custom-color-overrides-css' href='https://arisp.com.br/wp-content/themes/seedlet/assets/css/custom-color-overrides.css?ver=1.2.9' media='all' />
+<style id='seedlet-custom-color-overrides-inline-css'>
+:root {}::selection { background-color: #F2F2F2;}::-moz-selection { background-color: #F2F2F2;}
+</style>
+<link rel='stylesheet' id='jet-fb-option-field-select-css' href='https://arisp.com.br/wp-content/plugins/jetformbuilder/modules/option-field/assets/build/select.css?ver=a9aa0d12dbdf1214f8f9' media='all' />
+<link rel='stylesheet' id='jet-fb-option-field-checkbox-css' href='https://arisp.com.br/wp-content/plugins/jetformbuilder/modules/option-field/assets/build/checkbox.css?ver=343b0423ac5b5abacd64' media='all' />
+<link rel='stylesheet' id='jet-fb-option-field-radio-css' href='https://arisp.com.br/wp-content/plugins/jetformbuilder/modules/option-field/assets/build/radio.css?ver=97a3e3fc2b9f67acb089' media='all' />
+<link rel='stylesheet' id='jet-fb-advanced-choices-css' href='https://arisp.com.br/wp-content/plugins/jetformbuilder/modules/advanced-choices/assets/build/main.css?ver=bfbf40705dde0ee6086f' media='all' />
+<link rel='stylesheet' id='jet-fb-switcher-css' href='https://arisp.com.br/wp-content/plugins/jetformbuilder/modules/switcher/assets/build/switcher.css?ver=7c291d04aeede881ef68' media='all' />
+<link rel='stylesheet' id='jet-fb-multi-gateway-css' href='https://arisp.com.br/wp-content/plugins/jetformbuilder/modules/multi-gateway/assets/build/multi-gateway.css?ver=47bf27f09045105a3c5d' media='all' />
+<link rel='stylesheet' id='jet-popup-frontend-css' href='https://arisp.com.br/wp-content/plugins/jet-popup/assets/css/jet-popup-frontend.css?ver=2.0.9' media='all' />
+<link rel='stylesheet' id='elementor-frontend-css' href='https://arisp.com.br/wp-content/plugins/elementor/assets/css/frontend.min.css?ver=4.4.2' media='all' />
+<link rel='stylesheet' id='widget-icon-list-css' href='https://arisp.com.br/wp-content/plugins/elementor/assets/css/widget-icon-list.min.css?ver=4.4.2' media='all' />
+<link rel='stylesheet' id='widget-image-css' href='https://arisp.com.br/wp-content/plugins/elementor/assets/css/widget-image.min.css?ver=4.4.2' media='all' />
+<link rel='stylesheet' id='widget-nav-menu-css' href='https://arisp.com.br/wp-content/plugins/elementor-pro/assets/css/widget-nav-menu.min.css?ver=4.4.2' media='all' />
+<link rel='stylesheet' id='widget-divider-css' href='https://arisp.com.br/wp-content/plugins/elementor/assets/css/widget-divider.min.css?ver=4.4.2' media='all' />
+<link rel='stylesheet' id='widget-social-icons-css' href='https://arisp.com.br/wp-content/plugins/elementor/assets/css/widget-social-icons.min.css?ver=4.4.2' media='all' />
+<link rel='stylesheet' id='e-apple-webkit-css' href='https://arisp.com.br/wp-content/plugins/elementor/assets/css/conditionals/apple-webkit.min.css?ver=4.4.2' media='all' />
+<link rel='stylesheet' id='elementor-icons-css' href='https://arisp.com.br/wp-content/plugins/elementor/assets/lib/eicons/css/elementor-icons.min.css?ver=5.57.0' media='all' />
+<link rel='stylesheet' id='elementor-post-67-css' href='https://arisp.com.br/wp-content/uploads/elementor/css/post-67.css?ver=1795852108' media='all' />
+<link rel='stylesheet' id='jet-slider-pro-css-css' href='https://arisp.com.br/wp-content/plugins/jet-elements/assets/css/lib/slider-pro/slider-pro.min.css?ver=1.3.0' media='all' />
+<link rel='stylesheet' id='jet-elements-css' href='https://arisp.com.br/wp-content/plugins/jet-elements/assets/css/jet-elements.css?ver=2.7.1.1' media='all' />
+<link rel='stylesheet' id='jet-slider-css' href='https://arisp.com.br/wp-content/plugins/jet-elements/assets/css/addons/jet-slider.css?ver=2.7.1.1' media='all' />
+<link rel='stylesheet' id='jet-slider-skin-css' href='https://arisp.com.br/wp-content/plugins/jet-elements/assets/css/skin/jet-slider.css?ver=2.7.1.1' media='all' />
+<link rel='stylesheet' id='widget-video-css' href='https://arisp.com.br/wp-content/plugins/elementor/assets/css/widget-video.min.css?ver=4.4.2' media='all' />
+<link rel='stylesheet' id='widget-heading-css' href='https://arisp.com.br/wp-content/plugins/elementor/assets/css/widget-heading.min.css?ver=4.4.2' media='all' />
+<link rel='stylesheet' id='widget-menu-anchor-css' href='https://arisp.com.br/wp-content/plugins/elementor/assets/css/widget-menu-anchor.min.css?ver=4.4.2' media='all' />
+<link rel='stylesheet' id='widget-posts-css' href='https://arisp.com.br/wp-content/plugins/elementor-pro/assets/css/widget-posts.min.css?ver=4.4.2' media='all' />
+<link rel='stylesheet' id='elementor-post-9491-css' href='https://arisp.com.br/wp-content/uploads/elementor/css/post-9491.css?ver=1795852108' media='all' />
+<link rel='stylesheet' id='elementor-post-9139-css' href='https://arisp.com.br/wp-content/uploads/elementor/css/post-9139.css?ver=1795852108' media='all' />
+<link rel='stylesheet' id='elementor-post-9510-css' href='https://arisp.com.br/wp-content/uploads/elementor/css/post-9510.css?ver=1795852109' media='all' />
+<link rel='stylesheet' id='elementor-post-9507-css' href='https://arisp.com.br/wp-content/uploads/elementor/css/post-9507.css?ver=1795852109' media='all' />
+<link rel='stylesheet' id='blank-canvas-styles-css' href='https://arisp.com.br/wp-content/themes/blank-canvas/style.css?ver=6.8.13' media='all' />
+<style id='jet-form-builder-honeypot-inline-css'>
+
+		.jfb-user-info,
+		.jfb-user-info input {
+			position: absolute !important;
+			top: 0 !important;
+			left: 0 !important;
+			width: 1px !important;
+			height: 1px !important;
+			overflow: hidden !important;
+			clip-path: inset(50%) !important;
+			white-space: nowrap !important;
+			user-select: none !important;
+			-webkit-user-select: none !important;
+			pointer-events: none !important;
+		}
+		
+</style>
+<link rel='stylesheet' id='elementor-gf-local-kanit-css' href='https://arisp.com.br/wp-content/uploads/elementor/google-fonts/css/kanit.css?ver=1742370525' media='all' />
+<link rel='stylesheet' id='elementor-gf-local-roboto-css' href='https://arisp.com.br/wp-content/uploads/elementor/google-fonts/css/roboto.css?ver=1742370536' media='all' />
+<link rel='stylesheet' id='elementor-gf-local-lato-css' href='https://arisp.com.br/wp-content/uploads/elementor/google-fonts/css/lato.css?ver=1742370538' media='all' />
+<link rel='stylesheet' id='elementor-gf-local-montserrat-css' href='https://arisp.com.br/wp-content/uploads/elementor/google-fonts/css/montserrat.css?ver=1742370544' media='all' />
+<link rel='stylesheet' id='elementor-icons-shared-0-css' href='https://arisp.com.br/wp-content/plugins/elementor/assets/lib/font-awesome/css/fontawesome.min.css?ver=5.15.3' media='all' />
+<link rel='stylesheet' id='elementor-icons-fa-solid-css' href='https://arisp.com.br/wp-content/plugins/elementor/assets/lib/font-awesome/css/solid.min.css?ver=5.15.3' media='all' />
+<link rel='stylesheet' id='elementor-icons-fa-brands-css' href='https://arisp.com.br/wp-content/plugins/elementor/assets/lib/font-awesome/css/brands.min.css?ver=5.15.3' media='all' />
+<link rel='stylesheet' id='myStyleSheets-css' href='https://arisp.com.br/wp-content/plugins/wp-latest-posts/css/wplp_front.css?ver=5.0.11' media='all' />
+<script src="https://arisp.com.br/wp-content/plugins/google-analytics-for-wordpress/assets/js/frontend-gtag.min.js?ver=11.3.0" id="monsterinsights-frontend-script-js" async data-wp-strategy="async"></script>
+<script data-cfasync="false" data-wpfc-render="false" id='monsterinsights-frontend-script-js-extra'>var monsterinsights_frontend = {"js_events_tracking":"true","download_extensions":"doc,pdf,ppt,zip,xls,docx,pptx,xlsx","inbound_paths":"[{\"path\":\"\\\/go\\\/\",\"label\":\"affiliate\"},{\"path\":\"\\\/recommend\\\/\",\"label\":\"affiliate\"}]","home_url":"https:\/\/arisp.com.br","hash_tracking":"false","v4_id":"G-Z49SSH5ZP3"};</script>
+<script src="https://arisp.com.br/wp-includes/js/jquery/jquery.min.js?ver=3.7.1" id="jquery-core-js"></script>
+<script src="https://arisp.com.br/wp-includes/js/jquery/jquery-migrate.min.js?ver=3.4.1" id="jquery-migrate-js"></script>
+<link rel="https://api.w.org/" href="https://arisp.com.br/wp-json/" /><link rel="alternate" title="JSON" type="application/json" href="https://arisp.com.br/wp-json/wp/v2/pages/9491" /><link rel="EditURI" type="application/rsd+xml" title="RSD" href="https://arisp.com.br/xmlrpc.php?rsd" />
+<meta name="generator" content="WordPress 6.8.13" />
+<link rel="canonical" href="https://arisp.com.br/" />
+<link rel='shortlink' href='https://arisp.com.br/' />
+<link rel="alternate" title="oEmbed (JSON)" type="application/json+oembed" href="https://arisp.com.br/wp-json/oembed/1.0/embed?url=https%3A%2F%2Farisp.com.br%2F" />
+<meta name="generator" content="Elementor 4.4.2; features: additional_custom_breakpoints; settings: css_print_method-external, google_font-enabled, font_display-auto">
+<meta name="adopt-website-id" content="e7cb4df7-b5b1-4a95-9b0b-683b3e96e640" />
+<script src="//tag.goadopt.io/injector.js?website_code=e7cb4df7-b5b1-4a95-9b0b-683b3e96e640"
+class="adopt-injector"></script>
+			<style>
+				.e-con.e-parent:nth-of-type(n+4):not(.e-lazyloaded):not(.e-no-lazyload),
+				.e-con.e-parent:nth-of-type(n+4):not(.e-lazyloaded):not(.e-no-lazyload) * {
+					background-image: none !important;
+				}
+				@media screen and (max-height: 1024px) {
+					.e-con.e-parent:nth-of-type(n+3):not(.e-lazyloaded):not(.e-no-lazyload),
+					.e-con.e-parent:nth-of-type(n+3):not(.e-lazyloaded):not(.e-no-lazyload) * {
+						background-image: none !important;
+					}
+				}
+				@media screen and (max-height: 640px) {
+					.e-con.e-parent:nth-of-type(n+2):not(.e-lazyloaded):not(.e-no-lazyload),
+					.e-con.e-parent:nth-of-type(n+2):not(.e-lazyloaded):not(.e-no-lazyload) * {
+						background-image: none !important;
+					}
+				}
+			</style>
+			<link rel="icon" href="https://arisp.com.br/wp-content/uploads/2022/10/ARISP-3-3.png" sizes="32x32" />
+<link rel="icon" href="https://arisp.com.br/wp-content/uploads/2022/10/ARISP-3-3.png" sizes="192x192" />
+<link rel="apple-touch-icon" href="https://arisp.com.br/wp-content/uploads/2022/10/ARISP-3-3.png" />
+<meta name="msapplication-TileImage" content="https://arisp.com.br/wp-content/uploads/2022/10/ARISP-3-3.png" />
+		<style id="wp-custom-css">
+			a {
+	border-bottom: none !important
+}
+
+.elementor-icon {
+	border-bottom: 0px !important;
+}
+
+.mdp-selection-section-sticky {
+	position: absolute !important;
+}
+
+.elementor-kit-67 input:not([type="button"]):not([type="submit"]) {
+	width: 100% !important;
+	max-width: 600px !important;
+	height: 40px !important;
+	padding: 5px 15px !important;
+	border-radius: 3px;
+	border-color: #221F20;
+	margin-bottom: 8px;
+}
+
+.wpcf7-form p {
+	line-height: 20px;
+}
+
+.elementor-kit-67 textarea {
+	width: 100% !important;
+	max-width: 600px !important;
+	height: 80px !important;
+	padding: 5px 15px !important;
+	border-radius: 3px;
+	border-color: #221F20;
+	margin-bottom: 8px;
+}
+
+.elementor-kit-67 label {
+	font-family: 'Montserrat';
+	font-size: 16px;
+	color: #221F20;
+}
+
+.elementor-kit-67 input[type="submit"] {
+	padding: 10px 25px;
+	font-family: 'Montserrat';
+	font-size: 16px;
+	background-color: #221F20;
+	color: #ffffff;
+	border-radius: 3px;
+}
+
+.elementor-kit-67 input[type="submit"]:hover {
+	background-color: #072939;
+}
+
+.img_cropper {
+	border-radius: 3px;
+}
+
+.fa-instagram {
+	margin-top: 2px;
+}
+
+a .links {
+	list-style: none; 
+	text-decoration: none; 
+	color: #fff; 
+	font-weight: 400; 
+	font-size: 13px; 
+	font-family: 'Montserrat';
+}
+
+a .links:hover {
+	color: #EBB320; 
+}
+
+.elementor-widget-wrap {
+	border-radius: 5px;
+}
+
+.wpcf7-select {
+	width: 350px;
+  margin-top: 10px;
+	margin-bottom: 40px;
+  border-radius: 3px;
+  height: 30px;
+  background-color: transparent;
+  color: #fff;
+}
+
+.fa-user-circle {
+	width: 20px;
+    font-size: 13px;
+    margin-bottom: 3px;
+    border-left: 1px solid #086CB0;
+    padding-left: 15px;
+    padding-right: 19px;
+}
+
+.table {    
+		margin: 0px;
+		padding: 0px;
+		width: 100%;
+    max-width: 100%;
+    margin-bottom: 20px;
+		table-layout: fixed;
+}
+
+.text-center {
+	text-align: center;
+}
+
+.thead {
+    background: #086CB0;
+}
+
+.thead th {
+    text-align: center;
+    border: solid 1px #231F20;
+    color: #FFF;
+    padding: 15px;
+		font-family: 'Montserrat';
+    font-size: 15px;
+    font-weight: 300;
+}
+
+.table > thead > tr > th, .table > tbody > tr > th, .table > tfoot > tr > th, .table > thead > tr > td, .table > tbody > tr > td, .table > tfoot > tr > td {
+    padding: 8px;
+    line-height: 1.5;
+    border-top: 1px solid #231F20;
+		font-family: 'Montserrat';
+    font-size: 15px;
+    font-weight: 400;
+}
+
+label.selMunicipio {
+	font-family: 'Montserrat',
+	font-size: 18px;
+	font-weight: 500;
+	color: #fff;
+}
+
+#municipios, #cartorios {
+	padding: 8px 5px;
+	font-size: 12px;
+	font-family: 'Montserrat';
+	color: #231F20;
+	font-weight: 400;
+	border-radius: 4px;
+	width: 90%;
+	max-width: 440px;
+	min-width: 305px;
+	margin-bottom: 20px;
+	cursor: pointer;
+	text-transform: uppercase;
+}
+
+.dadosCartorio {
+	font-size: 14px;
+	font-family: 'Montserrat';
+	color: #000;
+	font-weight: 500;
+	width: 535px;
+}
+
+.twae-title {
+	margin: 3px !important;
+}
+
+.twae-content {
+	height: 130px !important;
+  max-height: 130px !important;
+  overflow-y: auto !important;
+  min-height: 130px !important;
+}
+
+.twae-description {
+	padding: 0px !important;
+	margin-bottom: 0px !important;
+}
+
+.twae-description > ul {
+	padding-left: 20px !important;
+}
+
+::-webkit-scrollbar-track {
+    background-color: #F4F4F4;
+}
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+    background: #F4F4F4;
+}
+::-webkit-scrollbar-thumb {
+    background: #045EA5;
+		border-radius: 2px;
+}
+
+#rounded-countdown {
+	display: none !important;
+}
+
+@media (max-width: 920px) and (min-width: 700px) {
+	.elementor-60 .elementor-element.elementor-element-9beb6a4, .elementor-element-1905ebf, .elementor-element-2dfa746, .elementor-element-02ecdd0 {
+		width: 22%;
+		height: 250px;
+	}
+	
+	.elementor-60 .elementor-element.elementor-element-4630865c,  {
+		margin-left: 30px;
+	}
+	
+	.elementor-60 .elementor-element.elementor-element-c191b7a, .elementor-element-f665813, .elementor-element-a27c93d {
+		width: 5% !important;
+	}
+	
+	.elementor-60 .elementor-element.elementor-element-b05df91 {
+		width: 14%;
+	}
+	
+	.elementor-60 .elementor-element.elementor-element-902b419 img, .elementor-element-bcb1429 img, .elementor-element-1905ebf img, .elementor-element-d2e6eb7 img {
+		width: 120px;
+	}
+}
+
+@media (max-width: 600px) {
+	body, div, h3, ul, li, p, a, span {
+		text-align: center;
+	}
+	
+	h2 {
+		font-size: 25px !important;
+	}
+	
+	.elementor-60 .elementor-element.elementor-element-9beb6a4, .elementor-element-1905ebf, .elementor-element-2dfa746, .elementor-element-02ecdd0 {
+		width: 100%;
+		margin-bottom: 10px;
+	}
+	
+	.elementor-60 .elementor-element.elementor-element-4630865c {
+		padding: 0px 20px;
+	}
+	
+	.elementor-60 .elementor-element.elementor-element-c191b7a, .elementor-element-f665813, .elementor-element-a27c93d {
+		width: 0% !important;
+	}
+	
+	.elementor-kit-67 input[type="submit"] {
+		width: 100%;
+	}
+	
+	.elementor-container .elementor-column-gap-default {
+		margin-top: 13px;
+	}
+	
+	.elementor-element .elementor-element-9c3e74c .elementor-widget .elementor-widget-html {
+		overflow-x: auto;
+	}
+	
+	table {
+		border: 0;
+	}
+	
+	table .thead {
+    display: none;
+  }
+  
+  table tr {
+    border-bottom: 3px solid #ddd;
+    display: block;
+    margin-bottom: .625em;
+  }
+  
+  table td, table td div {
+    border-bottom: 1px solid #ddd;
+    display: block;
+    font-size: 1em;
+    text-align: right;
+		min-height: 40px;
+  }
+  
+  table td::before {
+    content: attr(data-label);
+    float: left;
+    font-weight: bold;
+    text-transform: uppercase;
+  }
+  
+  table td:last-child {
+    border-bottom: 0;
+  }
+}
+
+.linkPrivacy {
+	color: #27AAE1 !important;
+	font-size: 13px !important;
+	font-family: 'Montserrat' !important;
+}
+
+.linkPrivacy:hover {
+	color: #fff;
+}
+
+#wplp_widget_318 .insideframe li:first-child {
+    display: none;
+}		</style>
+		</head>
+<body class="home wp-singular page-template page-template-elementor_header_footer page page-id-9491 wp-embed-responsive wp-theme-seedlet wp-child-theme-blank-canvas hide-post-and-page-titles hide-site-footer hide-comments singular has-main-navigation elementor-default elementor-template-full-width elementor-kit-67 elementor-page elementor-page-9491">
+		<header data-elementor-type="header" data-elementor-id="9510" class="elementor elementor-9510 elementor-location-header" data-elementor-post-type="elementor_library">
+			<div class="elementor-element elementor-element-2033d7de e-flex e-con-boxed e-con e-parent" data-id="2033d7de" data-element_type="container" data-e-type="container" data-settings="{&quot;background_background&quot;:&quot;classic&quot;,&quot;jet_parallax_layout_list&quot;:[]}">
+					<div class="e-con-inner">
+				<div class="elementor-element elementor-element-362feb5b elementor-icon-list--layout-inline elementor-align-end elementor-list-item-link-full_width elementor-widget elementor-widget-icon-list" data-id="362feb5b" data-element_type="widget" data-e-type="widget" data-widget_type="icon-list.default">
+				<div class="elementor-widget-container">
+							<ul class="elementor-icon-list-items elementor-inline-items">
+							<li class="elementor-icon-list-item elementor-inline-item">
+											<a href="https://www.facebook.com/ARISPBR" target="_blank">
+
+												<span class="elementor-icon-list-icon">
+							<i aria-hidden="true" class="fab fa-facebook-f"></i>						</span>
+										<span class="elementor-icon-list-text"></span>
+											</a>
+									</li>
+								<li class="elementor-icon-list-item elementor-inline-item">
+											<a href="https://www.linkedin.com/authwall?trk=bf&#038;trkInfo=AQHxhFAqtvU4lQAAAYQLJBlQqI_DRv2mM3IaIAJxRPikbDjSFNAsI15-yBtl9TWJGmKWTdYO6ZqTKy0BbzTId-qF80ojQ2EAs_vQWC8KpmOeZn0gsRn4B_jckM-bsaeCHw9jKqQ=&#038;original_referer=&#038;sessionRedirect=https%3A%2F%2Fwww.linkedin.com%2Fcompany%2Farisp%2F" target="_blank">
+
+												<span class="elementor-icon-list-icon">
+							<i aria-hidden="true" class="fab fa-linkedin-in"></i>						</span>
+										<span class="elementor-icon-list-text"></span>
+											</a>
+									</li>
+								<li class="elementor-icon-list-item elementor-inline-item">
+											<a href="https://www.youtube.com/channel/UCtf1s6LKRuRXQlvia6Zwc7w" target="_blank">
+
+												<span class="elementor-icon-list-icon">
+							<i aria-hidden="true" class="fab fa-youtube"></i>						</span>
+										<span class="elementor-icon-list-text"></span>
+											</a>
+									</li>
+								<li class="elementor-icon-list-item elementor-inline-item">
+											<a href="https://www.instagram.com/arisp.oficial/" target="_blank">
+
+												<span class="elementor-icon-list-icon">
+							<i aria-hidden="true" class="fab fa-instagram"></i>						</span>
+										<span class="elementor-icon-list-text"></span>
+											</a>
+									</li>
+						</ul>
+						</div>
+				</div>
+				<div class="elementor-element elementor-element-3a91ed7a elementor-icon-list--layout-inline elementor-align-end elementor-list-item-link-full_width elementor-widget elementor-widget-icon-list" data-id="3a91ed7a" data-element_type="widget" data-e-type="widget" data-widget_type="icon-list.default">
+				<div class="elementor-widget-container">
+							<ul class="elementor-icon-list-items elementor-inline-items">
+							<li class="elementor-icon-list-item elementor-inline-item">
+											<a href="https://www.intranet.arisp.com.br" target="_blank">
+
+												<span class="elementor-icon-list-icon">
+							<i aria-hidden="true" class="fas fa-user-circle"></i>						</span>
+										<span class="elementor-icon-list-text">Área do associado</span>
+											</a>
+									</li>
+						</ul>
+						</div>
+				</div>
+					</div>
+				</div>
+		<div class="elementor-element elementor-element-4cebbee4 e-flex e-con-boxed e-con e-parent" data-id="4cebbee4" data-element_type="container" data-e-type="container" data-settings="{&quot;jet_parallax_layout_list&quot;:[]}">
+					<div class="e-con-inner">
+		<div class="elementor-element elementor-element-62a993ca e-con-full e-flex e-con e-child" data-id="62a993ca" data-element_type="container" data-e-type="container" data-settings="{&quot;jet_parallax_layout_list&quot;:[]}">
+				<div class="elementor-element elementor-element-32d2f5ff elementor-widget__width-initial elementor-widget-mobile__width-initial elementor-widget elementor-widget-image" data-id="32d2f5ff" data-element_type="widget" data-e-type="widget" data-widget_type="image.default">
+				<div class="elementor-widget-container">
+																<a href="https://arisp.com.br/">
+							<img fetchpriority="high" width="620" height="133" src="https://arisp.com.br/wp-content/uploads/2025/08/RIB-1-1024x220.png" class="attachment-large size-large wp-image-12358" alt="" srcset="https://arisp.com.br/wp-content/uploads/2025/08/RIB-1-1024x220.png 1024w, https://arisp.com.br/wp-content/uploads/2025/08/RIB-1-300x64.png 300w, https://arisp.com.br/wp-content/uploads/2025/08/RIB-1-768x165.png 768w, https://arisp.com.br/wp-content/uploads/2025/08/RIB-1-1536x330.png 1536w, https://arisp.com.br/wp-content/uploads/2025/08/RIB-1-2048x439.png 2048w, https://arisp.com.br/wp-content/uploads/2025/08/RIB-1-1568x336.png 1568w" sizes="(max-width: 620px) 100vw, 620px" />								</a>
+															</div>
+				</div>
+				<div class="elementor-element elementor-element-3324796b elementor-widget-mobile__width-initial elementor-widget__width-initial elementor-widget-tablet__width-initial elementor-widget elementor-widget-image" data-id="3324796b" data-element_type="widget" data-e-type="widget" data-widget_type="image.default">
+				<div class="elementor-widget-container">
+																<a href="https://arisp.com.br/">
+							<img width="1347" height="423" src="https://arisp.com.br/wp-content/uploads/2022/10/ARISP-1.png" class="attachment-full size-full wp-image-906" alt="" />								</a>
+															</div>
+				</div>
+				</div>
+		<div class="elementor-element elementor-element-326541ae e-con-full e-flex e-con e-child" data-id="326541ae" data-element_type="container" data-e-type="container" data-settings="{&quot;jet_parallax_layout_list&quot;:[]}">
+				<div class="elementor-element elementor-element-898a5e8 elementor-nav-menu__align-center elementor-nav-menu--dropdown-mobile elementor-nav-menu--stretch elementor-nav-menu__text-align-center elementor-widget-mobile__width-inherit elementor-hidden-mobile elementor-nav-menu--toggle elementor-nav-menu--burger elementor-widget elementor-widget-nav-menu" data-id="898a5e8" data-element_type="widget" data-e-type="widget" data-settings="{&quot;submenu_icon&quot;:{&quot;value&quot;:&quot;&lt;i class=\&quot;fas fa-chevron-down\&quot; aria-hidden=\&quot;true\&quot;&gt;&lt;\/i&gt;&quot;,&quot;library&quot;:&quot;fa-solid&quot;},&quot;full_width&quot;:&quot;stretch&quot;,&quot;layout&quot;:&quot;horizontal&quot;,&quot;toggle&quot;:&quot;burger&quot;}" data-widget_type="nav-menu.default">
+				<div class="elementor-widget-container">
+								<nav aria-label="Menu" class="elementor-nav-menu--main elementor-nav-menu__container elementor-nav-menu--layout-horizontal e--pointer-none">
+				<ul id="menu-1-898a5e8" class="elementor-nav-menu"><li class="menu-item menu-item-type-custom menu-item-object-custom menu-item-has-children menu-item-391"><a href="#" aria-haspopup="true" aria-expanded="false" class="elementor-item elementor-item-anchor">Institucional<span class="sub-arrow"><i class="fas fa-chevron-down" aria-hidden="true"></i></span></a>
+<ul class="sub-menu elementor-nav-menu--dropdown">
+	<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-9959"><a href="https://arisp.com.br/arisp/" class="elementor-sub-item">Quem somos</a></li>
+	<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-617"><a href="https://arisp.com.br/registro-de-imoveis-no-brasil/" class="elementor-sub-item">História do Registro de Imóveis</a></li>
+	<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-9962"><a href="https://arisp.com.br/beneficios/" class="elementor-sub-item">Benefícios</a></li>
+	<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-7305"><a href="https://arisp.com.br/cpdp/" class="elementor-sub-item">CPDP</a></li>
+	<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-1182"><a href="https://arisp.com.br/associe-se/" class="elementor-sub-item">Associe-se</a></li>
+	<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-9689"><a href="https://arisp.com.br/notas-tecnicas-arisp/" class="elementor-sub-item">Notas técnicas</a></li>
+	<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-7372"><a href="https://arisp.com.br/cartilhas/" class="elementor-sub-item">Cartilhas</a></li>
+	<li class="menu-item menu-item-type-custom menu-item-object-custom menu-item-has-children menu-item-7374"><a href="#" aria-haspopup="true" aria-expanded="false" class="elementor-sub-item elementor-item-anchor">Sustentabilidade<span class="sub-arrow"><i class="fas fa-chevron-down" aria-hidden="true"></i></span></a>
+	<ul class="sub-menu elementor-nav-menu--dropdown">
+		<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-642"><a href="https://arisp.com.br/programas-socioambientais/" class="elementor-sub-item">Programas Socioambientais</a></li>
+		<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-7373"><a href="https://arisp.com.br/parcerias-sustentaveis-beneficios-e-descontos/" class="elementor-sub-item">Parcerias Sustentáveis benefícios e descontos</a></li>
+	</ul>
+</li>
+	<li class="menu-item menu-item-type-custom menu-item-object-custom menu-item-650"><a href="///arisp.com.br/#contato" class="elementor-sub-item elementor-item-anchor">Contato</a></li>
+</ul>
+</li>
+<li class="menu-item menu-item-type-custom menu-item-object-custom menu-item-159"><a href="///arisp.com.br/#cartorio" class="elementor-item elementor-item-anchor">Cartórios</a></li>
+<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-5582"><a href="https://arisp.com.br/enunciados/" class="elementor-item">Enunciados</a></li>
+<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-6891"><a href="https://arisp.com.br/ar-arisp/" class="elementor-item">AR | Arisp</a></li>
+<li class="menu-item menu-item-type-custom menu-item-object-custom menu-item-357"><a target="_blank" href="https://www.uniregistral.com.br" class="elementor-item">Uniregistral</a></li>
+<li class="menu-item menu-item-type-custom menu-item-object-custom menu-item-1635"><a target="_blank" href="https://www.intranet.arisp.com.br/estatisticas" class="elementor-item">Estatísticas</a></li>
+<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-8545"><a href="https://arisp.com.br/portal-da-transparencia/" class="elementor-item">Portal da Transparência</a></li>
+<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-1026"><a href="https://arisp.com.br/noticias/" class="elementor-item">Notícias</a></li>
+<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-10552"><a href="https://arisp.com.br/6o-encontro-dos-registradores-de-imoveis-do-estado-de-sao-paulo/" class="elementor-item">Evento</a></li>
+</ul>			</nav>
+					<div class="elementor-menu-toggle" role="button" tabindex="0" aria-label="Alternar menu" aria-expanded="false">
+			<i aria-hidden="true" role="presentation" class="elementor-menu-toggle__icon--open eicon-menu-bar"></i><i aria-hidden="true" role="presentation" class="elementor-menu-toggle__icon--close eicon-close"></i>		</div>
+					<nav class="elementor-nav-menu--dropdown elementor-nav-menu__container" aria-hidden="true">
+				<ul id="menu-2-898a5e8" class="elementor-nav-menu"><li class="menu-item menu-item-type-custom menu-item-object-custom menu-item-has-children menu-item-391"><a href="#" aria-haspopup="true" aria-expanded="false" class="elementor-item elementor-item-anchor" tabindex="-1">Institucional<span class="sub-arrow"><i class="fas fa-chevron-down" aria-hidden="true"></i></span></a>
+<ul class="sub-menu elementor-nav-menu--dropdown">
+	<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-9959"><a href="https://arisp.com.br/arisp/" class="elementor-sub-item" tabindex="-1">Quem somos</a></li>
+	<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-617"><a href="https://arisp.com.br/registro-de-imoveis-no-brasil/" class="elementor-sub-item" tabindex="-1">História do Registro de Imóveis</a></li>
+	<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-9962"><a href="https://arisp.com.br/beneficios/" class="elementor-sub-item" tabindex="-1">Benefícios</a></li>
+	<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-7305"><a href="https://arisp.com.br/cpdp/" class="elementor-sub-item" tabindex="-1">CPDP</a></li>
+	<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-1182"><a href="https://arisp.com.br/associe-se/" class="elementor-sub-item" tabindex="-1">Associe-se</a></li>
+	<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-9689"><a href="https://arisp.com.br/notas-tecnicas-arisp/" class="elementor-sub-item" tabindex="-1">Notas técnicas</a></li>
+	<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-7372"><a href="https://arisp.com.br/cartilhas/" class="elementor-sub-item" tabindex="-1">Cartilhas</a></li>
+	<li class="menu-item menu-item-type-custom menu-item-object-custom menu-item-has-children menu-item-7374"><a href="#" aria-haspopup="true" aria-expanded="false" class="elementor-sub-item elementor-item-anchor" tabindex="-1">Sustentabilidade<span class="sub-arrow"><i class="fas fa-chevron-down" aria-hidden="true"></i></span></a>
+	<ul class="sub-menu elementor-nav-menu--dropdown">
+		<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-642"><a href="https://arisp.com.br/programas-socioambientais/" class="elementor-sub-item" tabindex="-1">Programas Socioambientais</a></li>
+		<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-7373"><a href="https://arisp.com.br/parcerias-sustentaveis-beneficios-e-descontos/" class="elementor-sub-item" tabindex="-1">Parcerias Sustentáveis benefícios e descontos</a></li>
+	</ul>
+</li>
+	<li class="menu-item menu-item-type-custom menu-item-object-custom menu-item-650"><a href="///arisp.com.br/#contato" class="elementor-sub-item elementor-item-anchor" tabindex="-1">Contato</a></li>
+</ul>
+</li>
+<li class="menu-item menu-item-type-custom menu-item-object-custom menu-item-159"><a href="///arisp.com.br/#cartorio" class="elementor-item elementor-item-anchor" tabindex="-1">Cartórios</a></li>
+<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-5582"><a href="https://arisp.com.br/enunciados/" class="elementor-item" tabindex="-1">Enunciados</a></li>
+<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-6891"><a href="https://arisp.com.br/ar-arisp/" class="elementor-item" tabindex="-1">AR | Arisp</a></li>
+<li class="menu-item menu-item-type-custom menu-item-object-custom menu-item-357"><a target="_blank" href="https://www.uniregistral.com.br" class="elementor-item" tabindex="-1">Uniregistral</a></li>
+<li class="menu-item menu-item-type-custom menu-item-object-custom menu-item-1635"><a target="_blank" href="https://www.intranet.arisp.com.br/estatisticas" class="elementor-item" tabindex="-1">Estatísticas</a></li>
+<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-8545"><a href="https://arisp.com.br/portal-da-transparencia/" class="elementor-item" tabindex="-1">Portal da Transparência</a></li>
+<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-1026"><a href="https://arisp.com.br/noticias/" class="elementor-item" tabindex="-1">Notícias</a></li>
+<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-10552"><a href="https://arisp.com.br/6o-encontro-dos-registradores-de-imoveis-do-estado-de-sao-paulo/" class="elementor-item" tabindex="-1">Evento</a></li>
+</ul>			</nav>
+						</div>
+				</div>
+				<div class="elementor-element elementor-element-6ccc3f99 elementor-nav-menu__align-center elementor-nav-menu--dropdown-mobile elementor-nav-menu--stretch elementor-nav-menu__text-align-center elementor-widget-mobile__width-inherit elementor-hidden-desktop elementor-hidden-tablet elementor-nav-menu--toggle elementor-nav-menu--burger elementor-widget elementor-widget-nav-menu" data-id="6ccc3f99" data-element_type="widget" data-e-type="widget" data-settings="{&quot;submenu_icon&quot;:{&quot;value&quot;:&quot;&lt;i class=\&quot;fas fa-chevron-down\&quot; aria-hidden=\&quot;true\&quot;&gt;&lt;\/i&gt;&quot;,&quot;library&quot;:&quot;fa-solid&quot;},&quot;full_width&quot;:&quot;stretch&quot;,&quot;layout&quot;:&quot;horizontal&quot;,&quot;toggle&quot;:&quot;burger&quot;}" data-widget_type="nav-menu.default">
+				<div class="elementor-widget-container">
+								<nav aria-label="Menu" class="elementor-nav-menu--main elementor-nav-menu__container elementor-nav-menu--layout-horizontal e--pointer-none">
+				<ul id="menu-1-6ccc3f99" class="elementor-nav-menu"><li class="menu-item menu-item-type-custom menu-item-object-custom menu-item-has-children menu-item-5695"><a href="#" aria-haspopup="true" aria-expanded="false" class="elementor-item elementor-item-anchor">Institucional<span class="sub-arrow"><i class="fas fa-chevron-down" aria-hidden="true"></i></span></a>
+<ul class="sub-menu elementor-nav-menu--dropdown">
+	<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-10606"><a href="https://arisp.com.br/arisp/" class="elementor-sub-item">Quem somos</a></li>
+	<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-5697"><a href="https://arisp.com.br/registro-de-imoveis-no-brasil/" class="elementor-sub-item">História do Registro de Imóveis</a></li>
+	<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-5698"><a href="https://arisp.com.br/associe-se/" class="elementor-sub-item">Associe-se</a></li>
+	<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-9688"><a href="https://arisp.com.br/notas-tecnicas-arisp/" class="elementor-sub-item">Notas técnicas</a></li>
+	<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-5699"><a href="https://arisp.com.br/beneficios/" class="elementor-sub-item">Benefícios</a></li>
+	<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-7304"><a href="https://arisp.com.br/cpdp/" class="elementor-sub-item">CPDP</a></li>
+	<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-9656"><a href="https://arisp.com.br/notas-tecnicas-arisp/" class="elementor-sub-item">Notas técnicas</a></li>
+	<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-7368"><a href="https://arisp.com.br/cartilhas/" class="elementor-sub-item">Cartilhas</a></li>
+	<li class="menu-item menu-item-type-custom menu-item-object-custom menu-item-has-children menu-item-7369"><a href="#" aria-haspopup="true" aria-expanded="false" class="elementor-sub-item elementor-item-anchor">Sustentabilidade<span class="sub-arrow"><i class="fas fa-chevron-down" aria-hidden="true"></i></span></a>
+	<ul class="sub-menu elementor-nav-menu--dropdown">
+		<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-5700"><a href="https://arisp.com.br/programas-socioambientais/" class="elementor-sub-item">Programas socioambientais</a></li>
+		<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-7370"><a href="https://arisp.com.br/parcerias-sustentaveis-beneficios-e-descontos/" class="elementor-sub-item">Parcerias Sustentáveis benefícios e descontos</a></li>
+	</ul>
+</li>
+	<li class="menu-item menu-item-type-custom menu-item-object-custom menu-item-5701"><a href="///arisp.com.br/#contato" class="elementor-sub-item elementor-item-anchor">Contato</a></li>
+</ul>
+</li>
+<li class="menu-item menu-item-type-custom menu-item-object-custom menu-item-5702"><a href="///arisp.com.br/#cartorio" class="elementor-item elementor-item-anchor">Cartórios</a></li>
+<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-5703"><a href="https://arisp.com.br/enunciados/" class="elementor-item">Enunciados</a></li>
+<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-6893"><a href="https://arisp.com.br/ar-arisp/" class="elementor-item">AR | Arisp</a></li>
+<li class="menu-item menu-item-type-custom menu-item-object-custom menu-item-5704"><a href="https://www.uniregistral.com.br" class="elementor-item">Uniregistral</a></li>
+<li class="menu-item menu-item-type-custom menu-item-object-custom menu-item-5706"><a href="https://www.intranet.arisp.com.br/estatisticas" class="elementor-item">Estatísticas</a></li>
+<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-8546"><a href="https://arisp.com.br/portal-da-transparencia/" class="elementor-item">Portal da Transparência</a></li>
+<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-5705"><a href="https://arisp.com.br/noticias/" class="elementor-item">Notícias</a></li>
+<li class="menu-item menu-item-type-custom menu-item-object-custom menu-item-5707"><a href="https://www.intranet.arisp.com.br" class="elementor-item">Área do associado</a></li>
+<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-10554"><a href="https://arisp.com.br/6o-encontro-dos-registradores-de-imoveis-do-estado-de-sao-paulo/" class="elementor-item">Evento</a></li>
+</ul>			</nav>
+					<div class="elementor-menu-toggle" role="button" tabindex="0" aria-label="Alternar menu" aria-expanded="false">
+			<i aria-hidden="true" role="presentation" class="elementor-menu-toggle__icon--open eicon-menu-bar"></i><i aria-hidden="true" role="presentation" class="elementor-menu-toggle__icon--close eicon-close"></i>		</div>
+					<nav class="elementor-nav-menu--dropdown elementor-nav-menu__container" aria-hidden="true">
+				<ul id="menu-2-6ccc3f99" class="elementor-nav-menu"><li class="menu-item menu-item-type-custom menu-item-object-custom menu-item-has-children menu-item-5695"><a href="#" aria-haspopup="true" aria-expanded="false" class="elementor-item elementor-item-anchor" tabindex="-1">Institucional<span class="sub-arrow"><i class="fas fa-chevron-down" aria-hidden="true"></i></span></a>
+<ul class="sub-menu elementor-nav-menu--dropdown">
+	<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-10606"><a href="https://arisp.com.br/arisp/" class="elementor-sub-item" tabindex="-1">Quem somos</a></li>
+	<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-5697"><a href="https://arisp.com.br/registro-de-imoveis-no-brasil/" class="elementor-sub-item" tabindex="-1">História do Registro de Imóveis</a></li>
+	<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-5698"><a href="https://arisp.com.br/associe-se/" class="elementor-sub-item" tabindex="-1">Associe-se</a></li>
+	<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-9688"><a href="https://arisp.com.br/notas-tecnicas-arisp/" class="elementor-sub-item" tabindex="-1">Notas técnicas</a></li>
+	<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-5699"><a href="https://arisp.com.br/beneficios/" class="elementor-sub-item" tabindex="-1">Benefícios</a></li>
+	<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-7304"><a href="https://arisp.com.br/cpdp/" class="elementor-sub-item" tabindex="-1">CPDP</a></li>
+	<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-9656"><a href="https://arisp.com.br/notas-tecnicas-arisp/" class="elementor-sub-item" tabindex="-1">Notas técnicas</a></li>
+	<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-7368"><a href="https://arisp.com.br/cartilhas/" class="elementor-sub-item" tabindex="-1">Cartilhas</a></li>
+	<li class="menu-item menu-item-type-custom menu-item-object-custom menu-item-has-children menu-item-7369"><a href="#" aria-haspopup="true" aria-expanded="false" class="elementor-sub-item elementor-item-anchor" tabindex="-1">Sustentabilidade<span class="sub-arrow"><i class="fas fa-chevron-down" aria-hidden="true"></i></span></a>
+	<ul class="sub-menu elementor-nav-menu--dropdown">
+		<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-5700"><a href="https://arisp.com.br/programas-socioambientais/" class="elementor-sub-item" tabindex="-1">Programas socioambientais</a></li>
+		<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-7370"><a href="https://arisp.com.br/parcerias-sustentaveis-beneficios-e-descontos/" class="elementor-sub-item" tabindex="-1">Parcerias Sustentáveis benefícios e descontos</a></li>
+	</ul>
+</li>
+	<li class="menu-item menu-item-type-custom menu-item-object-custom menu-item-5701"><a href="///arisp.com.br/#contato" class="elementor-sub-item elementor-item-anchor" tabindex="-1">Contato</a></li>
+</ul>
+</li>
+<li class="menu-item menu-item-type-custom menu-item-object-custom menu-item-5702"><a href="///arisp.com.br/#cartorio" class="elementor-item elementor-item-anchor" tabindex="-1">Cartórios</a></li>
+<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-5703"><a href="https://arisp.com.br/enunciados/" class="elementor-item" tabindex="-1">Enunciados</a></li>
+<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-6893"><a href="https://arisp.com.br/ar-arisp/" class="elementor-item" tabindex="-1">AR | Arisp</a></li>
+<li class="menu-item menu-item-type-custom menu-item-object-custom menu-item-5704"><a href="https://www.uniregistral.com.br" class="elementor-item" tabindex="-1">Uniregistral</a></li>
+<li class="menu-item menu-item-type-custom menu-item-object-custom menu-item-5706"><a href="https://www.intranet.arisp.com.br/estatisticas" class="elementor-item" tabindex="-1">Estatísticas</a></li>
+<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-8546"><a href="https://arisp.com.br/portal-da-transparencia/" class="elementor-item" tabindex="-1">Portal da Transparência</a></li>
+<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-5705"><a href="https://arisp.com.br/noticias/" class="elementor-item" tabindex="-1">Notícias</a></li>
+<li class="menu-item menu-item-type-custom menu-item-object-custom menu-item-5707"><a href="https://www.intranet.arisp.com.br" class="elementor-item" tabindex="-1">Área do associado</a></li>
+<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-10554"><a href="https://arisp.com.br/6o-encontro-dos-registradores-de-imoveis-do-estado-de-sao-paulo/" class="elementor-item" tabindex="-1">Evento</a></li>
+</ul>			</nav>
+						</div>
+				</div>
+				</div>
+					</div>
+				</div>
+				</header>
+				<div data-elementor-type="wp-page" data-elementor-id="9491" class="elementor elementor-9491" data-elementor-post-type="page">
+				<div class="elementor-element elementor-element-ad1e10a e-con-full e-flex e-con e-parent" data-id="ad1e10a" data-element_type="container" data-e-type="container" data-settings="{&quot;jet_parallax_layout_list&quot;:[]}">
+				<div class="elementor-element elementor-element-b9eca88 elementor-widget elementor-widget-jet-slider" data-id="b9eca88" data-element_type="widget" data-e-type="widget" data-settings="{&quot;slider_height_mobile&quot;:{&quot;unit&quot;:&quot;px&quot;,&quot;size&quot;:376,&quot;sizes&quot;:[]},&quot;slider_height&quot;:{&quot;unit&quot;:&quot;px&quot;,&quot;size&quot;:600,&quot;sizes&quot;:[]},&quot;slider_height_tablet&quot;:{&quot;unit&quot;:&quot;px&quot;,&quot;size&quot;:&quot;&quot;,&quot;sizes&quot;:[]}}" data-widget_type="jet-slider.default">
+				<div class="elementor-widget-container">
+					<div class="elementor-jet-slider jet-elements">
+<div class="jet-slider jet-slider__image-exact" data-settings='{"sliderWidth":{"unit":"%","size":100,"sizes":[]},"sliderHeight":{"unit":"px","size":600,"sizes":[]},"sliderNavigation":false,"sliderNavigationIcon":"jet-slider__arrow-icon-b9eca88","sliderNaviOnHover":false,"sliderPagination":true,"sliderAutoplay":true,"sliderAutoplayDelay":5000,"sliderAutoplayOnHover":"pause","sliderFullScreen":false,"sliderFullscreenIcon":"jet-slider__fullscreen-icon-b9eca88","sliderShuffle":false,"sliderLoop":false,"sliderFadeMode":false,"slideDistance":{"unit":"px","size":7,"sizes":[]},"slideDuration":500,"imageScaleMode":"exact","thumbnails":false,"thumbnailWidth":120,"thumbnailHeight":80,"rightToLeft":false,"touchswipe":false,"fractionPag":false}'>
+	
+<div  class="slider-pro"><div class="jet-slider__arrow-icon-b9eca88 hidden-html"></div><div class="jet-slider__fullscreen-icon-b9eca88 hidden-html"></div><div class="jet-slider__items sp-slides">
+
+
+<div  class="jet-slider__item sp-slide elementor-repeater-item-6182078"><img decoding="async" class="sp-image" src="https://arisp.com.br/wp-content/uploads/2026/09/Enunciados.jpg" alt="Enunciados"><div class="jet-slider__content sp-layer " data-position="centerCenter" data-width="100%" data-height="100%" data-horizontal="0%" data-show-transition="up" data-show-duration="400" data-show-delay="400" >
+		<div class="jet-slider__content-item">
+			<div class="jet-slider__content-inner"><h4 class="jet-slider__title">Enunciados</h4><div class="jet-slider__desc">A Comissão de Enunciados da Arisp<br> é responsável por analisar e sintetizar<br> entendimentos sobre temas controversos, <br>tanto na jurisprudência quanto no <br>entendimento dos oficiais de Registro <br>de Imóveis do Estado.</div>
+						<div class="jet-slider__button-wrapper"><a class="elementor-button elementor-size-md jet-slider__button jet-slider__button--primary" href="https://arisp.com.br/enunciados/">Confira os enunciados</a>						</div></div>
+		</div>
+			</div>
+</div>
+
+<div  class="jet-slider__item sp-slide elementor-repeater-item-23b9c10"><img decoding="async" class="sp-image" src="https://arisp.com.br/wp-content/uploads/2026/09/LGPD.jpg" alt="LGPD"><div class="jet-slider__content sp-layer " data-position="centerCenter" data-width="100%" data-height="100%" data-horizontal="0%" data-show-transition="up" data-show-duration="400" data-show-delay="400" >
+		<div class="jet-slider__content-item">
+			<div class="jet-slider__content-inner"><h4 class="jet-slider__title">Autocorreição virtual – LGPD</h4><div class="jet-slider__desc">Arisp oferece aos seus associados<br> o benefício de uma autocorreição <br>virtual gratuita para a verificação<br> do estágio da governança de dados <br>pessoais na serventia.</div>
+						<div class="jet-slider__button-wrapper"><a class="elementor-button elementor-size-md jet-slider__button jet-slider__button--primary" href="https://arisp.com.br/beneficios/">Saiba mais</a>						</div></div>
+		</div>
+			</div>
+</div>
+
+<div  class="jet-slider__item sp-slide elementor-repeater-item-c10f3a5"><img decoding="async" class="sp-image" src="https://arisp.com.br/wp-content/uploads/2026/09/Associese.jpg" alt="Associese"><div class="jet-slider__content sp-layer " data-position="centerCenter" data-width="100%" data-height="100%" data-horizontal="0%" data-show-transition="up" data-show-duration="400" data-show-delay="400" >
+		<div class="jet-slider__content-item">
+			<div class="jet-slider__content-inner"><h4 class="jet-slider__title">Associe-se</h4><div class="jet-slider__desc">A integração dos cartórios de registro <br>de imóveis em São Paulo é fundamental <br>para assegurar um serviço registral<br> coeso, robusto e uniforme <br>em todo o Estado.</div>
+						<div class="jet-slider__button-wrapper"><a class="elementor-button elementor-size-md jet-slider__button jet-slider__button--primary" href="https://arisp.com.br/associe-se/">Seja um associado</a>						</div></div>
+		</div>
+			</div>
+</div>
+
+<div  class="jet-slider__item sp-slide elementor-repeater-item-b4b5c8f"><img decoding="async" class="sp-image" src="https://arisp.com.br/wp-content/uploads/2026/09/AR-2.jpg" alt="AR"><div class="jet-slider__content sp-layer " data-position="centerCenter" data-width="100%" data-height="100%" data-horizontal="0%" data-show-transition="up" data-show-duration="400" data-show-delay="400" >
+		<div class="jet-slider__content-item">
+			<div class="jet-slider__content-inner"><h4 class="jet-slider__title">Certificados Digitais</h4><div class="jet-slider__desc">Na AR Arisp você escolhe como realizar<br> a emissão do seu certificado digital, <br>no conforto da sua casa ou em <br>nossa unidade.</div>
+						<div class="jet-slider__button-wrapper"><a class="elementor-button elementor-size-md jet-slider__button jet-slider__button--primary" href="https://arisp.com.br/ar-arisp/">Saiba mais</a>						</div></div>
+		</div>
+			</div>
+</div>
+
+<div  class="jet-slider__item sp-slide elementor-repeater-item-76359f4"><img decoding="async" class="sp-image" src="https://arisp.com.br/wp-content/uploads/2026/09/Estatistica.jpg" alt="Estatistica"><div class="jet-slider__content sp-layer " data-position="centerCenter" data-width="100%" data-height="100%" data-horizontal="0%" data-show-transition="up" data-show-duration="400" data-show-delay="400" >
+		<div class="jet-slider__content-item">
+			<div class="jet-slider__content-inner"><h4 class="jet-slider__title">Estatísticas</h4><div class="jet-slider__desc">Confira os dados referente às cidades <br>
+do Estado de São Paulo de acordo com <br>
+os procedimentos de execução,<br> 
+usucapião e retificação em 2024.</div>
+						<div class="jet-slider__button-wrapper"><a class="elementor-button elementor-size-md jet-slider__button jet-slider__button--primary" href="https://www.intranet.arisp.com.br/estatisticas">Acesse as estatísticas</a>						</div></div>
+		</div>
+			</div>
+</div>
+
+<div  class="jet-slider__item sp-slide elementor-repeater-item-e21ca5e"><img decoding="async" class="sp-image" src="https://arisp.com.br/wp-content/uploads/2026/09/Uniregistral.jpg" alt="Uniregistral"><div class="jet-slider__content sp-layer " data-position="centerCenter" data-width="100%" data-height="100%" data-horizontal="0%" data-show-transition="up" data-show-duration="400" data-show-delay="400" >
+		<div class="jet-slider__content-item">
+			<div class="jet-slider__content-inner"><h4 class="jet-slider__title"><br></h4><div class="jet-slider__desc">Acreditamos que promover uma educação<br> de qualidade, feita por quem realmente <br>entende do assunto, pode mudar o mercado <br>e a relação dos brasileiros com <br>os Registros Públicos.</div>
+						<div class="jet-slider__button-wrapper"><a class="elementor-button elementor-size-md jet-slider__button jet-slider__button--primary" href="https://uniregistral.com.br/introducao-ao-direito-imobiliario/" target="_blank">Conheça a Uniregistral</a>						</div></div>
+		</div>
+			</div>
+</div>
+
+</div>
+</div>
+</div>
+</div>				</div>
+				</div>
+				</div>
+		<div class="elementor-element elementor-element-b758643 e-flex e-con-boxed e-con e-parent" data-id="b758643" data-element_type="container" data-e-type="container" data-settings="{&quot;jet_parallax_layout_list&quot;:[]}">
+					<div class="e-con-inner">
+		<div class="elementor-element elementor-element-0841b30 e-con-full e-flex e-con e-child" data-id="0841b30" data-element_type="container" data-e-type="container" data-settings="{&quot;jet_parallax_layout_list&quot;:[]}">
+				<div class="elementor-element elementor-element-eefc633 elementor-widget elementor-widget-video" data-id="eefc633" data-element_type="widget" data-e-type="widget" data-settings="{&quot;video_type&quot;:&quot;vimeo&quot;}" data-widget_type="video.default">
+				<div class="elementor-widget-container">
+							<div class="elementor-wrapper elementor-open-inline">
+			<iframe class="elementor-video-iframe" allowfullscreen allow="clipboard-write" title="Reprodutor de vídeo vimeo" src="https://player.vimeo.com/video/774904280?color&amp;autopause=0&amp;loop=0&amp;muted=0&amp;title=0&amp;portrait=0&amp;byline=0#t="></iframe>		</div>
+						</div>
+				</div>
+				</div>
+		<div class="elementor-element elementor-element-7632e59 e-con-full e-flex e-con e-child" data-id="7632e59" data-element_type="container" data-e-type="container" data-settings="{&quot;jet_parallax_layout_list&quot;:[]}">
+				<div class="elementor-element elementor-element-9801356 elementor-widget-mobile__width-inherit elementor-widget elementor-widget-heading" data-id="9801356" data-element_type="widget" data-e-type="widget" data-widget_type="heading.default">
+				<div class="elementor-widget-container">
+					<h2 class="elementor-heading-title elementor-size-default"> A Arisp</h2>				</div>
+				</div>
+				<div class="elementor-element elementor-element-9668525 elementor-widget elementor-widget-text-editor" data-id="9668525" data-element_type="widget" data-e-type="widget" data-widget_type="text-editor.default">
+				<div class="elementor-widget-container">
+									<p style="text-align: left;"><span style="background-color: var(--global--color-background);">Criada em 21 de janeiro de 1993, a <b>Associação dos Registradores Imobiliários de São Paulo (Arisp)</b> vem promovendo a segurança das transações imobiliárias e o aperfeiçoamento dos registradores de imóveis ao longo dos últimos 30 anos. </span></p><p style="text-align: left;">Desenvolve atividades voltadas para o incremento e a difusão da excelência na prestação do serviço público delegado de registro de imóveis e  tem a missão de conectar os <b>Registros de Imóveis do Estado de São Paulo</b> com os órgãos do Poder Judiciário, demais entidades públicas e todos os segmentos da cadeia produtiva do país.</p>								</div>
+				</div>
+				<div class="elementor-element elementor-element-a9b9d5f elementor-align-left elementor-mobile-align-justify elementor-widget elementor-widget-button" data-id="a9b9d5f" data-element_type="widget" data-e-type="widget" data-widget_type="button.default">
+				<div class="elementor-widget-container">
+									<div class="elementor-button-wrapper">
+					<a class="elementor-button elementor-button-link elementor-size-xs" href="https://arisp.com.br/arisp/">
+						<span class="elementor-button-content-wrapper">
+									<span class="elementor-button-text">Saiba mais</span>
+					</span>
+					</a>
+				</div>
+								</div>
+				</div>
+				</div>
+					</div>
+				</div>
+		<div class="elementor-element elementor-element-4dcfd54 e-flex e-con-boxed e-con e-parent" data-id="4dcfd54" data-element_type="container" data-e-type="container" data-settings="{&quot;jet_parallax_layout_list&quot;:[]}">
+					<div class="e-con-inner">
+		<div class="elementor-element elementor-element-bba0ede e-con-full e-flex e-con e-child" data-id="bba0ede" data-element_type="container" data-e-type="container" data-settings="{&quot;jet_parallax_layout_list&quot;:[]}">
+				<div class="elementor-element elementor-element-e9aae03 elementor-widget elementor-widget-menu-anchor" data-id="e9aae03" data-element_type="widget" data-e-type="widget" data-widget_type="menu-anchor.default">
+				<div class="elementor-widget-container">
+							<div class="elementor-menu-anchor" id="cartorio"></div>
+						</div>
+				</div>
+				<div class="elementor-element elementor-element-0265e4a elementor-widget elementor-widget-heading" data-id="0265e4a" data-element_type="widget" data-e-type="widget" data-widget_type="heading.default">
+				<div class="elementor-widget-container">
+					<h2 class="elementor-heading-title elementor-size-default">Encontre um Registro de Imóveis</h2>				</div>
+				</div>
+		<div class="elementor-element elementor-element-f501b03 e-con-full e-flex e-con e-child" data-id="f501b03" data-element_type="container" data-e-type="container" data-settings="{&quot;jet_parallax_layout_list&quot;:[]}">
+		<div class="elementor-element elementor-element-b8aa5c9 e-con-full e-flex e-con e-child" data-id="b8aa5c9" data-element_type="container" data-e-type="container" data-settings="{&quot;jet_parallax_layout_list&quot;:[]}">
+				<div class="elementor-element elementor-element-f55e657 elementor-widget-mobile__width-initial elementor-widget elementor-widget-image" data-id="f55e657" data-element_type="widget" data-e-type="widget" data-widget_type="image.default">
+				<div class="elementor-widget-container">
+															<img decoding="async" width="400" height="240" src="https://arisp.com.br/wp-content/uploads/2022/10/Design-sem-nome.png" class="attachment-medium_large size-medium_large wp-image-398" alt="" />															</div>
+				</div>
+				<div class="elementor-element elementor-element-f95d856 elementor-icon-list--layout-inline elementor-align-center elementor-widget-mobile__width-initial elementor-list-item-link-full_width elementor-widget elementor-widget-icon-list" data-id="f95d856" data-element_type="widget" data-e-type="widget" data-widget_type="icon-list.default">
+				<div class="elementor-widget-container">
+							<ul class="elementor-icon-list-items elementor-inline-items">
+							<li class="elementor-icon-list-item elementor-inline-item">
+											<a href="https://www.registrodeimoveis.org.br/calculadora" target="_blank">
+
+												<span class="elementor-icon-list-icon">
+							<i aria-hidden="true" class="fas fa-calculator"></i>						</span>
+										<span class="elementor-icon-list-text">Calculadora de Emolumentos </br><b>ESTIMATIVA DE CUSTOS</b></span>
+											</a>
+									</li>
+						</ul>
+						</div>
+				</div>
+				</div>
+		<div class="elementor-element elementor-element-1eb76a2 e-con-full e-flex e-con e-child" data-id="1eb76a2" data-element_type="container" data-e-type="container" data-settings="{&quot;jet_parallax_layout_list&quot;:[]}">
+				<div class="elementor-element elementor-element-e0e1080 elementor-widget-mobile__width-initial elementor-widget__width-inherit elementor-widget elementor-widget-html" data-id="e0e1080" data-element_type="widget" data-e-type="widget" data-widget_type="html.default">
+				<div class="elementor-widget-container">
+					<div class="selDados">
+    
+<label class="selMunicipio" for="municipios">Município:</label>
+
+<select id="municipios">
+  <option value="" selected disabled>Selecione um Município</option>
+</select>
+
+<label class="selMunicipio lblCartorios" id="lblCartorios" for="cartorios">Registro de Imóveis:</label>
+<select class="selMunicipio" id="cartorios">
+  <option value="default" selected>Selecione um Registro de Imóvel</option>
+</select>
+</div>
+
+<div class="data-wrapper">
+<div class="dadosCartorio nomeCartorio" id="nomeDoCartorio"></div>
+<div class="dadosCartorio" id="nomeDoOficial"></div>
+<div class="dadosCartorio" id="endereco"></div>
+<div class="dadosCartorio" id="emailDoCartorio"></div>
+<div class="dadosCartorio" id="telefoneDoCartorio"></div>
+<div class="dadosCartorio" id="siteDoCartorio"></div>
+</div>				</div>
+				</div>
+		<div class="elementor-element elementor-element-454f3f7 e-con-full e-flex e-con e-child" data-id="454f3f7" data-element_type="container" data-e-type="container" data-settings="{&quot;jet_parallax_layout_list&quot;:[]}">
+		<div class="elementor-element elementor-element-a4f6131 e-con-full e-flex e-con e-child" data-id="a4f6131" data-element_type="container" data-e-type="container" data-settings="{&quot;jet_parallax_layout_list&quot;:[]}">
+				<div class="elementor-element elementor-element-e0be7a2 elementor-widget elementor-widget-text-editor" data-id="e0be7a2" data-element_type="widget" data-e-type="widget" data-widget_type="text-editor.default">
+				<div class="elementor-widget-container">
+									<p>Consulte a Tabela <br />de Emolumentos:</p>								</div>
+				</div>
+				<div class="elementor-element elementor-element-b2d32a9 elementor-widget__width-initial elementor-widget elementor-widget-text-editor" data-id="b2d32a9" data-element_type="widget" data-e-type="widget" data-widget_type="text-editor.default">
+				<div class="elementor-widget-container">
+									<p style="text-align: left;" data-wp-editing="1"><a id="btnBaixarTabela" style="; color: white !important; font-family: 'Montserrat'; font-size: 16px !important;" href="https://arisp.com.br/wp-content/uploads/2026/01/0.pdf" target="_blank" rel="noopener" download=""><strong><img loading="lazy" decoding="async" class="alignnone wp-image-3896" src="https://arisp.com.br/wp-content/uploads/2025/09/baixar.png" alt="" width="22" height="22" /> ACESSE A TABELA</strong></a></p>								</div>
+				</div>
+				</div>
+		<div class="elementor-element elementor-element-566013e e-con-full e-flex e-con e-child" data-id="566013e" data-element_type="container" data-e-type="container" data-settings="{&quot;jet_parallax_layout_list&quot;:[]}">
+				<div class="elementor-element elementor-element-f7b9254 elementor-widget elementor-widget-text-editor" data-id="f7b9254" data-element_type="widget" data-e-type="widget" data-widget_type="text-editor.default">
+				<div class="elementor-widget-container">
+									<p>Não sabe em qual cartório o imóvel está registrado?</p>								</div>
+				</div>
+				<div class="elementor-element elementor-element-444f860 elementor-align-left elementor-widget elementor-widget-button" data-id="444f860" data-element_type="widget" data-e-type="widget" data-widget_type="button.default">
+				<div class="elementor-widget-container">
+									<div class="elementor-button-wrapper">
+					<a class="elementor-button elementor-button-link elementor-size-xs" href="https://www.registrodeimoveis.org.br/mapa" target="_blank">
+						<span class="elementor-button-content-wrapper">
+									<span class="elementor-button-text">DESCUBRA AQUI</span>
+					</span>
+					</a>
+				</div>
+								</div>
+				</div>
+				</div>
+				</div>
+				</div>
+				</div>
+				</div>
+					</div>
+				</div>
+				<section class="elementor-section elementor-top-section elementor-element elementor-element-4dff9d0 elementor-section-full_width elementor-section-height-default elementor-section-height-default" data-id="4dff9d0" data-element_type="section" data-e-type="section" data-settings="{&quot;jet_parallax_layout_list&quot;:[]}">
+						<div class="elementor-container elementor-column-gap-default">
+					<div class="elementor-column elementor-col-100 elementor-top-column elementor-element elementor-element-01fb0c9" data-id="01fb0c9" data-element_type="column" data-e-type="column">
+			<div class="elementor-widget-wrap elementor-element-populated">
+						<section class="elementor-section elementor-inner-section elementor-element elementor-element-9ee4fb0 elementor-section-boxed elementor-section-height-default elementor-section-height-default" data-id="9ee4fb0" data-element_type="section" data-e-type="section" data-settings="{&quot;jet_parallax_layout_list&quot;:[]}">
+						<div class="elementor-container elementor-column-gap-default">
+					<div class="elementor-column elementor-col-100 elementor-inner-column elementor-element elementor-element-441f675" data-id="441f675" data-element_type="column" data-e-type="column">
+			<div class="elementor-widget-wrap elementor-element-populated">
+						<div class="elementor-element elementor-element-bcb636c elementor-grid-3 elementor-grid-tablet-2 elementor-grid-mobile-1 elementor-posts--thumbnail-top elementor-card-shadow-yes elementor-posts__hover-gradient elementor-widget elementor-widget-posts" data-id="bcb636c" data-element_type="widget" data-e-type="widget" data-settings="{&quot;cards_columns&quot;:&quot;3&quot;,&quot;cards_columns_tablet&quot;:&quot;2&quot;,&quot;cards_columns_mobile&quot;:&quot;1&quot;,&quot;cards_row_gap&quot;:{&quot;unit&quot;:&quot;px&quot;,&quot;size&quot;:35,&quot;sizes&quot;:[]},&quot;cards_row_gap_tablet&quot;:{&quot;unit&quot;:&quot;px&quot;,&quot;size&quot;:&quot;&quot;,&quot;sizes&quot;:[]},&quot;cards_row_gap_mobile&quot;:{&quot;unit&quot;:&quot;px&quot;,&quot;size&quot;:&quot;&quot;,&quot;sizes&quot;:[]}}" data-widget_type="posts.cards">
+				<div class="elementor-widget-container">
+							<div class="elementor-posts-container elementor-posts elementor-posts--skin-cards elementor-grid" role="list">
+				<article class="elementor-post elementor-grid-item post-12467 post type-post status-publish format-standard has-post-thumbnail hentry category-noticias entry" role="listitem">
+			<div class="elementor-post__card">
+				<a class="elementor-post__thumbnail__link" href="https://arisp.com.br/nova-diretoria-da-arisp-rib-sp-para-o-bienio-2027-2028-2/" tabindex="-1" ><div class="elementor-post__thumbnail"><img loading="lazy" decoding="async" width="1408" height="752" src="https://arisp.com.br/wp-content/uploads/2026/11/noticia-id_2499.jpg" class="attachment-full size-full wp-image-12468" alt="" srcset="https://arisp.com.br/wp-content/uploads/2026/11/noticia-id_2499.jpg 1408w, https://arisp.com.br/wp-content/uploads/2026/11/noticia-id_2499-300x160.jpg 300w, https://arisp.com.br/wp-content/uploads/2026/11/noticia-id_2499-1024x547.jpg 1024w, https://arisp.com.br/wp-content/uploads/2026/11/noticia-id_2499-768x410.jpg 768w" sizes="(max-width: 1408px) 100vw, 1408px" /></div></a>
+				<div class="elementor-post__text">
+				<h3 class="elementor-post__title">
+			<a href="https://arisp.com.br/nova-diretoria-da-arisp-rib-sp-para-o-bienio-2027-2028-2/" >
+				Cartórios de Protesto de São Paulo promovem Semana Nome Limpo para facilitar a regularização de dívidas			</a>
+		</h3>
+				<div class="elementor-post__excerpt">
+			<p>Iniciativa do IEPTB/SP acontece de 30 de novembro a 5 de dezembro, contempla mais de 30 milhões de títulos protestados e oferece possibilidade de parcelamento em até 21 vezes no cartão de crédito.</p>
+		</div>
+		
+		<a class="elementor-post__read-more" href="https://arisp.com.br/nova-diretoria-da-arisp-rib-sp-para-o-bienio-2027-2028-2/" aria-label="Leia mais sobre Cartórios de Protesto de São Paulo promovem Semana Nome Limpo para facilitar a regularização de dívidas" tabindex="-1" >
+			Leia mais »		</a>
+
+				</div>
+				<div class="elementor-post__meta-data">
+					<span class="elementor-post-date">
+			27/11/2026		</span>
+				</div>
+					</div>
+		</article>
+				<article class="elementor-post elementor-grid-item post-12403 post type-post status-publish format-standard has-post-thumbnail hentry category-noticias entry" role="listitem">
+			<div class="elementor-post__card">
+				<a class="elementor-post__thumbnail__link" href="https://arisp.com.br/nova-diretoria-da-arisp-rib-sp-para-o-bienio-2027-2028/" tabindex="-1" ><div class="elementor-post__thumbnail"><img loading="lazy" decoding="async" width="1280" height="720" src="https://arisp.com.br/wp-content/uploads/2026/11/NT-SITE-1.png" class="attachment-full size-full wp-image-12401" alt="" srcset="https://arisp.com.br/wp-content/uploads/2026/11/NT-SITE-1.png 1280w, https://arisp.com.br/wp-content/uploads/2026/11/NT-SITE-1-300x169.png 300w, https://arisp.com.br/wp-content/uploads/2026/11/NT-SITE-1-1024x576.png 1024w, https://arisp.com.br/wp-content/uploads/2026/11/NT-SITE-1-768x432.png 768w" sizes="(max-width: 1280px) 100vw, 1280px" /></div></a>
+				<div class="elementor-post__text">
+				<h3 class="elementor-post__title">
+			<a href="https://arisp.com.br/nova-diretoria-da-arisp-rib-sp-para-o-bienio-2027-2028/" >
+				Nova diretoria da ARISP/RIB-SP para o biênio 2027–2028			</a>
+		</h3>
+				<div class="elementor-post__excerpt">
+			<p>A ARISP/RIB-SP elegeu sua nova diretoria para o biênio 2027–2028, sob a presidência de Frederico Jorge Vaz de Figueiredo Assad. A posse será em 1º de janeiro de 2027.</p>
+		</div>
+		
+		<a class="elementor-post__read-more" href="https://arisp.com.br/nova-diretoria-da-arisp-rib-sp-para-o-bienio-2027-2028/" aria-label="Leia mais sobre Nova diretoria da ARISP/RIB-SP para o biênio 2027–2028" tabindex="-1" >
+			Leia mais »		</a>
+
+				</div>
+				<div class="elementor-post__meta-data">
+					<span class="elementor-post-date">
+			25/11/2026		</span>
+				</div>
+					</div>
+		</article>
+				<article class="elementor-post elementor-grid-item post-12386 post type-post status-publish format-standard has-post-thumbnail hentry category-sem-categoria entry" role="listitem">
+			<div class="elementor-post__card">
+				<a class="elementor-post__thumbnail__link" href="https://arisp.com.br/moacyr-petrocelli-lanca-quinta-edicao-de-obra-sobre-alienacao-fiduciaria-de-bens-imoveis-durante-congresso-nacional-dos-cartorios/" tabindex="-1" ><div class="elementor-post__thumbnail"><img loading="lazy" decoding="async" width="2560" height="1706" src="https://arisp.com.br/wp-content/uploads/2026/11/foto-bloco-01.jpeg" class="attachment-full size-full wp-image-12398" alt="" srcset="https://arisp.com.br/wp-content/uploads/2026/11/foto-bloco-01.jpeg 2560w, https://arisp.com.br/wp-content/uploads/2026/11/foto-bloco-01-300x200.jpeg 300w, https://arisp.com.br/wp-content/uploads/2026/11/foto-bloco-01-1024x682.jpeg 1024w, https://arisp.com.br/wp-content/uploads/2026/11/foto-bloco-01-768x512.jpeg 768w, https://arisp.com.br/wp-content/uploads/2026/11/foto-bloco-01-1536x1024.jpeg 1536w, https://arisp.com.br/wp-content/uploads/2026/11/foto-bloco-01-2048x1365.jpeg 2048w, https://arisp.com.br/wp-content/uploads/2026/11/foto-bloco-01-1568x1045.jpeg 1568w" sizes="(max-width: 2560px) 100vw, 2560px" /></div></a>
+				<div class="elementor-post__text">
+				<h3 class="elementor-post__title">
+			<a href="https://arisp.com.br/moacyr-petrocelli-lanca-quinta-edicao-de-obra-sobre-alienacao-fiduciaria-de-bens-imoveis-durante-congresso-nacional-dos-cartorios/" >
+				Moacyr Petrocelli lança quinta edição de obra sobre alienação fiduciária de bens imóveis durante Congresso Nacional dos Cartórios			</a>
+		</h3>
+				<div class="elementor-post__excerpt">
+			<p>Moacyr Petrocelli lança quinta edição de obra sobre alienação fiduciária de bens imóveis durante Congresso Nacional dos Cartórios Diretor de Comunicação da Arisp/RIB-SP apresenta edição</p>
+		</div>
+		
+		<a class="elementor-post__read-more" href="https://arisp.com.br/moacyr-petrocelli-lanca-quinta-edicao-de-obra-sobre-alienacao-fiduciaria-de-bens-imoveis-durante-congresso-nacional-dos-cartorios/" aria-label="Leia mais sobre Moacyr Petrocelli lança quinta edição de obra sobre alienação fiduciária de bens imóveis durante Congresso Nacional dos Cartórios" tabindex="-1" >
+			Leia mais »		</a>
+
+				</div>
+				<div class="elementor-post__meta-data">
+					<span class="elementor-post-date">
+			18/11/2026		</span>
+				</div>
+					</div>
+		</article>
+				</div>
+		
+						</div>
+				</div>
+				<div class="elementor-element elementor-element-fea1022 elementor-align-center elementor-widget elementor-widget-button" data-id="fea1022" data-element_type="widget" data-e-type="widget" data-widget_type="button.default">
+				<div class="elementor-widget-container">
+									<div class="elementor-button-wrapper">
+					<a class="elementor-button elementor-button-link elementor-size-xs" href="https://arisp.com.br/?page_id=996">
+						<span class="elementor-button-content-wrapper">
+									<span class="elementor-button-text">Ver Todas</span>
+					</span>
+					</a>
+				</div>
+								</div>
+				</div>
+					</div>
+		</div>
+					</div>
+		</section>
+					</div>
+		</div>
+					</div>
+		</section>
+				<section class="elementor-section elementor-top-section elementor-element elementor-element-aef3191 elementor-section-full_width elementor-section-height-min-height elementor-section-items-bottom elementor-section-height-default" data-id="aef3191" data-element_type="section" data-e-type="section" data-settings="{&quot;background_background&quot;:&quot;classic&quot;,&quot;jet_parallax_layout_list&quot;:[]}">
+							<div class="elementor-background-overlay"></div>
+							<div class="elementor-container elementor-column-gap-no">
+					<div class="elementor-column elementor-col-100 elementor-top-column elementor-element elementor-element-7d975d0" data-id="7d975d0" data-element_type="column" data-e-type="column">
+			<div class="elementor-widget-wrap elementor-element-populated">
+						<section class="elementor-section elementor-inner-section elementor-element elementor-element-2efd9e1 elementor-section-boxed elementor-section-height-default elementor-section-height-default" data-id="2efd9e1" data-element_type="section" data-e-type="section" data-settings="{&quot;jet_parallax_layout_list&quot;:[]}">
+						<div class="elementor-container elementor-column-gap-default">
+					<div class="elementor-column elementor-col-50 elementor-inner-column elementor-element elementor-element-6ff39d0" data-id="6ff39d0" data-element_type="column" data-e-type="column">
+			<div class="elementor-widget-wrap elementor-element-populated">
+						<div class="elementor-element elementor-element-ca9c513 elementor-widget__width-initial elementor-widget elementor-widget-image" data-id="ca9c513" data-element_type="widget" data-e-type="widget" data-widget_type="image.default">
+				<div class="elementor-widget-container">
+															<img loading="lazy" decoding="async" width="620" height="155" src="https://arisp.com.br/wp-content/uploads/2026/04/Atibaia-2026.png" class="attachment-large size-large wp-image-11187" alt="" />															</div>
+				</div>
+					</div>
+		</div>
+				<div class="elementor-column elementor-col-50 elementor-inner-column elementor-element elementor-element-936c402" data-id="936c402" data-element_type="column" data-e-type="column">
+			<div class="elementor-widget-wrap elementor-element-populated">
+						<div class="elementor-element elementor-element-f8cab59 elementor-widget elementor-widget-heading" data-id="f8cab59" data-element_type="widget" data-e-type="widget" data-widget_type="heading.default">
+				<div class="elementor-widget-container">
+					<h3 class="elementor-heading-title elementor-size-default">Formação que acompanha a evolução do setor extrajudicial
+</h3>				</div>
+				</div>
+				<div class="elementor-element elementor-element-5eeb560 elementor-widget elementor-widget-text-editor" data-id="5eeb560" data-element_type="widget" data-e-type="widget" data-widget_type="text-editor.default">
+				<div class="elementor-widget-container">
+									<p style="text-align: left;">A Uniregistral, vinculada à Arisp/RIB-SP, evolui e passa a atuar como instituição de ensino superior credenciada pelo MEC. Agora somos uma Faculdade.<br />Um novo padrão de formação para o setor registral e notarial, com graduação própria, estrutura acadêmica e reconhecimento nacional.</p>								</div>
+				</div>
+				<div class="elementor-element elementor-element-04be8ed elementor-align-left elementor-mobile-align-justify elementor-widget elementor-widget-button" data-id="04be8ed" data-element_type="widget" data-e-type="widget" data-widget_type="button.default">
+				<div class="elementor-widget-container">
+									<div class="elementor-button-wrapper">
+					<a class="elementor-button elementor-button-link elementor-size-xs" href="https://lp.uniregistral.com.br/lancamento-mec" target="_blank">
+						<span class="elementor-button-content-wrapper">
+									<span class="elementor-button-text">Saiba mais sobre a graduação</span>
+					</span>
+					</a>
+				</div>
+								</div>
+				</div>
+				<div class="elementor-element elementor-element-5ea842d e-grid-align-left elementor-shape-rounded elementor-grid-0 elementor-widget elementor-widget-social-icons" data-id="5ea842d" data-element_type="widget" data-e-type="widget" data-widget_type="social-icons.default">
+				<div class="elementor-widget-container">
+							<div class="elementor-social-icons-wrapper elementor-grid" role="list">
+							<span class="elementor-grid-item" role="listitem">
+					<a class="elementor-icon elementor-social-icon elementor-social-icon-linkedin elementor-repeater-item-28c3ece" href="https://www.linkedin.com/company/uniregistral/" target="_blank">
+						<span class="elementor-screen-only">Linkedin</span>
+						<i aria-hidden="true" class="fab fa-linkedin"></i>					</a>
+				</span>
+							<span class="elementor-grid-item" role="listitem">
+					<a class="elementor-icon elementor-social-icon elementor-social-icon-instagram elementor-repeater-item-108fd5c" href="https://www.instagram.com/uniregistral/" target="_blank">
+						<span class="elementor-screen-only">Instagram</span>
+						<i aria-hidden="true" class="fab fa-instagram"></i>					</a>
+				</span>
+					</div>
+						</div>
+				</div>
+					</div>
+		</div>
+					</div>
+		</section>
+					</div>
+		</div>
+					</div>
+		</section>
+				<section class="elementor-section elementor-top-section elementor-element elementor-element-7d03114 elementor-section-boxed elementor-section-height-default elementor-section-height-default" data-id="7d03114" data-element_type="section" data-e-type="section" data-settings="{&quot;jet_parallax_layout_list&quot;:[]}">
+						<div class="elementor-container elementor-column-gap-default">
+					<div class="elementor-column elementor-col-100 elementor-top-column elementor-element elementor-element-48662c3" data-id="48662c3" data-element_type="column" data-e-type="column">
+			<div class="elementor-widget-wrap elementor-element-populated">
+						<div class="elementor-element elementor-element-8602fd6 elementor-widget elementor-widget-menu-anchor" data-id="8602fd6" data-element_type="widget" data-e-type="widget" data-widget_type="menu-anchor.default">
+				<div class="elementor-widget-container">
+							<div class="elementor-menu-anchor" id="parceiros"></div>
+						</div>
+				</div>
+				<div class="elementor-element elementor-element-0ac5ef8 elementor-widget elementor-widget-heading" data-id="0ac5ef8" data-element_type="widget" data-e-type="widget" data-widget_type="heading.default">
+				<div class="elementor-widget-container">
+					<h2 class="elementor-heading-title elementor-size-default">Parceiros Arisp</h2>				</div>
+				</div>
+					</div>
+		</div>
+					</div>
+		</section>
+		<div class="elementor-element elementor-element-fffb939 elementor-hidden-desktop elementor-hidden-tablet elementor-hidden-mobile e-flex e-con-boxed e-con e-parent" data-id="fffb939" data-element_type="container" data-e-type="container" data-settings="{&quot;jet_parallax_layout_list&quot;:[]}">
+					<div class="e-con-inner">
+				<div class="elementor-element elementor-element-0c4f46d elementor-widget__width-initial elementor-widget elementor-widget-image" data-id="0c4f46d" data-element_type="widget" data-e-type="widget" data-widget_type="image.default">
+				<div class="elementor-widget-container">
+																<a href="https://www.registrodeimoveis.org.br/" target="_blank">
+							<img loading="lazy" decoding="async" width="301" height="120" src="https://arisp.com.br/wp-content/uploads/2023/07/Design-sem-nome-4.png" class="attachment-full size-full wp-image-4448" alt="" />								</a>
+															</div>
+				</div>
+				<div class="elementor-element elementor-element-af371bf elementor-widget__width-initial elementor-widget elementor-widget-image" data-id="af371bf" data-element_type="widget" data-e-type="widget" data-widget_type="image.default">
+				<div class="elementor-widget-container">
+																<a href="https://registradores.onr.org.br/" target="_blank">
+							<img loading="lazy" decoding="async" width="1634" height="388" src="https://arisp.com.br/wp-content/uploads/2024/07/ONR-Azul.png" class="attachment-full size-full wp-image-7229" alt="" />								</a>
+															</div>
+				</div>
+				<div class="elementor-element elementor-element-bb06007 elementor-widget__width-initial elementor-widget elementor-widget-image" data-id="bb06007" data-element_type="widget" data-e-type="widget" data-widget_type="image.default">
+				<div class="elementor-widget-container">
+																<a href="https://rares.org.br/" target="_blank">
+							<img loading="lazy" decoding="async" width="2017" height="1748" src="https://arisp.com.br/wp-content/uploads/2022/10/logo-rares-vetor-1.png" class="attachment-full size-full wp-image-1044" alt="" />								</a>
+															</div>
+				</div>
+				<div class="elementor-element elementor-element-34e9ed0 elementor-widget__width-initial elementor-widget elementor-widget-image" data-id="34e9ed0" data-element_type="widget" data-e-type="widget" data-widget_type="image.default">
+				<div class="elementor-widget-container">
+																<a href="https://www.tvjustica.jus.br/index/ver-detalhe-programa/idPrograma/473962" target="_blank">
+							<img loading="lazy" decoding="async" width="301" height="120" src="https://arisp.com.br/wp-content/uploads/2023/05/cartorio-contemporaneo.png" class="attachment-full size-full wp-image-3602" alt="" />								</a>
+															</div>
+				</div>
+					</div>
+				</div>
+		<div class="elementor-element elementor-element-adbd18f elementor-hidden-desktop elementor-hidden-tablet elementor-hidden-mobile e-flex e-con-boxed e-con e-parent" data-id="adbd18f" data-element_type="container" data-e-type="container" data-settings="{&quot;jet_parallax_layout_list&quot;:[]}">
+					<div class="e-con-inner">
+				<div class="elementor-element elementor-element-4348a04 elementor-widget__width-initial elementor-widget elementor-widget-image" data-id="4348a04" data-element_type="widget" data-e-type="widget" data-widget_type="image.default">
+				<div class="elementor-widget-container">
+																<a href="https://epd.edu.br/" target="_blank">
+							<img loading="lazy" decoding="async" width="600" height="376" src="https://arisp.com.br/wp-content/uploads/2025/05/Design-sem-nome-5.png" class="attachment-full size-full wp-image-8965" alt="" />								</a>
+															</div>
+				</div>
+				<div class="elementor-element elementor-element-dd9ef96 elementor-widget__width-initial elementor-widget elementor-widget-image" data-id="dd9ef96" data-element_type="widget" data-e-type="widget" data-widget_type="image.default">
+				<div class="elementor-widget-container">
+																<a href="https://www.cursoprojetocartorios.com.br/" target="_blank">
+							<img loading="lazy" decoding="async" width="600" height="376" src="https://arisp.com.br/wp-content/uploads/2025/05/Logo-Projeto-Cartorios-Sem-fundo-2.png" class="attachment-full size-full wp-image-8955" alt="" />								</a>
+															</div>
+				</div>
+				<div class="elementor-element elementor-element-a7a7cdb elementor-widget__width-initial elementor-widget elementor-widget-image" data-id="a7a7cdb" data-element_type="widget" data-e-type="widget" data-widget_type="image.default">
+				<div class="elementor-widget-container">
+																<a href="https://www.cctec.com.br/" target="_blank">
+							<img loading="lazy" decoding="async" width="600" height="376" src="https://arisp.com.br/wp-content/uploads/2025/05/Design-sem-nome-7.png" class="attachment-full size-full wp-image-8971" alt="" />								</a>
+															</div>
+				</div>
+					</div>
+				</div>
+		<div class="elementor-element elementor-element-0fac4d0 e-flex e-con-boxed e-con e-parent" data-id="0fac4d0" data-element_type="container" data-e-type="container" data-settings="{&quot;jet_parallax_layout_list&quot;:[]}">
+					<div class="e-con-inner">
+				<div class="elementor-element elementor-element-ec4be65 elementor-widget-mobile__width-initial elementor-widget elementor-widget-jet-listing-grid" data-id="ec4be65" data-element_type="widget" data-e-type="widget" data-settings="{&quot;columns&quot;:&quot;6&quot;,&quot;columns_mobile&quot;:&quot;1&quot;}" data-widget_type="jet-listing-grid.default">
+				<div class="elementor-widget-container">
+					<div class="jet-listing-grid jet-listing"><div class="jet-listing-grid__slider" data-slider_options="{&quot;autoplaySpeed&quot;:5000,&quot;autoplay&quot;:true,&quot;pauseOnHover&quot;:false,&quot;infinite&quot;:true,&quot;centerMode&quot;:false,&quot;speed&quot;:500,&quot;arrows&quot;:true,&quot;dots&quot;:false,&quot;slidesToScroll&quot;:1,&quot;prevArrow&quot;:&quot;&lt;div class=&#039;jet-listing-grid__slider-icon prev-arrow &#039; role=&#039;button&#039; aria-label=&#039;Previous&#039;&gt;&lt;svg width=&#039;180&#039; height=&#039;180&#039; viewBox=&#039;0 0 180 180&#039; fill=&#039;none&#039; xmlns=&#039;http:\/\/www.w3.org\/2000\/svg&#039;&gt;&lt;path d=&#039;M119 47.3166C119 48.185 118.668 48.9532 118.003 49.6212L78.8385 89L118.003 128.379C118.668 129.047 119 129.815 119 130.683C119 131.552 118.668 132.32 118.003 132.988L113.021 137.998C112.356 138.666 111.592 139 110.729 139C109.865 139 109.101 138.666 108.436 137.998L61.9966 91.3046C61.3322 90.6366 61 89.8684 61 89C61 88.1316 61.3322 87.3634 61.9966 86.6954L108.436 40.002C109.101 39.334 109.865 39 110.729 39C111.592 39 112.356 39.334 113.021 40.002L118.003 45.012C118.668 45.68 119 46.4482 119 47.3166Z&#039; fill=&#039;black&#039;\/&gt;&lt;\/svg&gt;&lt;\/div&gt;&quot;,&quot;nextArrow&quot;:&quot;&lt;div class=&#039;jet-listing-grid__slider-icon next-arrow &#039; role=&#039;button&#039; aria-label=&#039;Next&#039;&gt;&lt;svg width=&#039;180&#039; height=&#039;180&#039; viewBox=&#039;0 0 180 180&#039; fill=&#039;none&#039; xmlns=&#039;http:\/\/www.w3.org\/2000\/svg&#039;&gt;&lt;path d=&#039;M119 47.3166C119 48.185 118.668 48.9532 118.003 49.6212L78.8385 89L118.003 128.379C118.668 129.047 119 129.815 119 130.683C119 131.552 118.668 132.32 118.003 132.988L113.021 137.998C112.356 138.666 111.592 139 110.729 139C109.865 139 109.101 138.666 108.436 137.998L61.9966 91.3046C61.3322 90.6366 61 89.8684 61 89C61 88.1316 61.3322 87.3634 61.9966 86.6954L108.436 40.002C109.101 39.334 109.865 39 110.729 39C111.592 39 112.356 39.334 113.021 40.002L118.003 45.012C118.668 45.68 119 46.4482 119 47.3166Z&#039; fill=&#039;black&#039;\/&gt;&lt;\/svg&gt;&lt;\/div&gt;&quot;,&quot;rtl&quot;:false,&quot;itemsCount&quot;:7,&quot;fade&quot;:false,&quot;slidesToShow&quot;:{&quot;desktop&quot;:6,&quot;tablet&quot;:6,&quot;mobile&quot;:1}}" dir="ltr"><div class="jet-listing-grid__items grid-col-desk-6 grid-col-tablet-6 grid-col-mobile-1 jet-listing-grid--9139" data-queried-id="9491|WP_Post" data-nav="{&quot;enabled&quot;:false,&quot;type&quot;:null,&quot;more_el&quot;:null,&quot;query&quot;:[],&quot;widget_settings&quot;:{&quot;lisitng_id&quot;:9139,&quot;posts_num&quot;:1000,&quot;columns&quot;:6,&quot;columns_tablet&quot;:6,&quot;columns_mobile&quot;:1,&quot;is_archive_template&quot;:&quot;&quot;,&quot;post_status&quot;:[&quot;publish&quot;],&quot;use_random_posts_num&quot;:&quot;&quot;,&quot;max_posts_num&quot;:9,&quot;not_found_message&quot;:&quot;No data was found&quot;,&quot;is_masonry&quot;:false,&quot;equal_columns_height&quot;:&quot;&quot;,&quot;use_load_more&quot;:&quot;&quot;,&quot;load_more_id&quot;:&quot;&quot;,&quot;load_more_type&quot;:&quot;click&quot;,&quot;load_more_offset&quot;:{&quot;unit&quot;:&quot;px&quot;,&quot;size&quot;:0,&quot;sizes&quot;:[]},&quot;use_custom_post_types&quot;:&quot;&quot;,&quot;custom_post_types&quot;:[],&quot;hide_widget_if&quot;:&quot;&quot;,&quot;carousel_enabled&quot;:&quot;yes&quot;,&quot;slides_to_scroll&quot;:&quot;1&quot;,&quot;arrows&quot;:&quot;true&quot;,&quot;arrow_icon&quot;:&quot;fa fa-angle-left&quot;,&quot;dots&quot;:&quot;&quot;,&quot;autoplay&quot;:&quot;true&quot;,&quot;pause_on_hover&quot;:&quot;true&quot;,&quot;autoplay_speed&quot;:5000,&quot;infinite&quot;:&quot;true&quot;,&quot;center_mode&quot;:&quot;&quot;,&quot;effect&quot;:&quot;slide&quot;,&quot;speed&quot;:500,&quot;inject_alternative_items&quot;:&quot;&quot;,&quot;injection_items&quot;:[],&quot;scroll_slider_enabled&quot;:&quot;&quot;,&quot;scroll_slider_on&quot;:[&quot;desktop&quot;,&quot;tablet&quot;,&quot;mobile&quot;],&quot;custom_query&quot;:false,&quot;custom_query_id&quot;:&quot;&quot;,&quot;_element_id&quot;:&quot;&quot;}}" data-page="1" data-pages="1" data-listing-source="posts" data-listing-id="9139" data-query-id=""><div class="jet-listing-grid__item jet-listing-dynamic-post-12273" data-post-id="12273" >		<div data-elementor-type="jet-listing-items" data-elementor-id="9139" class="elementor elementor-9139" data-elementor-post-type="jet-engine">
+				<div class="elementor-element elementor-element-8d176f9 e-flex e-con-boxed e-con e-parent" data-id="8d176f9" data-element_type="container" data-e-type="container" data-settings="{&quot;jet_parallax_layout_list&quot;:[]}">
+					<div class="e-con-inner">
+				<div class="elementor-element elementor-element-cd94573 jedv-enabled--yes elementor-widget elementor-widget-jet-listing-dynamic-image" data-id="cd94573" data-element_type="widget" data-e-type="widget" data-widget_type="jet-listing-dynamic-image.default">
+				<div class="elementor-widget-container">
+					<div class="jet-listing jet-listing-dynamic-image"><a href="https://loja.ykeditora.com/" class="jet-listing-dynamic-image__link" target="_blank"><img decoding="async" width="301" height="120" src="https://arisp.com.br/wp-content/uploads/2026/10/Yk.jpg" class="jet-listing-dynamic-image__img attachment-full size-full" alt="Yk" loading="eager" /></a></div>				</div>
+				</div>
+					</div>
+				</div>
+				</div>
+		</div><div class="jet-listing-grid__item jet-listing-dynamic-post-12270" data-post-id="12270" >		<div data-elementor-type="jet-listing-items" data-elementor-id="9139" class="elementor elementor-9139" data-elementor-post-type="jet-engine">
+				<div class="elementor-element elementor-element-8d176f9 e-flex e-con-boxed e-con e-parent" data-id="8d176f9" data-element_type="container" data-e-type="container" data-settings="{&quot;jet_parallax_layout_list&quot;:[]}">
+					<div class="e-con-inner">
+				<div class="elementor-element elementor-element-cd94573 jedv-enabled--yes elementor-widget elementor-widget-jet-listing-dynamic-image" data-id="cd94573" data-element_type="widget" data-e-type="widget" data-widget_type="jet-listing-dynamic-image.default">
+				<div class="elementor-widget-container">
+					<div class="jet-listing jet-listing-dynamic-image"><a href="https://wellhub.com/" class="jet-listing-dynamic-image__link" target="_blank"><img decoding="async" width="301" height="120" src="https://arisp.com.br/wp-content/uploads/2026/10/weelhub.jpg" class="jet-listing-dynamic-image__img attachment-full size-full" alt="weelhub" loading="eager" /></a></div>				</div>
+				</div>
+					</div>
+				</div>
+				</div>
+		</div><div class="jet-listing-grid__item jet-listing-dynamic-post-11831" data-post-id="11831" >		<div data-elementor-type="jet-listing-items" data-elementor-id="9139" class="elementor elementor-9139" data-elementor-post-type="jet-engine">
+				<div class="elementor-element elementor-element-8d176f9 e-flex e-con-boxed e-con e-parent" data-id="8d176f9" data-element_type="container" data-e-type="container" data-settings="{&quot;jet_parallax_layout_list&quot;:[]}">
+					<div class="e-con-inner">
+				<div class="elementor-element elementor-element-cd94573 jedv-enabled--yes elementor-widget elementor-widget-jet-listing-dynamic-image" data-id="cd94573" data-element_type="widget" data-e-type="widget" data-widget_type="jet-listing-dynamic-image.default">
+				<div class="elementor-widget-container">
+					<div class="jet-listing jet-listing-dynamic-image"><img decoding="async" width="301" height="120" src="https://arisp.com.br/wp-content/uploads/2026/07/Dell_Tech.jpg" class="jet-listing-dynamic-image__img attachment-full size-full" alt="Dell_Tech" loading="eager" /></div>				</div>
+				</div>
+					</div>
+				</div>
+				</div>
+		</div><div class="jet-listing-grid__item jet-listing-dynamic-post-9206" data-post-id="9206" >		<div data-elementor-type="jet-listing-items" data-elementor-id="9139" class="elementor elementor-9139" data-elementor-post-type="jet-engine">
+				<div class="elementor-element elementor-element-8d176f9 e-flex e-con-boxed e-con e-parent" data-id="8d176f9" data-element_type="container" data-e-type="container" data-settings="{&quot;jet_parallax_layout_list&quot;:[]}">
+					<div class="e-con-inner">
+				<div class="elementor-element elementor-element-cd94573 jedv-enabled--yes elementor-widget elementor-widget-jet-listing-dynamic-image" data-id="cd94573" data-element_type="widget" data-e-type="widget" data-widget_type="jet-listing-dynamic-image.default">
+				<div class="elementor-widget-container">
+					<div class="jet-listing jet-listing-dynamic-image"><a href="https://www.cursoprojetocartorios.com.br/" class="jet-listing-dynamic-image__link" target="_blank"><img decoding="async" width="600" height="376" src="https://arisp.com.br/wp-content/uploads/2025/05/Logo-Projeto-Cartorios-Sem-fundo-2-1.png" class="jet-listing-dynamic-image__img attachment-full size-full" alt="Logo-Projeto-Cartorios-Sem-fundo-2" loading="eager" /></a></div>				</div>
+				</div>
+					</div>
+				</div>
+				</div>
+		</div><div class="jet-listing-grid__item jet-listing-dynamic-post-9202" data-post-id="9202" >		<div data-elementor-type="jet-listing-items" data-elementor-id="9139" class="elementor elementor-9139" data-elementor-post-type="jet-engine">
+				<div class="elementor-element elementor-element-8d176f9 e-flex e-con-boxed e-con e-parent" data-id="8d176f9" data-element_type="container" data-e-type="container" data-settings="{&quot;jet_parallax_layout_list&quot;:[]}">
+					<div class="e-con-inner">
+				<div class="elementor-element elementor-element-cd94573 jedv-enabled--yes elementor-widget elementor-widget-jet-listing-dynamic-image" data-id="cd94573" data-element_type="widget" data-e-type="widget" data-widget_type="jet-listing-dynamic-image.default">
+				<div class="elementor-widget-container">
+					<div class="jet-listing jet-listing-dynamic-image"><a href="https://registradores.onr.org.br/" class="jet-listing-dynamic-image__link" target="_blank"><img decoding="async" width="1634" height="388" src="https://arisp.com.br/wp-content/uploads/2025/05/ONR-Azul.png" class="jet-listing-dynamic-image__img attachment-full size-full" alt="ONR-Azul" loading="eager" /></a></div>				</div>
+				</div>
+					</div>
+				</div>
+				</div>
+		</div><div class="jet-listing-grid__item jet-listing-dynamic-post-9176" data-post-id="9176" >		<div data-elementor-type="jet-listing-items" data-elementor-id="9139" class="elementor elementor-9139" data-elementor-post-type="jet-engine">
+				<div class="elementor-element elementor-element-8d176f9 e-flex e-con-boxed e-con e-parent" data-id="8d176f9" data-element_type="container" data-e-type="container" data-settings="{&quot;jet_parallax_layout_list&quot;:[]}">
+					<div class="e-con-inner">
+				<div class="elementor-element elementor-element-cd94573 jedv-enabled--yes elementor-widget elementor-widget-jet-listing-dynamic-image" data-id="cd94573" data-element_type="widget" data-e-type="widget" data-widget_type="jet-listing-dynamic-image.default">
+				<div class="elementor-widget-container">
+					<div class="jet-listing jet-listing-dynamic-image"><a href="https://www.registrodeimoveis.org.br/" class="jet-listing-dynamic-image__link" target="_blank"><img decoding="async" width="301" height="120" src="https://arisp.com.br/wp-content/uploads/2025/05/Design-sem-nome-4-1.png" class="jet-listing-dynamic-image__img attachment-full size-full" alt="Design-sem-nome-4" loading="eager" /></a></div>				</div>
+				</div>
+					</div>
+				</div>
+				</div>
+		</div><div class="jet-listing-grid__item jet-listing-dynamic-post-9133" data-post-id="9133" >		<div data-elementor-type="jet-listing-items" data-elementor-id="9139" class="elementor elementor-9139" data-elementor-post-type="jet-engine">
+				<div class="elementor-element elementor-element-8d176f9 e-flex e-con-boxed e-con e-parent" data-id="8d176f9" data-element_type="container" data-e-type="container" data-settings="{&quot;jet_parallax_layout_list&quot;:[]}">
+					<div class="e-con-inner">
+				<div class="elementor-element elementor-element-cd94573 jedv-enabled--yes elementor-widget elementor-widget-jet-listing-dynamic-image" data-id="cd94573" data-element_type="widget" data-e-type="widget" data-widget_type="jet-listing-dynamic-image.default">
+				<div class="elementor-widget-container">
+					<div class="jet-listing jet-listing-dynamic-image"><a href="https://www.cctec.com.br/" class="jet-listing-dynamic-image__link" target="_blank"><img decoding="async" width="600" height="376" src="https://arisp.com.br/wp-content/uploads/2025/05/Design-sem-nome-7.png" class="jet-listing-dynamic-image__img attachment-full size-full" alt="Design sem nome (7)" loading="eager" /></a></div>				</div>
+				</div>
+					</div>
+				</div>
+				</div>
+		</div></div></div></div>				</div>
+				</div>
+					</div>
+				</div>
+		<div class="elementor-element elementor-element-d847513 e-flex e-con-boxed e-con e-parent" data-id="d847513" data-element_type="container" data-e-type="container" data-settings="{&quot;background_background&quot;:&quot;classic&quot;,&quot;jet_parallax_layout_list&quot;:[]}">
+					<div class="e-con-inner">
+		<div class="elementor-element elementor-element-4cc38a4 e-con-full e-flex e-con e-child" data-id="4cc38a4" data-element_type="container" data-e-type="container" data-settings="{&quot;jet_parallax_layout_list&quot;:[]}">
+				<div class="elementor-element elementor-element-0b85ab3 elementor-widget elementor-widget-menu-anchor" data-id="0b85ab3" data-element_type="widget" data-e-type="widget" data-widget_type="menu-anchor.default">
+				<div class="elementor-widget-container">
+							<div class="elementor-menu-anchor" id="contato"></div>
+						</div>
+				</div>
+		<div class="elementor-element elementor-element-4c62954 e-con-full e-flex e-con e-child" data-id="4c62954" data-element_type="container" data-e-type="container" data-settings="{&quot;jet_parallax_layout_list&quot;:[]}">
+				<div class="elementor-element elementor-element-3977db6 elementor-widget elementor-widget-text-editor" data-id="3977db6" data-element_type="widget" data-e-type="widget" data-widget_type="text-editor.default">
+				<div class="elementor-widget-container">
+									<p><strong>Entre em contato conosco e esclareça as suas dúvidas:</strong></p>								</div>
+				</div>
+				</div>
+		<div class="elementor-element elementor-element-cd93609 e-con-full e-flex e-con e-child" data-id="cd93609" data-element_type="container" data-e-type="container" data-settings="{&quot;jet_parallax_layout_list&quot;:[]}">
+		<div class="elementor-element elementor-element-87f0e92 e-con-full e-flex e-con e-child" data-id="87f0e92" data-element_type="container" data-e-type="container" data-settings="{&quot;background_background&quot;:&quot;classic&quot;,&quot;jet_parallax_layout_list&quot;:[]}">
+				<div class="elementor-element elementor-element-0ceaea8 elementor-widget elementor-widget-shortcode" data-id="0ceaea8" data-element_type="widget" data-e-type="widget" data-widget_type="shortcode.default">
+				<div class="elementor-widget-container">
+							<div class="elementor-shortcode">
+<div class="wpcf7 no-js" id="wpcf7-f179-p9491-o1" lang="pt-BR" dir="ltr" data-wpcf7-id="179">
+<div class="screen-reader-response"><p role="status" aria-live="polite" aria-atomic="true"></p> <ul></ul></div>
+<form action="/#wpcf7-f179-p9491-o1" method="post" class="wpcf7-form init" aria-label="Formulários de contato" novalidate="novalidate" data-status="init">
+<fieldset class="hidden-fields-container"><input type="hidden" name="_wpcf7" value="179" /><input type="hidden" name="_wpcf7_version" value="6.1.7" /><input type="hidden" name="_wpcf7_locale" value="pt_BR" /><input type="hidden" name="_wpcf7_unit_tag" value="wpcf7-f179-p9491-o1" /><input type="hidden" name="_wpcf7_container_post" value="9491" /><input type="hidden" name="_wpcf7_posted_data_hash" value="" /><input type="hidden" name="_wpcf7_recaptcha_response" value="" />
+</fieldset>
+<p><label> Nome<br />
+<span class="wpcf7-form-control-wrap" data-name="your-name"><input size="40" maxlength="400" class="wpcf7-form-control wpcf7-text wpcf7-validates-as-required" aria-required="true" aria-invalid="false" value="" type="text" name="your-name" /></span> </label>
+</p>
+<p><label> E-mail<br />
+<span class="wpcf7-form-control-wrap" data-name="your-email"><input size="40" maxlength="400" class="wpcf7-form-control wpcf7-email wpcf7-validates-as-required wpcf7-text wpcf7-validates-as-email" aria-required="true" aria-invalid="false" value="" type="email" name="your-email" /></span> </label>
+</p>
+<p><label> Assunto<br />
+<span class="wpcf7-form-control-wrap" data-name="your-subject"><input size="40" maxlength="400" class="wpcf7-form-control wpcf7-text wpcf7-validates-as-required" aria-required="true" aria-invalid="false" value="" type="text" name="your-subject" /></span> </label>
+</p>
+<p><label> Mensagem<br />
+<span class="wpcf7-form-control-wrap" data-name="your-message"><textarea cols="40" rows="10" maxlength="2000" class="wpcf7-form-control wpcf7-textarea wpcf7-validates-as-required" aria-required="true" aria-invalid="false" name="your-message"></textarea></span> </label>
+</p>
+
+<p><input class="wpcf7-form-control wpcf7-submit has-spinner" type="submit" value="Enviar" />
+</p><div class="wpcf7-response-output" aria-hidden="true"></div>
+</form>
+</div>
+</div>
+						</div>
+				</div>
+				</div>
+		<div class="elementor-element elementor-element-a0a92c5 e-con-full e-flex e-con e-child" data-id="a0a92c5" data-element_type="container" data-e-type="container" data-settings="{&quot;jet_parallax_layout_list&quot;:[]}">
+				<div class="elementor-element elementor-element-5e7cede elementor-widget elementor-widget-image" data-id="5e7cede" data-element_type="widget" data-e-type="widget" data-widget_type="image.default">
+				<div class="elementor-widget-container">
+															<img loading="lazy" decoding="async" width="608" height="94" src="https://arisp.com.br/wp-content/uploads/2026/11/ARISP-RIB-SP.png" class="attachment-large size-large wp-image-12361" alt="" srcset="https://arisp.com.br/wp-content/uploads/2026/11/ARISP-RIB-SP.png 608w, https://arisp.com.br/wp-content/uploads/2026/11/ARISP-RIB-SP-300x46.png 300w" sizes="(max-width: 608px) 100vw, 608px" />															</div>
+				</div>
+				<div class="elementor-element elementor-element-2f4947a elementor-align-start elementor-mobile-align-center elementor-widget__width-inherit elementor-icon-list--layout-traditional elementor-list-item-link-full_width elementor-widget elementor-widget-icon-list" data-id="2f4947a" data-element_type="widget" data-e-type="widget" data-widget_type="icon-list.default">
+				<div class="elementor-widget-container">
+							<ul class="elementor-icon-list-items">
+							<li class="elementor-icon-list-item">
+											<span class="elementor-icon-list-icon">
+							<i aria-hidden="true" class="fas fa-phone-alt"></i>						</span>
+										<span class="elementor-icon-list-text">(11) 5990-0655</span>
+									</li>
+								<li class="elementor-icon-list-item">
+											<span class="elementor-icon-list-icon">
+							<i aria-hidden="true" class="fas fa-mail-bulk"></i>						</span>
+										<span class="elementor-icon-list-text">arisp@arisp.com.br</span>
+									</li>
+								<li class="elementor-icon-list-item">
+											<span class="elementor-icon-list-icon">
+							<i aria-hidden="true" class="fas fa-location-arrow"></i>						</span>
+										<span class="elementor-icon-list-text">Av. Paulista, 1776 - 15º andar <br> Bela Vista - São Paulo - SP <br> CEP 01310-200</span>
+									</li>
+						</ul>
+						</div>
+				</div>
+				</div>
+				</div>
+				</div>
+					</div>
+				</div>
+				</div>
+				<footer data-elementor-type="footer" data-elementor-id="9507" class="elementor elementor-9507 elementor-location-footer" data-elementor-post-type="elementor_library">
+			<div class="elementor-element elementor-element-404b61f e-flex e-con-boxed e-con e-parent" data-id="404b61f" data-element_type="container" data-e-type="container" data-settings="{&quot;background_background&quot;:&quot;classic&quot;,&quot;jet_parallax_layout_list&quot;:[]}">
+					<div class="e-con-inner">
+		<div class="elementor-element elementor-element-8332cfb e-con-full e-flex e-con e-child" data-id="8332cfb" data-element_type="container" data-e-type="container" data-settings="{&quot;jet_parallax_layout_list&quot;:[]}">
+		<div class="elementor-element elementor-element-0d90d59 e-con-full e-flex e-con e-child" data-id="0d90d59" data-element_type="container" data-e-type="container" data-settings="{&quot;jet_parallax_layout_list&quot;:[]}">
+				<div class="elementor-element elementor-element-8bd4909 elementor-widget__width-initial elementor-widget elementor-widget-image" data-id="8bd4909" data-element_type="widget" data-e-type="widget" data-widget_type="image.default">
+				<div class="elementor-widget-container">
+															<img width="2560" height="549" src="https://arisp.com.br/wp-content/uploads/2025/08/RIB-SP-scaled.png" class="attachment-full size-full wp-image-12365" alt="" srcset="https://arisp.com.br/wp-content/uploads/2025/08/RIB-SP-scaled.png 2560w, https://arisp.com.br/wp-content/uploads/2025/08/RIB-SP-300x64.png 300w, https://arisp.com.br/wp-content/uploads/2025/08/RIB-SP-1024x220.png 1024w, https://arisp.com.br/wp-content/uploads/2025/08/RIB-SP-768x165.png 768w, https://arisp.com.br/wp-content/uploads/2025/08/RIB-SP-1536x329.png 1536w, https://arisp.com.br/wp-content/uploads/2025/08/RIB-SP-2048x439.png 2048w, https://arisp.com.br/wp-content/uploads/2025/08/RIB-SP-1568x336.png 1568w" sizes="(max-width: 2560px) 100vw, 2560px" />															</div>
+				</div>
+				<div class="elementor-element elementor-element-8f0ff10 elementor-widget__width-initial elementor-widget elementor-widget-image" data-id="8f0ff10" data-element_type="widget" data-e-type="widget" data-widget_type="image.default">
+				<div class="elementor-widget-container">
+															<img src="https://arisp.com.br/wp-content/uploads/2025/08/Arisp-1.png" title="Arisp" alt="Arisp" loading="lazy" />															</div>
+				</div>
+				</div>
+				<div class="elementor-element elementor-element-7f75dcf elementor-widget-divider--view-line elementor-widget elementor-widget-divider" data-id="7f75dcf" data-element_type="widget" data-e-type="widget" data-widget_type="divider.default">
+				<div class="elementor-widget-container">
+							<div class="elementor-divider">
+			<span class="elementor-divider-separator">
+						</span>
+		</div>
+						</div>
+				</div>
+				<div class="elementor-element elementor-element-3437cd8 e-grid-align-mobile-center elementor-shape-rounded elementor-grid-0 e-grid-align-center elementor-widget elementor-widget-social-icons" data-id="3437cd8" data-element_type="widget" data-e-type="widget" data-widget_type="social-icons.default">
+				<div class="elementor-widget-container">
+							<div class="elementor-social-icons-wrapper elementor-grid" role="list">
+							<span class="elementor-grid-item" role="listitem">
+					<a class="elementor-icon elementor-social-icon elementor-social-icon-facebook-f elementor-repeater-item-4e33fb4" href="https://www.facebook.com/ARISPBR%20" target="_blank">
+						<span class="elementor-screen-only">Facebook-f</span>
+						<i aria-hidden="true" class="fab fa-facebook-f"></i>					</a>
+				</span>
+							<span class="elementor-grid-item" role="listitem">
+					<a class="elementor-icon elementor-social-icon elementor-social-icon-youtube elementor-repeater-item-5192ce6" href="https://www.youtube.com/c/Uniregistral" target="_blank">
+						<span class="elementor-screen-only">Youtube</span>
+						<i aria-hidden="true" class="fab fa-youtube"></i>					</a>
+				</span>
+							<span class="elementor-grid-item" role="listitem">
+					<a class="elementor-icon elementor-social-icon elementor-social-icon-linkedin-in elementor-repeater-item-224fb7b" href="https://www.linkedin.com/company/arisp/" target="_blank">
+						<span class="elementor-screen-only">Linkedin-in</span>
+						<i aria-hidden="true" class="fab fa-linkedin-in"></i>					</a>
+				</span>
+					</div>
+						</div>
+				</div>
+				<div class="elementor-element elementor-element-83c501a elementor-widget elementor-widget-text-editor" data-id="83c501a" data-element_type="widget" data-e-type="widget" data-widget_type="text-editor.default">
+				<div class="elementor-widget-container">
+									<p>2026 © Arisp &#8211; Todos os direitos reservados | <a class="linkPrivacy" href="https://arisp.com.br/termos-de-uso/">Termos de uso</a> | <a class="linkPrivacy" href="https://arisp.com.br/politica_de_privacidade">Privacidade &#8211; LGPD</a> | by <a class="linkPrivacy" href="https://jaydesign.net/" target="_blank" rel="noopener">Jay Design</a></p>								</div>
+				</div>
+				</div>
+					</div>
+				</div>
+				</footer>
+		
+<div id="jet-popup-4771" class="jet-popup jet-popup--front-mode jet-popup--hide-state jet-popup--animation-fade" data-settings="{&quot;id&quot;:4771,&quot;jet-popup-id&quot;:&quot;jet-popup-4771&quot;,&quot;type&quot;:&quot;default&quot;,&quot;animation&quot;:&quot;fade&quot;,&quot;open-trigger&quot;:&quot;attach&quot;,&quot;close-event&quot;:&quot;none&quot;,&quot;\u0441lose-event-anchor&quot;:&quot;&quot;,&quot;page-load-delay&quot;:1,&quot;user-inactivity-time&quot;:1,&quot;scrolled-to&quot;:10,&quot;on-date&quot;:&quot;2023-11-12 11:54&quot;,&quot;on-time-start&quot;:&quot;&quot;,&quot;on-time-end&quot;:&quot;&quot;,&quot;custom-selector&quot;:&quot;.custom&quot;,&quot;prevent-scrolling&quot;:false,&quot;show-once&quot;:false,&quot;show-again-delay&quot;:&quot;none&quot;,&quot;use-ajax&quot;:true,&quot;force-ajax&quot;:true,&quot;close-on-overlay-click&quot;:true,&quot;content-type&quot;:&quot;elementor&quot;}"><div class="jet-popup__inner"><div class="jet-popup__overlay"><div class="jet-popup-loader"></div></div><div class="jet-popup__container"><div class="jet-popup__container-inner"><div class="jet-popup__container-overlay"></div><div class="jet-popup__container-content"></div></div><div class="jet-popup__close-button"><svg class="svg-icon" aria-hidden="true" role="img" focusable="false" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12.2218 13.6066L20 21.3848L21.4142 19.9706L13.636 12.1924L21.3848 4.44366L19.9706 3.02945L12.2218 10.7782L4.44365 3L3.02944 4.41421L10.8076 12.1924L3 20L4.41421 21.4142L12.2218 13.6066Z" fill="currentColor"></path></svg></div></div></div></div><script type="speculationrules">
+{"prefetch":[{"source":"document","where":{"and":[{"href_matches":"\/*"},{"not":{"href_matches":["\/wp-*.php","\/wp-admin\/*","\/wp-content\/uploads\/*","\/wp-content\/*","\/wp-content\/plugins\/*","\/wp-content\/themes\/blank-canvas\/*","\/wp-content\/themes\/seedlet\/*","\/*\\?(.+)"]}},{"not":{"selector_matches":"a[rel~=\"nofollow\"]"}},{"not":{"selector_matches":".no-prefetch, .no-prefetch a"}}]},"eagerness":"conservative"}]}
+</script>
+			<script>
+				( () => {
+					const lazyloadRunObserver = () => {
+						const lazyloadBackgrounds = document.querySelectorAll( `.e-con.e-parent:not(.e-lazyloaded)` );
+						const lazyloadBackgroundObserver = new IntersectionObserver( ( entries ) => {
+							entries.forEach( ( entry ) => {
+								if ( entry.isIntersecting ) {
+									let lazyloadBackground = entry.target;
+									if( lazyloadBackground ) {
+										lazyloadBackground.classList.add( 'e-lazyloaded' );
+									}
+									lazyloadBackgroundObserver.unobserve( entry.target );
+								}
+							});
+						}, { rootMargin: '200px 0px 200px 0px' } );
+						lazyloadBackgrounds.forEach( ( lazyloadBackground ) => {
+							lazyloadBackgroundObserver.observe( lazyloadBackground );
+						} );
+					};
+					const events = [
+						'DOMContentLoaded',
+						'elementor/lazyload/observe',
+					];
+					events.forEach( ( event ) => {
+						document.addEventListener( event, lazyloadRunObserver );
+					} );
+				} )();
+			</script>
+			<link rel='stylesheet' id='elementor-post-4771-css' href='https://arisp.com.br/wp-content/uploads/elementor/css/post-4771.css?ver=1697122471' media='all' />
+<script src="https://arisp.com.br/wp-includes/js/dist/hooks.min.js?ver=4d63a3d491d11ffd8ac6" id="wp-hooks-js"></script>
+<script src="https://arisp.com.br/wp-includes/js/dist/i18n.min.js?ver=5e580eb46a90c2b997e6" id="wp-i18n-js"></script>
+<script id="wp-i18n-js-after">
+wp.i18n.setLocaleData( { 'text direction\u0004ltr': [ 'ltr' ] } );
+</script>
+<script src="https://arisp.com.br/wp-content/plugins/contact-form-7/includes/swv/js/index.js?ver=6.1.7" id="swv-js"></script>
+<script id="contact-form-7-js-translations">
+( function( domain, translations ) {
+	var localeData = translations.locale_data[ domain ] || translations.locale_data.messages;
+	localeData[""].domain = domain;
+	wp.i18n.setLocaleData( localeData, domain );
+} )( "contact-form-7", {"translation-revision-date":"2025-05-19 13:41:20+0000","generator":"GlotPress\/4.0.1","domain":"messages","locale_data":{"messages":{"":{"domain":"messages","plural-forms":"nplurals=2; plural=n > 1;","lang":"pt_BR"},"Error:":["Erro:"]}},"comment":{"reference":"includes\/js\/index.js"}} );
+</script>
+<script id="contact-form-7-js-before">
+var wpcf7 = {
+    "api": {
+        "root": "https:\/\/arisp.com.br\/wp-json\/",
+        "namespace": "contact-form-7\/v1"
+    }
+};
+</script>
+<script src="https://arisp.com.br/wp-content/plugins/contact-form-7/includes/js/index.js?ver=6.1.7" id="contact-form-7-js"></script>
+<script id="form-pdf-script-js-extra">
+var registrosDeImoveis = "null";
+</script>
+<script src="https://arisp.com.br/wp-content/themes/seedlet/assets/js/form-pdf.js?ver=6.8.13" id="form-pdf-script-js"></script>
+<script src="https://arisp.com.br/wp-content/plugins/jetformbuilder/modules/jet-plugins/assets/build/index.js?ver=1.0.0" id="jet-plugins-js"></script>
+<script src="https://arisp.com.br/wp-content/plugins/jet-elements/assets/js/lib/anime-js/anime.min.js?ver=2.2.0" id="jet-anime-js-js"></script>
+<script id="jet-popup-frontend-js-extra">
+var jetPopupData = {"version":"2.0.9","ajax_url":"https:\/\/arisp.com.br\/wp-admin\/admin-ajax.php","isElementor":"true"};
+</script>
+<script src="https://arisp.com.br/wp-content/plugins/jet-popup/assets/js/jet-popup-frontend.js?ver=2.0.9" id="jet-popup-frontend-js"></script>
+<script src="https://arisp.com.br/wp-content/plugins/elementor/assets/js/webpack.runtime.min.js?ver=4.4.2" id="elementor-webpack-runtime-js"></script>
+<script src="https://arisp.com.br/wp-content/plugins/elementor/assets/js/frontend-modules.min.js?ver=4.4.2" id="elementor-frontend-modules-js"></script>
+<script src="https://arisp.com.br/wp-includes/js/jquery/ui/core.min.js?ver=1.13.3" id="jquery-ui-core-js"></script>
+<script id="elementor-frontend-js-before">
+var elementorFrontendConfig = {"environmentMode":{"edit":false,"wpPreview":false,"isScriptDebug":false},"i18n":{"shareOnFacebook":"Compartilhar no Facebook","shareOnX":"Compartilhar no X","pinIt":"Fixar","download":"Baixar","downloadImage":"Baixar imagem","fullscreen":"Tela cheia","zoom":"Zoom","share":"Compartilhar","playVideo":"Reproduzir v\u00eddeo","previous":"Anterior","next":"Pr\u00f3ximo","close":"Fechar","a11yCarouselPrevSlideMessage":"Slide anterior","a11yCarouselNextSlideMessage":"Pr\u00f3ximo slide","a11yCarouselFirstSlideMessage":"Este \u00e9 o primeiro slide","a11yCarouselLastSlideMessage":"Este \u00e9 o \u00faltimo slide","a11yCarouselPaginationBulletMessage":"Ir para o slide"},"is_rtl":false,"breakpoints":{"xs":0,"sm":480,"md":768,"lg":1025,"xl":1440,"xxl":1600},"responsive":{"breakpoints":{"mobile":{"label":"Dispositivos m\u00f3veis no modo retrato","value":767,"default_value":767,"direction":"max","is_enabled":true},"mobile_extra":{"label":"Dispositivos m\u00f3veis no modo paisagem","value":880,"default_value":880,"direction":"max","is_enabled":false},"tablet":{"label":"Tablet no modo retrato","value":1024,"default_value":1024,"direction":"max","is_enabled":true},"tablet_extra":{"label":"Tablet no modo paisagem","value":1200,"default_value":1200,"direction":"max","is_enabled":false},"laptop":{"label":"Notebook","value":1366,"default_value":1366,"direction":"max","is_enabled":false},"widescreen":{"label":"Tela ampla (widescreen)","value":2400,"default_value":2400,"direction":"min","is_enabled":false}},"hasCustomBreakpoints":false},"version":"4.4.2","is_static":false,"experimentalFeatures":{"additional_custom_breakpoints":true,"container":true,"theme_builder_v2":true,"nested-elements":true,"import-export-customization":true,"e_pro_atomic_form":true,"e_pro_collection_loop":true},"urls":{"assets":"https:\/\/arisp.com.br\/wp-content\/plugins\/elementor\/assets\/","ajaxurl":"https:\/\/arisp.com.br\/wp-admin\/admin-ajax.php","uploadUrl":"https:\/\/arisp.com.br\/wp-content\/uploads"},"nonces":{"floatingButtonsClickTracking":"c9b185a21b","atomicFormsSendForm":"e42d187238"},"swiperClass":"swiper","settings":{"page":[],"editorPreferences":[]},"kit":{"active_breakpoints":["viewport_mobile","viewport_tablet"],"global_image_lightbox":"yes","lightbox_enable_counter":"yes","lightbox_enable_fullscreen":"yes","lightbox_enable_zoom":"yes","lightbox_enable_share":"yes","lightbox_title_src":"title","lightbox_description_src":"description"},"post":{"id":9491,"title":"Arisp%20%E2%80%93%20Associa%C3%A7%C3%A3o%20dos%20Registradores%20Imobili%C3%A1rios%20de%20S%C3%A3o%20Paulo","excerpt":"","featuredImage":false}};
+</script>
+<script src="https://arisp.com.br/wp-content/plugins/elementor/assets/js/frontend.min.js?ver=4.4.2" id="elementor-frontend-js"></script>
+<script src="https://arisp.com.br/wp-content/plugins/elementor-pro/assets/lib/smartmenus/jquery.smartmenus.min.js?ver=1.2.1" id="smartmenus-js"></script>
+<script src="https://arisp.com.br/wp-includes/js/imagesloaded.min.js?ver=5.0.0" id="imagesloaded-js"></script>
+<script src="https://arisp.com.br/wp-content/plugins/jet-elements/assets/js/lib/slider-pro/jquery.sliderPro.min.js?ver=1.3.0" id="jet-slider-pro-js"></script>
+<script src="https://www.google.com/recaptcha/api.js?render=6LdqdiIsAAAAAARuZEVHVTatbWOlWk1lp9rT1kSh&amp;ver=3.0" id="google-recaptcha-js"></script>
+<script src="https://arisp.com.br/wp-includes/js/dist/vendor/wp-polyfill.min.js?ver=3.15.0" id="wp-polyfill-js"></script>
+<script id="wpcf7-recaptcha-js-before">
+var wpcf7_recaptcha = {
+    "sitekey": "6LdqdiIsAAAAAARuZEVHVTatbWOlWk1lp9rT1kSh",
+    "actions": {
+        "homepage": "homepage",
+        "contactform": "contactform"
+    }
+};
+</script>
+<script src="https://arisp.com.br/wp-content/plugins/contact-form-7/modules/recaptcha/index.js?ver=6.1.7" id="wpcf7-recaptcha-js"></script>
+<script src="https://arisp.com.br/wp-content/plugins/jet-engine/assets/lib/slick/slick.min.js?ver=1.8.1" id="jquery-slick-js"></script>
+<script id="jet-engine-frontend-js-extra">
+var JetEngineSettings = {"ajaxurl":"https:\/\/arisp.com.br\/wp-admin\/admin-ajax.php","ajaxlisting":"https:\/\/arisp.com.br\/?nocache=1795963940","restNonce":"48d8184126","hoverActionTimeout":"400","post_id":"9491","dynamic_table_export_url":"\/jet-engine\/v2\/table-get-csv\/","dynamic_table_export_error_prefix":"Export failed:","dynamic_table_export_generic_error":"Export failed.","addedPostCSS":["9139"]};
+</script>
+<script id="jet-engine-frontend-js-before">
+			jQuery( window ).on( 'jet-engine/frontend/loaded', function() {
+				window.JetPlugins.hooks.addFilter(
+					'jet-popup.show-popup.data',
+					'JetEngine.popupData',
+					function( popupData, popup, triggeredBy ) {
+
+						if ( ! triggeredBy ) {
+							return popupData;
+						}
+
+						if ( ! triggeredBy.data( 'popupIsJetEngine' ) ) {
+							return popupData;
+						}
+
+						var wrapper = triggeredBy.closest( '.jet-listing-grid__items' );
+
+						if ( wrapper.length && wrapper.data( 'cctSlug' ) ) {
+							popupData['cctSlug'] = wrapper.data( 'cctSlug' );
+						}
+
+						return popupData;
+					}
+				);
+			} );
+		
+</script>
+<script src="https://arisp.com.br/wp-content/plugins/jet-engine/assets/js/frontend.js?ver=3.6.0.1" id="jet-engine-frontend-js"></script>
+<script src="https://arisp.com.br/wp-content/plugins/jet-elements/assets/js/lib/waypoints/waypoints.js?ver=4.0.2" id="waypoints-js"></script>
+<script id="jet-elements-js-extra">
+var jetElements = {"ajaxUrl":"https:\/\/arisp.com.br\/wp-admin\/admin-ajax.php","isMobile":"false","templateApiUrl":"https:\/\/arisp.com.br\/wp-json\/jet-elements-api\/v1\/elementor-template","devMode":"false","messages":{"invalidMail":"Please specify a valid e-mail"}};
+</script>
+<script src="https://arisp.com.br/wp-content/plugins/jet-elements/assets/js/jet-elements.min.js?ver=2.7.1.1" id="jet-elements-js"></script>
+<script src="https://arisp.com.br/wp-content/plugins/jet-popup/includes/elementor/assets/js/jet-popup-elementor-frontend.js?ver=2.0.9" id="jet-popup-elementor-frontend-js"></script>
+<script id="elementor-pro-frontend-js-before">
+var ElementorProFrontendConfig = {"ajaxurl":"https:\/\/arisp.com.br\/wp-admin\/admin-ajax.php","nonce":"ece697c762","urls":{"assets":"https:\/\/arisp.com.br\/wp-content\/plugins\/elementor-pro\/assets\/","rest":"https:\/\/arisp.com.br\/wp-json\/"},"settings":{"lazy_load_background_images":true},"popup":{"hasPopUps":true},"shareButtonsNetworks":{"facebook":{"title":"Facebook","has_counter":true},"twitter":{"title":"Twitter"},"linkedin":{"title":"LinkedIn","has_counter":true},"pinterest":{"title":"Pinterest","has_counter":true},"reddit":{"title":"Reddit","has_counter":true},"vk":{"title":"VK","has_counter":true},"odnoklassniki":{"title":"OK","has_counter":true},"tumblr":{"title":"Tumblr"},"digg":{"title":"Digg"},"skype":{"title":"Skype"},"stumbleupon":{"title":"StumbleUpon","has_counter":true},"mix":{"title":"Mix"},"telegram":{"title":"Telegram"},"pocket":{"title":"Pocket","has_counter":true},"xing":{"title":"XING","has_counter":true},"whatsapp":{"title":"WhatsApp"},"email":{"title":"Email"},"print":{"title":"Print"},"x-twitter":{"title":"X"},"threads":{"title":"Threads"}},"facebook_sdk":{"lang":"pt_BR","app_id":""},"lottie":{"defaultAnimationUrl":"https:\/\/arisp.com.br\/wp-content\/plugins\/elementor-pro\/modules\/lottie\/assets\/animations\/default.json"}};
+</script>
+<script src="https://arisp.com.br/wp-content/plugins/elementor-pro/assets/js/frontend.min.js?ver=4.4.2" id="elementor-pro-frontend-js"></script>
+<script src="https://arisp.com.br/wp-content/plugins/elementor-pro/assets/js/elements-handlers.min.js?ver=4.4.2" id="pro-elements-handlers-js"></script>
+	<script>
+	/(trident|msie)/i.test(navigator.userAgent)&&document.getElementById&&window.addEventListener&&window.addEventListener("hashchange",function(){var t,e=location.hash.substring(1);/^[A-z0-9_-]+$/.test(e)&&(t=document.getElementById(e))&&(/^(?:a|select|input|button|textarea)$/i.test(t.tagName)||(t.tabIndex=-1),t.focus())},!1);
+	</script>
+	
+</body>
+</html>
