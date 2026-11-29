@@ -1,0 +1,410 @@
+{
+ "_sobre": "Custos de cartório por estado (emolumentos). Valores transcritos das tabelas oficiais de cada Tribunal de Justiça; 'faixas' = [limite superior da faixa em R$, valor em R$]; limite null = acima da última faixa.",
+ "estados": {
+  "BA": {
+   "nome": "Bahia",
+   "vigencia": "desde 1º/1/2026",
+   "fonte": "Tabela de Custas, Taxas e Emolumentos 2026 do TJBA",
+   "fonte_url": "https://www.tjba.jus.br/portal/wp-content/uploads/2025/12/TABELA-DE-CUSTAS-TJBA-2026-C-DECRETO.pdf",
+   "conferido": "2026-11-29",
+   "tipo_valor": "total",
+   "inclui": "Valor total a pagar, como consta na tabela do TJBA.",
+   "escritura": {
+    "faixas": [
+     [
+      1600,
+      333.34
+     ],
+     [
+      3200,
+      419.3
+     ],
+     [
+      8000,
+      505.24
+     ],
+     [
+      12000,
+      546.06
+     ],
+     [
+      16000,
+      587.62
+     ],
+     [
+      24000,
+      670.86
+     ],
+     [
+      32000,
+      756.26
+     ],
+     [
+      47000,
+      835.36
+     ],
+     [
+      63000,
+      920.54
+     ],
+     [
+      78000,
+      1010.84
+     ],
+     [
+      118000,
+      1076.62
+     ],
+     [
+      160000,
+      1164.82
+     ],
+     [
+      235000,
+      1885.66
+     ],
+     [
+      350000,
+      2828.84
+     ],
+     [
+      530000,
+      4248.68
+     ],
+     [
+      800000,
+      6371.4
+     ],
+     [
+      1200000,
+      9555.6
+     ],
+     [
+      1800000,
+      11466.66
+     ],
+     [
+      2700000,
+      14907.0
+     ],
+     [
+      4000000,
+      19379.08
+     ],
+     [
+      null,
+      25192.9
+     ]
+    ]
+   },
+   "registro": {
+    "faixas": [
+     [
+      3200,
+      333.34
+     ],
+     [
+      8000,
+      505.24
+     ],
+     [
+      12000,
+      546.06
+     ],
+     [
+      16000,
+      587.62
+     ],
+     [
+      24000,
+      670.86
+     ],
+     [
+      32000,
+      756.26
+     ],
+     [
+      47000,
+      835.36
+     ],
+     [
+      63000,
+      920.54
+     ],
+     [
+      78000,
+      1010.84
+     ],
+     [
+      118000,
+      1076.62
+     ],
+     [
+      160000,
+      1164.82
+     ],
+     [
+      235000,
+      1885.66
+     ],
+     [
+      350000,
+      2828.84
+     ],
+     [
+      530000,
+      4248.68
+     ],
+     [
+      800000,
+      6371.4
+     ],
+     [
+      1200000,
+      9555.6
+     ],
+     [
+      1800000,
+      11466.66
+     ],
+     [
+      2700000,
+      14907.0
+     ],
+     [
+      4000000,
+      19379.08
+     ],
+     [
+      null,
+      25192.9
+     ]
+    ]
+   },
+   "atos": {},
+   "notas": [
+    "A base de cálculo é o maior valor entre o declarado pelas partes, o valor venal usado no imposto e a avaliação judicial, quando exigida.",
+    "Na primeira compra de imóvel residencial financiada pelo SFH, o registro tem redução de 50% (nota IV-10 da tabela)."
+   ]
+  },
+  "RJ": {
+   "nome": "Rio de Janeiro",
+   "vigencia": "desde 9/3/2026",
+   "fonte": "Portaria de Emolumentos 2026 da Corregedoria-Geral da Justiça do RJ",
+   "fonte_url": "https://www3.tjrj.jus.br/PORTALEXTRAJUDICIAL/emolumentos.aspx",
+   "conferido": "2026-11-29",
+   "tipo_valor": "base",
+   "acrescimos_pct": 48,
+   "selo": 3.27,
+   "inclui": "A tabela do RJ traz só o emolumento. Por cima dele o cartório cobra os fundos estaduais (FETJ 20%, FUNPERJ 8,5%, FUNDPERJ 8,5%, FUNARPEN 6%, 2% de atos gratuitos e 1% para cada um de três fundos), o selo de R$ 3,27 e o ISS do município. O total aqui é uma estimativa com esses 48%, sem o ISS.",
+   "escritura": {
+    "faixas": [
+     [
+      21064.17,
+      331.9
+     ],
+     [
+      42128.37,
+      548.45
+     ],
+     [
+      63192.57,
+      765.04
+     ],
+     [
+      84256.79,
+      938.25
+     ],
+     [
+      112342.37,
+      1663.03
+     ],
+     [
+      140427.98,
+      1963.31
+     ],
+     [
+      280855.98,
+      2656.25
+     ],
+     [
+      561711.99,
+      2850.22
+     ]
+    ],
+    "acima": {
+     "passo": 140427.98,
+     "soma": 252.43
+    }
+   },
+   "registro": {
+    "faixas": [
+     [
+      21064.17,
+      327.23
+     ],
+     [
+      42128.37,
+      540.71
+     ],
+     [
+      63192.57,
+      754.28
+     ],
+     [
+      84256.79,
+      925.03
+     ],
+     [
+      112342.37,
+      1639.6
+     ],
+     [
+      140427.98,
+      1935.68
+     ],
+     [
+      280855.98,
+      2618.85
+     ],
+     [
+      561711.99,
+      2818.18
+     ]
+    ],
+    "acima": {
+     "passo": 140427.98,
+     "soma": 252.43
+    }
+   },
+   "atos": {
+    "firma": 9.5,
+    "autenticacao": 9.8
+   },
+   "notas": [
+    "Acima de R$ 561.712, a tabela soma R$ 252,43 a cada nova faixa de R$ 140.427,98 (nota 19ª das notas e nota 1 do registro).",
+    "Os valores de firma e autenticação também são só o emolumento, sem os fundos."
+   ]
+  },
+  "RR": {
+   "nome": "Roraima",
+   "vigencia": "desde 29/1/2026",
+   "fonte": "Provimento TJRR/CGJ nº 5/2026 (tabelas de emolumentos de 2026)",
+   "fonte_url": "https://atos.tjrr.jus.br/files/original11045720260129697b7719a1e08.pdf",
+   "conferido": "2026-11-29",
+   "tipo_valor": "total",
+   "inclui": "Valor total: emolumento + Fecom (5%) + Fundejurr e fiscalização (15%) + selo (R$ 1,90).",
+   "escritura": {
+    "faixas": [
+     [
+      5000,
+      146.87
+     ],
+     [
+      10000,
+      197.63
+     ],
+     [
+      15000,
+      265.75
+     ],
+     [
+      20000,
+      358.55
+     ],
+     [
+      25000,
+      483.23
+     ],
+     [
+      30000,
+      651.39
+     ],
+     [
+      35000,
+      877.56
+     ],
+     [
+      50000,
+      1184.91
+     ],
+     [
+      100000,
+      1599.55
+     ],
+     [
+      200000,
+      2159.16
+     ],
+     [
+      300000,
+      2913.03
+     ],
+     [
+      null,
+      3930.76
+     ]
+    ]
+   },
+   "registro": {
+    "faixas": [
+     [
+      5000,
+      152.67
+     ],
+     [
+      10000,
+      204.87
+     ],
+     [
+      15000,
+      275.91
+     ],
+     [
+      20000,
+      371.59
+     ],
+     [
+      25000,
+      500.62
+     ],
+     [
+      30000,
+      674.6
+     ],
+     [
+      35000,
+      909.47
+     ],
+     [
+      50000,
+      1226.95
+     ],
+     [
+      100000,
+      1654.63
+     ],
+     [
+      200000,
+      2233.1
+     ],
+     [
+      300000,
+      3014.52
+     ],
+     [
+      null,
+      4069.95
+     ]
+    ]
+   },
+   "atos": {
+    "firma": 6.24,
+    "autenticacao": 6.24
+   },
+   "notas": [
+    "Em Roraima a última faixa começa em R$ 300 mil: daí para cima, escritura e registro têm valor fixo."
+   ]
+  }
+ }
+}
