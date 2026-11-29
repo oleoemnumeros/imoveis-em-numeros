@@ -1,0 +1,12 @@
+[
+ {
+  "url": "https://legis.alepe.pe.gov.br/texto.aspx?id=2590&tipo=TEXTOATUALIZADO",
+  "erro": "HTTPSConnectionPool(host='legis.alepe.pe.gov.br', port=443): Max retries exceeded with url: /texto.aspx?id=2590&tipo=TEXTOATUALIZADO (Caused by ConnectTimeoutError(<HTTPSConnection(host='legis.alepe.p",
+  "texto": "semente"
+ },
+ {
+  "url": "http://legis.alepe.pe.gov.br/Paginas/Impressao/texto.aspx?nomeArquivo=OLO114041996",
+  "erro": "HTTPConnectionPool(host='legis.alepe.pe.gov.br', port=80): Max retries exceeded with url: /Paginas/Impressao/texto.aspx?nomeArquivo=OLO114041996 (Caused by ConnectTimeoutError(<HTTPConnection(host='le",
+  "texto": "semente"
+ }
+]
