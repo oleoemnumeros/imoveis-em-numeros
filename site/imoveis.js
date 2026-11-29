@@ -157,18 +157,28 @@
     function faixa(t, v) {
       var fx = t.faixas;
       for (var i = 0; i < fx.length; i++) if (fx[i][0] === null || v <= fx[i][0]) return fx[i][1];
-      var u = fx[fx.length - 1];
+      var u = fx[fx.length - 1], fo = t.formula;
+      if (fo) {
+        var em = Math.min(fo.emol_base + Math.ceil(+((v - u[0]) / fo.passo).toFixed(9)) * fo.soma, fo.emol_max);
+        return Math.round((em * (1 + fo.pct_emol / 100) + (em - fo.emol_base) * fo.pct_exc / 100 + fo.fixo) * 100) / 100;
+      }
       return t.acima ? u[1] + Math.ceil((v - u[0]) / t.acima.passo) * t.acima.soma : null;
     }
-    function total(e, x, t) {
+    function tsnr(e, x, v) {
+      var ts = e.tsnr, pc = 0;
+      for (var i = 0; i < ts.faixas.length; i++) if (ts.faixas[i][0] === null || v <= ts.faixas[i][0]) { pc = ts.faixas[i][1]; break; }
+      return Math.round(Math.max(ts.min, Math.min(v * pc / 100, ts.max, x)) * 100) / 100;
+    }
+    function total(e, x, t, v) {
       if (x === null) return null;
+      if (e.tsnr) return x + tsnr(e, x, v);
       return e.tipo_valor === "base" ? x * (1 + (e.acrescimos_pct || 0) / 100) + (t.selo !== undefined ? t.selo : (e.selo || 0)) : x;
     }
     function calc() {
       var e = E[uf.value], v = num(val.value);
       if (!e) { res.innerHTML = "<p>Ainda estamos conferindo a tabela deste estado.</p>"; return; }
       if (!v) { res.innerHTML = "<p>Digite o valor do imóvel.</p>"; return; }
-      var es = total(e, faixa(e.escritura, v), e.escritura), rg = total(e, faixa(e.registro, v), e.registro);
+      var es = total(e, faixa(e.escritura, v), e.escritura, v), rg = total(e, faixa(e.registro, v), e.registro, v);
       if (es === null || rg === null) { res.innerHTML = "<p>Para esse valor, a tabela do estado tem uma regra própria. Peça o orçamento ao cartório.</p>"; return; }
       res.innerHTML = '<p class="itbi-total">Escritura + registro: <b>' + brl(es + rg) + "</b>" + (e.tipo_valor === "base" ? " (estimativa)" : "") +
         '</p><p class="small">Escritura ' + brl(es) + " · registro " + brl(rg) + ". Quem financia pelo banco em geral paga só o registro.</p>";

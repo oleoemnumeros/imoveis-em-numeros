@@ -1023,24 +1023,37 @@ def cart_faixa(t: dict, v: float) -> float:
     for lim, val in fx:
         if lim is None or v <= lim:
             return val
+    fo = t.get("formula")
+    if fo:  # Ceará: emolumento cresce por passo até um teto; o total soma fundos fixos e percentuais
+        emol = min(fo["emol_base"] + math.ceil(round((v - fx[-1][0]) / fo["passo"], 9)) * fo["soma"], fo["emol_max"])
+        return round(emol * (1 + fo["pct_emol"] / 100) + (emol - fo["emol_base"]) * fo["pct_exc"] / 100 + fo["fixo"], 2)
     a = t.get("acima")
     if a:
         return fx[-1][1] + math.ceil((v - fx[-1][0]) / a["passo"]) * a["soma"]
     return None  # acima da última faixa vale uma regra própria da tabela
 
 
-def cart_total(e: dict, val, t: dict | None = None):
+def cart_tsnr(e: dict, val: float, v: float) -> float:
+    """Pernambuco: taxa (TSNR) em % do valor do título, com mínimo, teto e nunca acima do emolumento."""
+    ts = e["tsnr"]
+    pc = next(p for lim, p in ts["faixas"] if lim is None or v <= lim)
+    return round(max(ts["min"], min(v * pc / 100, ts["max"], val)), 2)
+
+
+def cart_total(e: dict, val, t: dict | None = None, v: float | None = None):
     """Total a pagar: o próprio valor, ou (onde a tabela traz só o emolumento) emolumento + acréscimos + selo."""
     if val is None:
         return None
+    if e.get("tsnr") and v is not None:
+        return val + cart_tsnr(e, val, v)
     if e.get("tipo_valor") == "base":
         return val * (1 + e.get("acrescimos_pct", 0) / 100) + (t or {}).get("selo", e.get("selo", 0))
     return val
 
 
 def cart_conta(e: dict, v: float) -> dict:
-    esc_ = cart_total(e, cart_faixa(e["escritura"], v), e["escritura"])
-    reg = cart_total(e, cart_faixa(e["registro"], v), e["registro"])
+    esc_ = cart_total(e, cart_faixa(e["escritura"], v), e["escritura"], v)
+    reg = cart_total(e, cart_faixa(e["registro"], v), e["registro"], v)
     return {"escritura": esc_, "registro": reg, "total": None if esc_ is None or reg is None else esc_ + reg}
 
 
@@ -1063,14 +1076,20 @@ def faixas_html(t: dict, e: dict) -> str:
     linhas, ant = [], 0.0
     for lim, val in t["faixas"]:
         de = f"acima de R$ {nf(ant, 2)}" if lim is None else (f"até R$ {nf(lim, 2)}" if not ant else f"de R$ {nf(ant + 0.01, 2)} até R$ {nf(lim, 2)}")
-        tot = f'<td class="r num">R$ {nf(cart_total(e, val, t), 2)}</td>' if e.get("tipo_valor") == "base" else ""
+        tot = f'<td class="r num">R$ {nf(cart_total(e, val, t), 2)}</td>' if e.get("tipo_valor") == "base" and not e.get("tsnr") else ""
         linhas.append(f'<tr><td>{de}</td><td class="r num">R$ {nf(val, 2)}</td>{tot}</tr>')
         ant = lim or ant
     a = t.get("acima")
     if a:
-        linhas.append(f'<tr><td>acima de R$ {nf(ant, 2)}</td><td class="r" colspan="{2 if e.get("tipo_valor") == "base" else 1}">'
+        linhas.append(f'<tr><td>acima de R$ {nf(ant, 2)}</td><td class="r" colspan="{2 if e.get("tipo_valor") == "base" and not e.get("tsnr") else 1}">'
                       f'+ R$ {nf(a["soma"], 2)} a cada R$ {nf(a["passo"], 2)} a mais</td></tr>')
-    cab = '<th class="r">Emolumento</th><th class="r">Com os acréscimos (estimativa)</th>' if e.get("tipo_valor") == "base" else '<th class="r">Valor</th>'
+    fo = t.get("formula")
+    if fo:
+        linhas.append(f'<tr><td>acima de R$ {nf(ant, 2)}</td><td class="r">emolumento de R$ {nf(fo["emol_base"], 2)} + R$ {nf(fo["soma"], 2)} '
+                      f'a cada R$ {nf(fo["passo"], 2)}, até R$ {nf(fo["emol_max"], 2)}, mais fundos e selo</td></tr>')
+    base = e.get("tipo_valor") == "base" and not e.get("tsnr")
+    cab = ('<th class="r">Emolumento</th><th class="r">Com os acréscimos (estimativa)</th>' if base
+           else '<th class="r">Emolumento</th>' if e.get("tsnr") else '<th class="r">Valor</th>')
     return f'<div class="tw"><table><thead><tr><th>Valor do imóvel</th>{cab}</tr></thead><tbody>{"".join(linhas)}</tbody></table></div>'
 
 # ---------------------------------------------------------------- página
@@ -1635,7 +1654,7 @@ class Site:
 <p class="small">Valores das tabelas oficiais de 2026, conferidos em {conf_txt}. Não entram o ISS de alguns municípios, certidões, buscas e outros atos que o cartório pode cobrar à parte.</p></section>
 <section class="card"><h2>Escritura e registro de um imóvel de R$ 500 mil</h2>
 <div class="tw"><table><thead><tr><th>Estado</th><th class="r">Escritura</th><th class="r">Registro</th><th class="r">Total</th></tr></thead><tbody>{linhas}</tbody></table></div>
-{"<p class='small'>* Estimativa: a tabela do estado traz só o emolumento, e os fundos estaduais são somados por cima. Veja a página do estado.</p>" if estim else ""}
+{"<p class='small'>* Estimativa: parte do que o cartório cobra (fundos estaduais ou selo) não vem pronta na tabela do estado. A página de cada estado explica o que entra na conta.</p>" if estim else ""}
 <p class="small">Estamos conferindo as tabelas dos outros estados ({esc(", ".join(faltam))}). Eles entram aqui assim que os valores estiverem conferidos.</p></section>
 {perguntas}"""
         self.busca.append(["Custos de cartório: escritura e registro", "/cartorio/", "Ferramenta"])
