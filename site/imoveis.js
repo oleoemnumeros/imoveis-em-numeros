@@ -1,4 +1,4 @@
-/* Imóveis em Números: filtro da tabela de bairros e "Compare um imóvel" na curva de preços. */
+/* Imóveis em Números: filtro da tabela de bairros, "Compare um imóvel", calculadoras de ITBI, cartório e financiamento. */
 (function () {
   "use strict";
   function semAcento(s) { return s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase(); }
@@ -146,6 +146,36 @@
         ". Alíquota efetiva: " + pc(imp / v * 100) + ".</p>";
     }
     [cid, val, fin].forEach(function (el) { el.addEventListener(el.tagName === "SELECT" ? "change" : "input", calc); });
+    calc();
+  });
+
+  // custos de cartório (mesma conta de cart_faixa / cart_total no gerador)
+  Array.prototype.forEach.call(document.querySelectorAll("[data-cart]"), function (box) {
+    var E = JSON.parse(box.getAttribute("data-cart"));
+    var uf = box.querySelector("[name=uf]"), val = box.querySelector("[name=valor]"), res = box.querySelector(".itbi-res");
+    function brl(v) { return "R$ " + v.toLocaleString("pt-BR", {minimumFractionDigits: 2, maximumFractionDigits: 2}); }
+    function faixa(t, v) {
+      var fx = t.faixas;
+      for (var i = 0; i < fx.length; i++) if (fx[i][0] === null || v <= fx[i][0]) return fx[i][1];
+      var u = fx[fx.length - 1];
+      return t.acima ? u[1] + Math.ceil((v - u[0]) / t.acima.passo) * t.acima.soma : null;
+    }
+    function total(e, x, t) {
+      if (x === null) return null;
+      return e.tipo_valor === "base" ? x * (1 + (e.acrescimos_pct || 0) / 100) + (t.selo !== undefined ? t.selo : (e.selo || 0)) : x;
+    }
+    function calc() {
+      var e = E[uf.value], v = num(val.value);
+      if (!e) { res.innerHTML = "<p>Ainda estamos conferindo a tabela deste estado.</p>"; return; }
+      if (!v) { res.innerHTML = "<p>Digite o valor do imóvel.</p>"; return; }
+      var es = total(e, faixa(e.escritura, v), e.escritura), rg = total(e, faixa(e.registro, v), e.registro);
+      if (es === null || rg === null) { res.innerHTML = "<p>Para esse valor, a tabela do estado tem uma regra própria. Peça o orçamento ao cartório.</p>"; return; }
+      res.innerHTML = '<p class="itbi-total">Escritura + registro: <b>' + brl(es + rg) + "</b>" + (e.tipo_valor === "base" ? " (estimativa)" : "") +
+        '</p><p class="small">Escritura ' + brl(es) + " · registro " + brl(rg) + ". Quem financia pelo banco em geral paga só o registro.</p>";
+    }
+    var q = new URLSearchParams(location.search);
+    if (q.get("valor")) val.value = (+q.get("valor")).toLocaleString("pt-BR");
+    [uf, val].forEach(function (el) { el.addEventListener(el.tagName === "SELECT" ? "change" : "input", calc); });
     calc();
   });
 

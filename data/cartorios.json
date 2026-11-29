@@ -1,6 +1,150 @@
 {
  "_sobre": "Custos de cartório por estado (emolumentos). Valores transcritos das tabelas oficiais de cada Tribunal de Justiça; 'faixas' = [limite superior da faixa em R$, valor em R$]; limite null = acima da última faixa.",
  "estados": {
+  "AC": {
+   "nome": "Acre",
+   "vigencia": "desde 1º/1/2026",
+   "fonte": "Tabelas dos emolumentos extrajudiciais 2026 (Provimento COGER/TJAC nº 15/2025)",
+   "fonte_url": "https://webdev.tjac.jus.br/wp-content/uploads/2026/01/Tabela-de-Custas-Extrajudiciais-2026.pdf",
+   "conferido": "2026-11-29",
+   "tipo_valor": "total",
+   "inclui": "Valor final ao usuário: emolumento + Fundo de Compensação (5%) + Fundo de Fiscalização (10%).",
+   "escritura": {
+    "faixas": [
+     [
+      3000,
+      139.7
+     ],
+     [
+      5000,
+      403.2
+     ],
+     [
+      15000,
+      537.6
+     ],
+     [
+      30000,
+      806.6
+     ],
+     [
+      50000,
+      1344.2
+     ],
+     [
+      80000,
+      2150.5
+     ],
+     [
+      100000,
+      2688.1
+     ],
+     [
+      150000,
+      4032.4
+     ],
+     [
+      200000,
+      5376.4
+     ],
+     [
+      250000,
+      6720.8
+     ],
+     [
+      300000,
+      8064.7
+     ],
+     [
+      350000,
+      9408.8
+     ],
+     [
+      400000,
+      10752.8
+     ],
+     [
+      500000,
+      13440.9
+     ],
+     [
+      null,
+      16129.3
+     ]
+    ]
+   },
+   "registro": {
+    "faixas": [
+     [
+      3000,
+      108.6
+     ],
+     [
+      5000,
+      201.7
+     ],
+     [
+      15000,
+      269.1
+     ],
+     [
+      30000,
+      403.2
+     ],
+     [
+      50000,
+      672.1
+     ],
+     [
+      80000,
+      1075.7
+     ],
+     [
+      100000,
+      1344.2
+     ],
+     [
+      150000,
+      2016.1
+     ],
+     [
+      200000,
+      2688.1
+     ],
+     [
+      250000,
+      3360.3
+     ],
+     [
+      300000,
+      4032.8
+     ],
+     [
+      350000,
+      4704.7
+     ],
+     [
+      400000,
+      5376.4
+     ],
+     [
+      500000,
+      6720.8
+     ],
+     [
+      null,
+      8064.7
+     ]
+    ]
+   },
+   "atos": {
+    "firma": 4.9,
+    "autenticacao": 4.9
+   },
+   "notas": [
+    "No Acre a última faixa começa em R$ 500 mil: daí para cima, escritura e registro têm valor fixo."
+   ]
+  },
   "BA": {
    "nome": "Bahia",
    "vigencia": "desde 1º/1/2026",
@@ -187,6 +331,215 @@
     "Na primeira compra de imóvel residencial financiada pelo SFH, o registro tem redução de 50% (nota IV-10 da tabela)."
    ]
   },
+  "MG": {
+   "nome": "Minas Gerais",
+   "vigencia": "desde 1º/1/2026",
+   "fonte": "Portaria nº 8.664/CGJ/2025 do TJMG (tabelas de emolumentos de 2026)",
+   "fonte_url": "https://www8.tjmg.jus.br/institucional/at/pdf/cpo86642025.pdf",
+   "conferido": "2026-11-29",
+   "tipo_valor": "total",
+   "inclui": "Valor final ao usuário: emolumento + Taxa de Fiscalização Judiciária. O ISS, onde o município cobra, vem à parte.",
+   "escritura": {
+    "faixas": [
+     [
+      1400,
+      220.55
+     ],
+     [
+      2720,
+      359.76
+     ],
+     [
+      5440,
+      521.35
+     ],
+     [
+      7000,
+      721.75
+     ],
+     [
+      14000,
+      962.47
+     ],
+     [
+      28000,
+      1243.47
+     ],
+     [
+      42000,
+      1564.07
+     ],
+     [
+      56000,
+      1925.31
+     ],
+     [
+      70000,
+      2326.51
+     ],
+     [
+      105000,
+      2928.06
+     ],
+     [
+      140000,
+      3721.52
+     ],
+     [
+      175000,
+      3979.69
+     ],
+     [
+      210000,
+      4238.32
+     ],
+     [
+      280000,
+      4772.07
+     ],
+     [
+      350000,
+      4903.53
+     ],
+     [
+      420000,
+      5035.59
+     ],
+     [
+      560000,
+      5523.14
+     ],
+     [
+      700000,
+      5826.7
+     ],
+     [
+      840000,
+      6130.87
+     ],
+     [
+      1120000,
+      6866.53
+     ],
+     [
+      1400000,
+      7437.64
+     ],
+     [
+      1680000,
+      8009.72
+     ],
+     [
+      3200000,
+      8582.97
+     ]
+    ]
+   },
+   "registro": {
+    "faixas": [
+     [
+      1400,
+      220.55
+     ],
+     [
+      2720,
+      359.76
+     ],
+     [
+      5440,
+      521.35
+     ],
+     [
+      7000,
+      721.75
+     ],
+     [
+      14000,
+      962.47
+     ],
+     [
+      28000,
+      1243.47
+     ],
+     [
+      42000,
+      1564.07
+     ],
+     [
+      56000,
+      1925.31
+     ],
+     [
+      70000,
+      2326.51
+     ],
+     [
+      105000,
+      2928.06
+     ],
+     [
+      140000,
+      3721.52
+     ],
+     [
+      175000,
+      3979.69
+     ],
+     [
+      210000,
+      4238.32
+     ],
+     [
+      280000,
+      4772.07
+     ],
+     [
+      350000,
+      4903.53
+     ],
+     [
+      420000,
+      5035.59
+     ],
+     [
+      560000,
+      5523.14
+     ],
+     [
+      700000,
+      5826.7
+     ],
+     [
+      840000,
+      6130.87
+     ],
+     [
+      1120000,
+      6866.53
+     ],
+     [
+      1400000,
+      7437.64
+     ],
+     [
+      1680000,
+      8009.72
+     ],
+     [
+      3200000,
+      8582.97
+     ]
+    ]
+   },
+   "atos": {
+    "firma": 11.21,
+    "autenticacao": 11.21
+   },
+   "notas": [
+    "Em Minas, escritura e registro com conteúdo financeiro usam a mesma tabela de valores.",
+    "Acima de R$ 3,2 milhões vale uma regra própria da tabela (notas XXV e XVII), que esta calculadora não cobre."
+   ]
+  },
   "RJ": {
    "nome": "Rio de Janeiro",
    "vigencia": "desde 9/3/2026",
@@ -283,7 +636,8 @@
    },
    "notas": [
     "Acima de R$ 561.712, a tabela soma R$ 252,43 a cada nova faixa de R$ 140.427,98 (nota 19ª das notas e nota 1 do registro).",
-    "Os valores de firma e autenticação também são só o emolumento, sem os fundos."
+    "Os valores de firma e autenticação também são só o emolumento, sem os fundos.",
+    "A escritura e o registro não podem passar do valor da taxa judiciária máxima do TJRJ (nota 24ª)."
    ]
   },
   "RR": {
@@ -404,6 +758,210 @@
    },
    "notas": [
     "Em Roraima a última faixa começa em R$ 300 mil: daí para cima, escritura e registro têm valor fixo."
+   ]
+  },
+  "SC": {
+   "nome": "Santa Catarina",
+   "vigencia": "desde 1º/1/2026",
+   "fonte": "Circular CGJ nº 643/2025 do TJSC (valores dos emolumentos de 2026)",
+   "fonte_url": "https://www.tjsc.jus.br/documents/d/corregedoria-geral-da-justica/circularcgj643-2025-pdf",
+   "conferido": "2026-11-29",
+   "tipo_valor": "base",
+   "acrescimos_pct": 22.73,
+   "inclui": "A tabela de SC traz o emolumento e, ao lado, a taxa do Fundo de Reaparelhamento da Justiça (FRJ), que equivale a 22,73% do emolumento. O total soma os dois e o selo (R$ 19,30 na escritura e R$ 3,86 no registro). O ISS do município é cobrado à parte.",
+   "escritura": {
+    "faixas": [
+     [
+      13786.58,
+      170.95
+     ],
+     [
+      20679.87,
+      197.13
+     ],
+     [
+      28951.83,
+      279.86
+     ],
+     [
+      35845.12,
+      365.33
+     ],
+     [
+      44117.08,
+      456.32
+     ],
+     [
+      53767.69,
+      550.08
+     ],
+     [
+      62039.64,
+      647.96
+     ],
+     [
+      71690.25,
+      748.59
+     ],
+     [
+      79962.21,
+      853.38
+     ],
+     [
+      90991.48,
+      962.3
+     ],
+     [
+      100642.09,
+      1076.74
+     ],
+     [
+      111671.36,
+      1193.9
+     ],
+     [
+      122700.64,
+      1316.61
+     ],
+     [
+      133729.9,
+      1443.44
+     ],
+     [
+      146137.83,
+      1574.42
+     ],
+     [
+      158545.76,
+      1672.3
+     ],
+     [
+      170953.69,
+      1770.19
+     ],
+     [
+      184740.27,
+      1865.32
+     ],
+     [
+      198526.88,
+      1959.07
+     ],
+     [
+      212313.47,
+      2051.42
+     ],
+     [
+      226100.05,
+      2142.42
+     ]
+    ],
+    "acima": {
+     "passo": 50000,
+     "soma": 50
+    },
+    "selo": 19.3
+   },
+   "registro": {
+    "faixas": [
+     [
+      13786.59,
+      162.65
+     ],
+     [
+      20679.87,
+      184.73
+     ],
+     [
+      28951.83,
+      263.31
+     ],
+     [
+      35845.12,
+      343.27
+     ],
+     [
+      44117.08,
+      428.76
+     ],
+     [
+      53767.69,
+      516.98
+     ],
+     [
+      62039.64,
+      607.98
+     ],
+     [
+      71690.25,
+      703.11
+     ],
+     [
+      79962.21,
+      802.37
+     ],
+     [
+      90991.48,
+      904.39
+     ],
+     [
+      100642.09,
+      1010.55
+     ],
+     [
+      111671.36,
+      1122.22
+     ],
+     [
+      122700.64,
+      1222.85
+     ],
+     [
+      133729.9,
+      1324.88
+     ],
+     [
+      146137.83,
+      1429.66
+     ],
+     [
+      158545.76,
+      1535.82
+     ],
+     [
+      170953.69,
+      1643.35
+     ],
+     [
+      184740.27,
+      1752.26
+     ],
+     [
+      198526.88,
+      1863.93
+     ],
+     [
+      212313.47,
+      1976.99
+     ],
+     [
+      226100.05,
+      2091.41
+     ]
+    ],
+    "acima": {
+     "passo": 50000,
+     "soma": 50
+    },
+    "selo": 3.86
+   },
+   "atos": {
+    "firma": 8.08,
+    "autenticacao": 6.76
+   },
+   "notas": [
+    "Acima de R$ 226.100,05, a tabela soma R$ 50 de emolumento a cada R$ 50 mil a mais, com um teto (80% do máximo da Lei 17.654/2018) que esta calculadora não aplica: ele só pesa em imóveis muito caros.",
+    "Firma e autenticação: emolumento + FRJ, sem o selo de R$ 3,86."
    ]
   }
  }

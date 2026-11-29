@@ -995,6 +995,84 @@ def itbi_caixa(regras: dict, s0: str = "") -> str:
 </div>"""
 
 
+
+# ---------------------------------------------------------------- cartório: escritura e registro em cada estado
+CARTORIOS = RAIZ / "data" / "cartorios.json"
+UFS = {"AC": "Acre", "AL": "Alagoas", "AP": "Amapá", "AM": "Amazonas", "BA": "Bahia", "CE": "Ceará", "DF": "Distrito Federal",
+       "ES": "Espírito Santo", "GO": "Goiás", "MA": "Maranhão", "MT": "Mato Grosso", "MS": "Mato Grosso do Sul", "MG": "Minas Gerais",
+       "PA": "Pará", "PB": "Paraíba", "PR": "Paraná", "PE": "Pernambuco", "PI": "Piauí", "RJ": "Rio de Janeiro",
+       "RN": "Rio Grande do Norte", "RS": "Rio Grande do Sul", "RO": "Rondônia", "RR": "Roraima", "SC": "Santa Catarina",
+       "SP": "São Paulo", "SE": "Sergipe", "TO": "Tocantins"}
+UF_ARTIGO = {"BA": "na", "RJ": "no", "RR": "em", "AC": "no", "AL": "em", "AP": "no", "AM": "no", "CE": "no", "DF": "no", "ES": "no",
+             "GO": "em", "MA": "no", "MT": "em", "MS": "em", "MG": "em", "PA": "no", "PB": "na", "PR": "no", "PE": "em", "PI": "no",
+             "RN": "no", "RS": "no", "RO": "em", "SC": "em", "SP": "em", "SE": "em", "TO": "no"}
+CIDADE_UF = {"sao-paulo": "SP", "rio-de-janeiro": "RJ", "belo-horizonte": "MG", "fortaleza": "CE", "recife": "PE", "porto-alegre": "RS"}
+
+
+def cart_dados() -> dict:
+    return json.loads(CARTORIOS.read_text(encoding="utf-8"))["estados"] if CARTORIOS.exists() else {}
+
+
+def em_uf(uf: str) -> str:
+    return f"{UF_ARTIGO.get(uf, 'em')} {UFS[uf]}"
+
+
+def cart_faixa(t: dict, v: float) -> float:
+    """Valor da tabela para um imóvel de valor v (mesma conta de imoveis.js)."""
+    fx = t["faixas"]
+    for lim, val in fx:
+        if lim is None or v <= lim:
+            return val
+    a = t.get("acima")
+    if a:
+        return fx[-1][1] + math.ceil((v - fx[-1][0]) / a["passo"]) * a["soma"]
+    return None  # acima da última faixa vale uma regra própria da tabela
+
+
+def cart_total(e: dict, val, t: dict | None = None):
+    """Total a pagar: o próprio valor, ou (onde a tabela traz só o emolumento) emolumento + acréscimos + selo."""
+    if val is None:
+        return None
+    if e.get("tipo_valor") == "base":
+        return val * (1 + e.get("acrescimos_pct", 0) / 100) + (t or {}).get("selo", e.get("selo", 0))
+    return val
+
+
+def cart_conta(e: dict, v: float) -> dict:
+    esc_ = cart_total(e, cart_faixa(e["escritura"], v), e["escritura"])
+    reg = cart_total(e, cart_faixa(e["registro"], v), e["registro"])
+    return {"escritura": esc_, "registro": reg, "total": None if esc_ is None or reg is None else esc_ + reg}
+
+
+def cart_caixa(estados: dict, uf0: str = "", so_um=False) -> str:
+    if so_um:
+        sel = f'<input type="hidden" name="uf" value="{uf0}">'
+    else:
+        ops = "".join(f'<option value="{k}"{" selected" if k == uf0 else ""}{"" if k in estados else " disabled"}>'
+                      f'{esc(n)}{"" if k in estados else " (em breve)"}</option>' for k, n in sorted(UFS.items(), key=lambda x: slug(x[1])))
+        sel = f'<label>Estado<select name="uf">{ops}</select></label>'
+    dados = esc(json.dumps(estados, ensure_ascii=False, separators=(",", ":")))
+    return f"""<div class="itbi cart" data-cart="{dados}">
+{sel}
+<label>Valor do imóvel (R$)<input type="text" inputmode="numeric" name="valor" placeholder="500.000" autocomplete="off"></label>
+<div class="itbi-res" aria-live="polite"><p>Digite o valor do imóvel.</p></div>
+</div>"""
+
+
+def faixas_html(t: dict, e: dict) -> str:
+    linhas, ant = [], 0.0
+    for lim, val in t["faixas"]:
+        de = f"acima de R$ {nf(ant, 2)}" if lim is None else (f"até R$ {nf(lim, 2)}" if not ant else f"de R$ {nf(ant + 0.01, 2)} até R$ {nf(lim, 2)}")
+        tot = f'<td class="r num">R$ {nf(cart_total(e, val, t), 2)}</td>' if e.get("tipo_valor") == "base" else ""
+        linhas.append(f'<tr><td>{de}</td><td class="r num">R$ {nf(val, 2)}</td>{tot}</tr>')
+        ant = lim or ant
+    a = t.get("acima")
+    if a:
+        linhas.append(f'<tr><td>acima de R$ {nf(ant, 2)}</td><td class="r" colspan="{2 if e.get("tipo_valor") == "base" else 1}">'
+                      f'+ R$ {nf(a["soma"], 2)} a cada R$ {nf(a["passo"], 2)} a mais</td></tr>')
+    cab = '<th class="r">Emolumento</th><th class="r">Com os acréscimos (estimativa)</th>' if e.get("tipo_valor") == "base" else '<th class="r">Valor</th>'
+    return f'<div class="tw"><table><thead><tr><th>Valor do imóvel</th>{cab}</tr></thead><tbody>{"".join(linhas)}</tbody></table></div>'
+
 # ---------------------------------------------------------------- página
 NAV = [("/", "Início")]
 
@@ -1023,7 +1101,7 @@ class Site:
         self.busca: list = []
 
     def nav(self, ativo):
-        itens = [("/", "Início")] + [(f"/{s}/", c["nome"]) for s, c in self.cidades.items()] + [("/financiamento/", "Simular financiamento"), ("/itbi/", "Calculadora de ITBI"), ("/sobre/", "Como funciona")]
+        itens = [("/", "Início")] + [(f"/{s}/", c["nome"]) for s, c in self.cidades.items()] + [("/financiamento/", "Simular financiamento"), ("/itbi/", "Calculadora de ITBI"), ("/cartorio/", "Custos de cartório"), ("/sobre/", "Como funciona")]
         return "".join(f'<a href="{u(h)}"' + (' aria-current="page"' if h == ativo else "") + f">{esc(t)}</a>" for h, t in itens)
 
     def pagina(self, caminho, titulo, descricao, corpo, ativo="", migalhas=None, jsonld=None, media=False) -> None:
@@ -1123,6 +1201,7 @@ class Site:
 <section class="card"><h2>Calculadoras</h2><ul>
 <li><a href="{u('/financiamento/')}">Simular financiamento</a>: parcela na SAC e na Price, com os juros de cada banco.</li>
 <li><a href="{u('/itbi/')}">Calculadora de ITBI</a>: o imposto da compra em cada cidade.</li>
+<li><a href="{u('/cartorio/')}">Custos de cartório</a>: quanto custam a escritura e o registro em cada estado.</li>
 <li><a href="https://economiaemnumeros.com.br/calculadora/reajuste-de-aluguel/">Reajuste de aluguel</a>: quanto sobe o aluguel pelo IGP-M ou pelo IPCA (no Economia em Números).</li>
 </ul></section>
 <section class="grid2">
@@ -1498,6 +1577,13 @@ class Site:
                 extra.append(f"<b>{pct(ci['financiado'], 0)}</b> das compras tiveram financiamento bancário.")
             if ci.get("base_acima") is not None:
                 extra.append(f"Em <b>{pct(ci['base_acima'], 0)}</b> das compras, a prefeitura avaliou o imóvel acima do preço declarado e cobrou o imposto sobre o valor dela.")
+            uf, CD = CIDADE_UF.get(k), cart_dados()
+            cart_txt = ""
+            if uf in CD and ci.get("ticket12"):
+                cc = cart_conta(CD[uf], ci["ticket12"])
+                cart_txt = (f'<section class="card"><h2>E o cartório?</h2><p>Além do ITBI, quem compra paga a escritura e o registro. '
+                            f'Num imóvel de {brl_curto(ci["ticket12"])}, isso dá cerca de <b>R$ {nf(cc["total"])}</b> {esc(em_uf(uf))}. '
+                            f'<a href="{u(f"/cartorio/{uf.lower()}/")}">Calcule escritura e registro →</a></p></section>')
             corpo = f"""<section class="hero">
 <span class="kicker">{esc(nome)} · ITBI</span>
 <h1>ITBI {esc(em_(nome))}: alíquota e calculadora</h1>
@@ -1510,12 +1596,87 @@ class Site:
 <div class="card"><h2>ITBI de um imóvel típico por bairro</h2><div class="tw"><table><thead><tr><th>Bairro</th><th class="r">Preço mediano</th><th class="r">ITBI à vista</th></tr></thead><tbody>{tb}</tbody></table></div>
 <p class="small">Preço mediano das compras de cada bairro nos últimos 12 meses (ITBI da prefeitura). Bairros com mais vendas.</p></div>
 </section>
-<section class="card"><p><a href="{u("/itbi/")}">Calculadora para as outras cidades →</a> · <a href="{u(f"/{k}/")}">Preço do m² {esc(em_(nome))} por bairro →</a></p></section>"""
+{cart_txt}<section class="card"><p><a href="{u("/itbi/")}">Calculadora para as outras cidades →</a> · <a href="{u(f"/{k}/")}">Preço do m² {esc(em_(nome))} por bairro →</a></p></section>"""
             self.busca.append([f"ITBI {nome}", f"/{k}/itbi/", "Calculadora"])
             self.pagina(f"/{k}/itbi/", f"ITBI {em_(nome)} 2026: alíquota, calculadora e quanto se paga por bairro",
                         f"ITBI {em_(nome)}: {r['geral']}% sobre o valor do imóvel" + (", com alíquota menor para a parte financiada" if r.get("fin") else "")
                         + ". Calcule o imposto e veja quanto se paga num imóvel típico de cada bairro.",
                         corpo, ativo=f"/{k}/", migalhas=[(f"/{k}/", nome), (None, "ITBI")], media=bool(c.get("agregado")))
+
+
+    # ------------------------------------------------------------ cartório
+    def cartorio(self):
+        if not CARTORIOS.exists():
+            return
+        C = json.loads(CARTORIOS.read_text(encoding="utf-8"))["estados"]
+        if not C:
+            return
+        self.cart = C
+        conferido = max(e["conferido"] for e in C.values())
+        conf_txt = dt.date.fromisoformat(conferido).strftime("%d/%m/%Y")
+        rank = sorted(((k, cart_conta(e, 500000)) for k, e in C.items()), key=lambda x: x[1]["total"])
+        linhas = "".join(f'<tr><td><a href="{u(f"/cartorio/{k.lower()}/")}">{esc(UFS[k])}</a></td><td class="r num">R$ {nf(c["escritura"])}</td>'
+                         f'<td class="r num">R$ {nf(c["registro"])}</td><td class="r num"><b>R$ {nf(c["total"])}</b>{" *" if C[k].get("tipo_valor") == "base" else ""}</td></tr>'
+                         for k, c in rank)
+        faltam = [n for k, n in sorted(UFS.items(), key=lambda x: slug(x[1])) if k not in C]
+        estim = any(e.get("tipo_valor") == "base" for e in C.values())
+        perguntas = f"""<section class="card"><h2>Perguntas comuns</h2>
+<h3>Escritura e registro não são a mesma coisa?</h3><p>Não. A <b>escritura</b> é feita no cartório de notas (tabelionato) e formaliza a compra. O <b>registro</b> é feito no cartório de registro de imóveis e é ele que transfere a propriedade: só depois do registro o imóvel passa a ser seu na matrícula.</p>
+<h3>Quem financia paga escritura?</h3><p>Em geral, não. No financiamento bancário, o contrato do banco tem força de escritura pública e substitui a escritura do tabelionato. O registro continua obrigatório.</p>
+<h3>Sobre qual valor o cartório cobra?</h3><p>Sobre o valor do negócio. Em vários estados vale o maior entre o valor declarado e o valor venal ou a avaliação usada no imposto.</p>
+<h3>Qual o custo total da compra?</h3><p>Some o ITBI da prefeitura, a escritura e o registro. <a href="{u('/itbi/')}">Calcule o ITBI →</a></p>
+</section>"""
+        corpo = f"""<section class="hero">
+<span class="kicker">Custos de cartório</span>
+<h1>Quanto custa a escritura e o registro do imóvel em cada estado</h1>
+<p class="lead">Cada estado tem a sua tabela de cartório, definida pelo Tribunal de Justiça, e o preço muda muito de um para outro. Escolha o estado e digite o valor do imóvel.</p>
+</section>
+<section class="card"><h2>Calcule</h2>{cart_caixa(C, rank[0][0] if rank else "")}
+<p class="small">Valores das tabelas oficiais de 2026, conferidos em {conf_txt}. Não entram o ISS de alguns municípios, certidões, buscas e outros atos que o cartório pode cobrar à parte.</p></section>
+<section class="card"><h2>Escritura e registro de um imóvel de R$ 500 mil</h2>
+<div class="tw"><table><thead><tr><th>Estado</th><th class="r">Escritura</th><th class="r">Registro</th><th class="r">Total</th></tr></thead><tbody>{linhas}</tbody></table></div>
+{"<p class='small'>* Estimativa: a tabela do estado traz só o emolumento, e os fundos estaduais são somados por cima. Veja a página do estado.</p>" if estim else ""}
+<p class="small">Estamos conferindo as tabelas dos outros estados ({esc(", ".join(faltam))}). Eles entram aqui assim que os valores estiverem conferidos.</p></section>
+{perguntas}"""
+        self.busca.append(["Custos de cartório: escritura e registro", "/cartorio/", "Ferramenta"])
+        nomes = ", ".join(UFS[k] for k, _ in rank)
+        self.pagina("/cartorio/", "Quanto custa escritura e registro de imóvel em 2026: tabela de cartório por estado",
+                    f"Calcule o custo da escritura e do registro do imóvel pela tabela oficial de cartório de cada estado ({nomes}). Valores de 2026.",
+                    corpo, ativo="/cartorio/", migalhas=[(None, "Custos de cartório")])
+        for k, e in C.items():
+            nome = UFS[k]
+            ex = "".join(f'<tr><td class="num">R$ {nf(v)}</td><td class="r num">R$ {nf(c["escritura"])}</td><td class="r num">R$ {nf(c["registro"])}</td>'
+                         f'<td class="r num"><b>R$ {nf(c["total"])}</b></td></tr>'
+                         for v in (200000, 300000, 500000, 800000, 1200000) for c in [cart_conta(e, v)] if c["total"] is not None)
+            atos_nomes = {"firma": "Reconhecimento de firma (por semelhança)", "autenticacao": "Autenticação de cópia (por página)"}
+            atos = "".join(f'<tr><td>{atos_nomes[a]}</td><td class="r num">R$ {nf(v, 2)}</td></tr>' for a, v in e.get("atos", {}).items() if v)
+            c5 = cart_conta(e, 500000)
+            pos = [x[0] for x in rank].index(k) + 1
+            notas = "".join(f"<li>{esc(n)}</li>" for n in e.get("notas", []))
+            cidades = [s_ for s_, uf in CIDADE_UF.items() if uf == k and s_ in self.cidades]
+            liga = "".join(f' · <a href="{u(f"/{s_}/itbi/")}">ITBI {esc(em_(NOMES_CIDADE[s_]))} →</a>' for s_ in cidades)
+            corpo = f"""<section class="hero">
+<span class="kicker">{esc(nome)} · Cartório</span>
+<h1>Quanto custa a escritura e o registro do imóvel {esc(em_uf(k))}</h1>
+<p class="lead">Num imóvel de R$ 500 mil, a escritura sai por <b>R$ {nf(c5["escritura"])}</b> e o registro por <b>R$ {nf(c5["registro"])}</b>: <b>R$ {nf(c5["total"])}</b> no total{" (estimativa)" if e.get("tipo_valor") == "base" else ""}{f", o {pos}º mais barato entre os {len(rank)} estados que já conferimos" if len(rank) > 1 else ""}.</p>
+</section>
+<section class="card"><h2>Calcule {esc(em_uf(k))}</h2>{cart_caixa({k: e}, k, so_um=True)}
+<p class="small">{esc(e["inclui"])}</p></section>
+<section class="card"><h2>Exemplos</h2><div class="tw"><table><thead><tr><th>Valor do imóvel</th><th class="r">Escritura</th><th class="r">Registro</th><th class="r">Total</th></tr></thead><tbody>{ex}</tbody></table></div>
+<p class="small">Quem financia pelo banco em geral não paga a escritura: o contrato do banco a substitui. O registro continua obrigatório.</p></section>
+<section class="grid2">
+<div class="card"><h2>Tabela da escritura</h2>{faixas_html(e["escritura"], e)}<p class="small">Escritura pública com valor declarado (tabelionato de notas).</p></div>
+<div class="card"><h2>Tabela do registro</h2>{faixas_html(e["registro"], e)}<p class="small">Registro com valor declarado (cartório de registro de imóveis).</p></div>
+</section>
+{f'<section class="card"><h2>Outros atos comuns</h2><div class="tw"><table><tbody>{atos}</tbody></table></div></section>' if atos else ""}
+<section class="card prose"><h2>De onde vêm os valores</h2><ul>{notas}
+<li>Fonte: <a href="{esc(e["fonte_url"])}" rel="noopener">{esc(e["fonte"])}</a>, {esc(e["vigencia"])}. Conferido em {dt.date.fromisoformat(e["conferido"]).strftime("%d/%m/%Y")}.</li>
+<li>O cartório pode cobrar à parte certidões, buscas, prenotação, ISS municipal e outros atos. Peça o orçamento antes de fechar.</li></ul>
+<p><a href="{u("/cartorio/")}">Compare com os outros estados →</a>{liga}</p></section>"""
+            self.busca.append([f"Cartório {nome}: escritura e registro", f"/cartorio/{k.lower()}/", "Custos de cartório"])
+            self.pagina(f"/cartorio/{k.lower()}/", f"Escritura e registro de imóvel {em_uf(k)} 2026: quanto custa no cartório",
+                        f"Quanto custa a escritura e o registro do imóvel {em_uf(k)} pela tabela oficial de 2026: calculadora, exemplos de R$ 200 mil a R$ 1,2 milhão e a tabela completa.",
+                        corpo, ativo="/cartorio/", migalhas=[("/cartorio/", "Custos de cartório"), (None, nome)])
 
     # ------------------------------------------------------------ simulador de financiamento
     def financiamento(self):
@@ -1635,6 +1796,7 @@ class Site:
         for s, c in self.cidades.items():
             self.cidade(s, c)
         self.itbi()
+        self.cartorio()
         self.financiamento()
         self.sobre()
         # 404
