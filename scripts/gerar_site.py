@@ -1670,7 +1670,7 @@ class Site:
 </section>
 {f'<section class="card"><h2>Outros atos comuns</h2><div class="tw"><table><tbody>{atos}</tbody></table></div></section>' if atos else ""}
 <section class="card prose"><h2>De onde vêm os valores</h2><ul>{notas}
-<li>Fonte: <a href="{esc(e["fonte_url"])}" rel="noopener">{esc(e["fonte"])}</a>, {esc(e["vigencia"])}. Conferido em {dt.date.fromisoformat(e["conferido"]).strftime("%d/%m/%Y")}.</li>
+<li>Fonte: <a href="{esc(e["fonte_url"])}" rel="noopener">{esc(e["fonte"])}</a>{"".join(f' · <a href="{esc(uu)}" rel="noopener">{esc(tt)}</a>' for tt, uu in e.get("fontes_extra", []))}, {esc(e["vigencia"])}. Conferido em {dt.date.fromisoformat(e["conferido"]).strftime("%d/%m/%Y")}.</li>
 <li>O cartório pode cobrar à parte certidões, buscas, prenotação, ISS municipal e outros atos. Peça o orçamento antes de fechar.</li></ul>
 <p><a href="{u("/cartorio/")}">Compare com os outros estados →</a>{liga}</p></section>"""
             self.busca.append([f"Cartório {nome}: escritura e registro", f"/cartorio/{k.lower()}/", "Custos de cartório"])
