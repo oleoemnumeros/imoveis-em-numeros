@@ -1046,9 +1046,15 @@ def cart_total(e: dict, val, t: dict | None = None, v: float | None = None):
         return None
     if e.get("tsnr") and v is not None:
         return val + cart_tsnr(e, val, v)
+    pv = (t or {}).get("pct_valor")  # Paraná: FUNREJUS em % do valor do imóvel, com teto
+    extra = min(v * pv["pct"] / 100, pv["max"]) if pv and v is not None else 0
     if e.get("tipo_valor") == "base":
-        return val * (1 + e.get("acrescimos_pct", 0) / 100) + (t or {}).get("selo", e.get("selo", 0))
-    return val
+        return val * (1 + e.get("acrescimos_pct", 0) / 100) + (t or {}).get("selo", e.get("selo", 0)) + extra
+    return val + extra
+
+
+def cart_estim(e: dict) -> bool:
+    return e.get("tipo_valor") == "base" or bool(e.get("estimativa"))
 
 
 def cart_conta(e: dict, v: float) -> dict:
@@ -1635,10 +1641,10 @@ class Site:
         conf_txt = dt.date.fromisoformat(conferido).strftime("%d/%m/%Y")
         rank = sorted(((k, cart_conta(e, 500000)) for k, e in C.items()), key=lambda x: x[1]["total"])
         linhas = "".join(f'<tr><td><a href="{u(f"/cartorio/{k.lower()}/")}">{esc(UFS[k])}</a></td><td class="r num">R$ {nf(c["escritura"])}</td>'
-                         f'<td class="r num">R$ {nf(c["registro"])}</td><td class="r num"><b>R$ {nf(c["total"])}</b>{" *" if C[k].get("tipo_valor") == "base" else ""}</td></tr>'
+                         f'<td class="r num">R$ {nf(c["registro"])}</td><td class="r num"><b>R$ {nf(c["total"])}</b>{" *" if cart_estim(C[k]) else ""}</td></tr>'
                          for k, c in rank)
         faltam = [n for k, n in sorted(UFS.items(), key=lambda x: slug(x[1])) if k not in C]
-        estim = any(e.get("tipo_valor") == "base" for e in C.values())
+        estim = any(cart_estim(e) for e in C.values())
         perguntas = f"""<section class="card"><h2>Perguntas comuns</h2>
 <h3>Escritura e registro não são a mesma coisa?</h3><p>Não. A <b>escritura</b> é feita no cartório de notas (tabelionato) e formaliza a compra. O <b>registro</b> é feito no cartório de registro de imóveis e é ele que transfere a propriedade: só depois do registro o imóvel passa a ser seu na matrícula.</p>
 <h3>Quem financia paga escritura?</h3><p>Em geral, não. No financiamento bancário, o contrato do banco tem força de escritura pública e substitui a escritura do tabelionato. O registro continua obrigatório.</p>
@@ -1677,7 +1683,7 @@ class Site:
             corpo = f"""<section class="hero">
 <span class="kicker">{esc(nome)} · Cartório</span>
 <h1>Quanto custa a escritura e o registro do imóvel {esc(em_uf(k))}</h1>
-<p class="lead">Num imóvel de R$ 500 mil, a escritura sai por <b>R$ {nf(c5["escritura"])}</b> e o registro por <b>R$ {nf(c5["registro"])}</b>: <b>R$ {nf(c5["total"])}</b> no total{" (estimativa)" if e.get("tipo_valor") == "base" else ""}{f", o {pos}º mais barato entre os {len(rank)} estados que já conferimos" if len(rank) > 1 else ""}.</p>
+<p class="lead">Num imóvel de R$ 500 mil, a escritura sai por <b>R$ {nf(c5["escritura"])}</b> e o registro por <b>R$ {nf(c5["registro"])}</b>: <b>R$ {nf(c5["total"])}</b> no total{" (estimativa)" if cart_estim(e) else ""}{f", o {pos}º mais barato entre os {len(rank)} estados que já conferimos" if len(rank) > 1 else ""}.</p>
 </section>
 <section class="card"><h2>Calcule {esc(em_uf(k))}</h2>{cart_caixa({k: e}, k, so_um=True)}
 <p class="small">{esc(e["inclui"])}</p></section>

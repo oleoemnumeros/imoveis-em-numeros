@@ -442,6 +442,185 @@
     "Na compra com financiamento (garantia real), a taxa adicional do registro é outra (R$ 164,04)."
    ]
   },
+  "GO": {
+   "nome": "Goiás",
+   "vigencia": "desde 1º/1/2026",
+   "fonte": "Tabela técnica de emolumentos e taxas dos selos eletrônicos 2026 do TJGO (Provimento 179/2025)",
+   "fonte_url": "https://cnbgo.org.br/wp-content/uploads/2026/01/Tabela_Emolumentos-2026-TJGO.pdf",
+   "conferido": "2026-11-29",
+   "tipo_valor": "total",
+   "estimativa": true,
+   "inclui": "Emolumento + fundos institucionais estaduais (24,25%) + ISS de 5% + taxa judiciária da faixa. No registro entra também a prenotação (R$ 35,02). O ISS muda de cidade para cidade (5% é a alíquota que aparece nas tabelas de cartórios de Goiânia e região), por isso o total é uma estimativa.",
+   "escritura": {
+    "faixas": [
+     [
+      653.8,
+      201.46
+     ],
+     [
+      1307.62,
+      275.82
+     ],
+     [
+      2615.24,
+      352.58
+     ],
+     [
+      5230.47,
+      470.07
+     ],
+     [
+      10460.94,
+      880.23
+     ],
+     [
+      15691.43,
+      937.78
+     ],
+     [
+      26152.37,
+      1172.84
+     ],
+     [
+      39228.54,
+      1467.85
+     ],
+     [
+      52304.74,
+      1940.36
+     ],
+     [
+      65380.92,
+      2292.92
+     ],
+     [
+      104609.47,
+      2995.69
+     ],
+     [
+      156914.21,
+      4463.56
+     ],
+     [
+      172643.46,
+      5442.13
+     ],
+     [
+      261523.68,
+      5499.64
+     ],
+     [
+      287739.06,
+      6478.25
+     ],
+     [
+      392285.51,
+      6593.36
+     ],
+     [
+      523047.35,
+      7571.92
+     ],
+     [
+      575478.22,
+      8066.02
+     ],
+     [
+      1150956.52,
+      8181.19
+     ],
+     [
+      null,
+      8411.28
+     ]
+    ]
+   },
+   "registro": {
+    "faixas": [
+     [
+      653.8,
+      114.59
+     ],
+     [
+      1307.62,
+      155.64
+     ],
+     [
+      2615.24,
+      189.0
+     ],
+     [
+      5230.47,
+      258.31
+     ],
+     [
+      10460.94,
+      473.88
+     ],
+     [
+      15691.43,
+      504.65
+     ],
+     [
+      26152.37,
+      632.98
+     ],
+     [
+      39228.54,
+      792.11
+     ],
+     [
+      52304.74,
+      1038.48
+     ],
+     [
+      65380.92,
+      1228.37
+     ],
+     [
+      104609.47,
+      1708.29
+     ],
+     [
+      156914.21,
+      2550.07
+     ],
+     [
+      261523.68,
+      3422.64
+     ],
+     [
+      392285.51,
+      4482.56
+     ],
+     [
+      523047.35,
+      5275.58
+     ],
+     [
+      784571.03,
+      6325.23
+     ],
+     [
+      1176856.54,
+      7572.49
+     ],
+     [
+      1569142.07,
+      8799.22
+     ],
+     [
+      null,
+      9608.99
+     ]
+    ]
+   },
+   "atos": {},
+   "notas": [
+    "Na tabela de Goiás a taxa judiciária da escritura muda dentro de algumas faixas de emolumento; aqui cada faixa já soma os dois.",
+    "A tabela tem reduções para financiamentos do SFH e para regularização fundiária (Reurb) que esta calculadora não aplica."
+   ]
+  },
   "MG": {
    "nome": "Minas Gerais",
    "vigencia": "desde 1º/1/2026",
@@ -1206,6 +1385,179 @@
     "Na primeira compra de imóvel residencial financiada pelo SFH, escritura e registro têm redução de 50%.",
     "A lei estadual 11.404/1996 (art. 22) fala num limite de 1% do valor do título para emolumento + taxa; a tabela do TJPE não reflete esse limite, e ele não entra na conta. Confirme o orçamento com o cartório.",
     "Firma e autenticação: emolumento + TSNR de 20%."
+   ]
+  },
+  "PR": {
+   "nome": "Paraná",
+   "vigencia": "VRCext de R$ 0,277, em vigor desde 1º/1/2024 (Lei 21.869/2023)",
+   "fonte": "Tabela de custas extrajudiciais do TJPR (Lei 6.149/1970, com valores da Lei 21.869/2023)",
+   "fonte_url": "https://www.tjpr.jus.br/documents/d/fundos-especiais/tabela-de-custas-extrajudicial-2024-2025",
+   "conferido": "2026-11-29",
+   "tipo_valor": "base",
+   "acrescimos_pct": 5,
+   "inclui": "Emolumento da tabela + 5% (FADEP). Na escritura entra também o FUNREJUS: 0,2% do valor do imóvel, até o teto de R$ 1.377,24, pago uma vez só. O ISS do município e o selo não entram, por isso o total é uma estimativa.",
+   "escritura": {
+    "faixas": [
+     [
+      15512.0,
+      349.02
+     ],
+     [
+      18282.0,
+      411.34
+     ],
+     [
+      21052.0,
+      473.67
+     ],
+     [
+      23822.0,
+      535.99
+     ],
+     [
+      26592.0,
+      598.32
+     ],
+     [
+      29362.0,
+      660.64
+     ],
+     [
+      32132.0,
+      722.97
+     ],
+     [
+      34902.0,
+      785.29
+     ],
+     [
+      37672.0,
+      847.62
+     ],
+     [
+      40442.0,
+      909.94
+     ],
+     [
+      43212.0,
+      972.27
+     ],
+     [
+      45982.0,
+      1011.6
+     ],
+     [
+      48752.0,
+      1072.54
+     ],
+     [
+      51522.0,
+      1133.48
+     ],
+     [
+      54292.0,
+      1194.42
+     ],
+     [
+      57062.0,
+      1255.36
+     ],
+     [
+      59832.0,
+      1316.3
+     ],
+     [
+      62602.0,
+      1377.24
+     ],
+     [
+      null,
+      1377.24
+     ]
+    ],
+    "selo": 0,
+    "pct_valor": {
+     "pct": 0.2,
+     "max": 1377.24
+    }
+   },
+   "registro": {
+    "faixas": [
+     [
+      15512.0,
+      349.02
+     ],
+     [
+      18282.0,
+      411.34
+     ],
+     [
+      21052.0,
+      473.67
+     ],
+     [
+      23822.0,
+      535.99
+     ],
+     [
+      26592.0,
+      598.32
+     ],
+     [
+      29362.0,
+      660.64
+     ],
+     [
+      32132.0,
+      722.97
+     ],
+     [
+      34902.0,
+      785.29
+     ],
+     [
+      37672.0,
+      847.62
+     ],
+     [
+      40442.0,
+      909.94
+     ],
+     [
+      43212.0,
+      972.27
+     ],
+     [
+      45982.0,
+      1011.6
+     ],
+     [
+      48752.0,
+      1072.54
+     ],
+     [
+      51522.0,
+      1133.48
+     ],
+     [
+      54292.0,
+      1194.42
+     ],
+     [
+      null,
+      1194.42
+     ]
+    ],
+    "selo": 0
+   },
+   "atos": {
+    "firma": 6.31,
+    "autenticacao": 5.82
+   },
+   "notas": [
+    "No Paraná, a escritura para de subir em R$ 62.602 (4.972 VRCext) e o registro em R$ 54.292 (4.312 VRCext): daí para cima, o emolumento é fixo.",
+    "Mudança à vista: a Lei estadual 23.514, de 19/11/2026, aprovou tabelas novas, ainda sem data de início da cobrança. Nelas, um imóvel de R$ 300 mil teria emolumento de R$ 2.115 na escritura e R$ 1.890 no registro (já com a redução de 10% da lei), mais um adicional de 5%. Esta página será atualizada quando a cobrança começar.",
+    "Firma e autenticação: emolumento + 5%."
    ]
   },
   "RJ": {

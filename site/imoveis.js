@@ -172,7 +172,8 @@
     function total(e, x, t, v) {
       if (x === null) return null;
       if (e.tsnr) return x + tsnr(e, x, v);
-      return e.tipo_valor === "base" ? x * (1 + (e.acrescimos_pct || 0) / 100) + (t.selo !== undefined ? t.selo : (e.selo || 0)) : x;
+      var ex = t.pct_valor ? Math.min(v * t.pct_valor.pct / 100, t.pct_valor.max) : 0;
+      return (e.tipo_valor === "base" ? x * (1 + (e.acrescimos_pct || 0) / 100) + (t.selo !== undefined ? t.selo : (e.selo || 0)) : x) + ex;
     }
     function calc() {
       var e = E[uf.value], v = num(val.value);
@@ -180,7 +181,7 @@
       if (!v) { res.innerHTML = "<p>Digite o valor do imóvel.</p>"; return; }
       var es = total(e, faixa(e.escritura, v), e.escritura, v), rg = total(e, faixa(e.registro, v), e.registro, v);
       if (es === null || rg === null) { res.innerHTML = "<p>Para esse valor, a tabela do estado tem uma regra própria. Peça o orçamento ao cartório.</p>"; return; }
-      res.innerHTML = '<p class="itbi-total">Escritura + registro: <b>' + brl(es + rg) + "</b>" + (e.tipo_valor === "base" ? " (estimativa)" : "") +
+      res.innerHTML = '<p class="itbi-total">Escritura + registro: <b>' + brl(es + rg) + "</b>" + (e.tipo_valor === "base" || e.estimativa ? " (estimativa)" : "") +
         '</p><p class="small">Escritura ' + brl(es) + " · registro " + brl(rg) + ". Quem financia pelo banco em geral paga só o registro.</p>";
     }
     var q = new URLSearchParams(location.search);
