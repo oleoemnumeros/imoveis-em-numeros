@@ -216,7 +216,23 @@ def nome_bonito(s: str) -> str:
         for i, p in enumerate(s.lower().split(" ")):
             ps.append(p if (i and p in minus) else p[:1].upper() + p[1:])
         s = " ".join(ps)
+    # abreviações da base do ITBI de São Paulo (ninguém busca "São Miguel Pta", e sim "São Miguel Paulista")
+    s = re.sub(r"^C\.? H\b\.?", "Conjunto Habitacional", s)
+    s = re.sub(r"^C\.? (Res|Pe)\b", r"Conjunto \1", s)
+    s = re.sub(r"\b(Cj|Conj)\b\.?", "Conjunto", s)
+    s = re.sub(r"\bRes\b\.?", "Residencial", s)
+    s = re.sub(r"\bHab\b\.?", "Habitacional", s)
+    s = re.sub(r"\b(Chac|Ch)\b\.?", "Chácara", s)
+    s = re.sub(r"\bN\.? Sra\b\.?", "Nossa Senhora", s)
+    s = re.sub(r"\bSra\b\.?", "Senhora", s)
+    s = re.sub(r"\bPrq\b\.?", "Parque", s)
+    s = re.sub(r"\bPta\b\.?", "Paulista", s)
+    s = re.sub(r"\bBrig\b\.?", "Brigadeiro", s)
+    s = re.sub(r"\bPe\b\.?", "Padre", s)
+    s = re.sub(r"\b(Cond|Condom)\b\.?", "Condomínio", s)
+    s = re.sub(r"\b(Ed|Edif)\b\.?", "Edifício", s)
     s = re.sub(r"\bJd\b\.?", "Jardim", s)
+    s = re.sub(r"\b(Ii|Iii|Iv|Vi|Vii|Viii|Ix|Xi|Xii|Xv)\b", lambda m: m.group(1).upper(), s)  # numerais romanos: Brás IX
     s = re.sub(r"\bVl\b\.?", "Vila", s)
     s = re.sub(r"\bPq\b\.?", "Parque", s)
     s = re.sub(r"\bCid\b\.?", "Cidade", s)
@@ -1114,13 +1130,24 @@ def familia_html() -> str:
             f'<ul>{"".join(itens)}</ul></div>')
 
 
+# Na base de São Paulo, o campo "bairro" às vezes traz o complemento do imóvel ("E 1 VAGA NA GARAGEM", "TIPO A", "E DEP",
+# "ENTR R ...") e não o bairro. Isso não é bairro: não ganha página nem entra nos rankings.
+NAO_BAIRRO = re.compile(r"^(E|ENTR?|TIPO|ALA|BOX)\b|^\d|\b(VAGAS?|VGS?|DP|DEP|DEPOSITO|GARAGEM|BL)\b", re.I)
+
+
+def e_bairro(nome: str) -> bool:
+    return not NAO_BAIRRO.search(str(nome or "").strip())
+
+
 class Site:
     def __init__(self):
         self.cidades: dict[str, dict] = {}
         for s in ORDEM:
             f = DADOS / f"{s}.json"
             if f.exists():
-                self.cidades[s] = json.loads(f.read_text(encoding="utf-8"))
+                c = json.loads(f.read_text(encoding="utf-8"))
+                c["bairros"] = {k: b for k, b in c.get("bairros", {}).items() if e_bairro(b.get("nome"))}
+                self.cidades[s] = c
         self.gerado = dt.datetime.now(dt.timezone(dt.timedelta(hours=-3)))
         self.paginas: list[str] = []
         self.busca: list = []
