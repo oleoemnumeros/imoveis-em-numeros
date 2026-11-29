@@ -1,8 +1,11 @@
 {
- "RS2": ["https://arpenrs.com.br/wp-content/uploads/2025/12/Tabela-de-Emolumentos-2026-1.pdf"],
- "PE2": ["https://legis.alepe.pe.gov.br/texto.aspx?id=2590&tipo=TEXTOATUALIZADO",
-         "http://legis.alepe.pe.gov.br/Paginas/Impressao/texto.aspx?nomeArquivo=OLO114041996"],
- "CE2": ["https://portal.tjce.jus.br/uploads/2022/07/Provimento-no-03-2026-Notas-Explicativas.pdf",
-         "https://djea-con.tjce.jus.br/materias/162549/busca_anexo/99980",
-         "https://www.tjce.jus.br/corregedoria/emolumentos/"]
+ "GO3": ["https://cnbgo.org.br/wp-content/uploads/2026/01/Tabela_Emolumentos-2026-TJGO.pdf",
+         "https://cartoriosilvagoiania.com.br/sysfiles/tabela_emolumentos_2026_taxa_judiciaria_2026.pdf",
+         "https://cartoriovalparaiso.com.br/pdf/Tabela-Valores-2026.pdf",
+         "https://registrosdegoias.com.br/custas-e-emolumentos/"],
+ "PR3": ["https://www.tjpr.jus.br/documents/d/fundos-especiais/tabela-de-custas-extrajudicial-2024-2025",
+         "https://extrajudicial.tjpr.jus.br/documents/d/foro-extrajudicial/lei-e-tabela-atualizada-pdf",
+         "https://www.legisweb.com.br/legislacao/?id=504776",
+         "https://hojepr.com/assembleia-pode-votar-aumento-de-ate-170-em-custos-de-cartorios-no-parana/",
+         "https://www.tjpr.jus.br/documents/13302/1905834/LEI+12216+1998+ATUALIZADA.pdf"]
 }
