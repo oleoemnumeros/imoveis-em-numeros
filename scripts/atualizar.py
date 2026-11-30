@@ -620,6 +620,20 @@ def faixa_meses(ms):
             a, m = a + 1, 1
 
 
+# Faixas de área dos apartamentos. As bases não trazem número de quartos; a área é o que dá para usar.
+FAIXAS_AREA = (("ate60", 0, 60), ("60a90", 60, 90), ("90a130", 90, 130), ("mais130", 130, 1e9))
+
+
+def por_faixa(aptos, resumo, minimo=10) -> dict:
+    """Apartamentos por faixa de área (últimos 12 meses); faixa com menos de `minimo` vendas fica de fora."""
+    out = {}
+    for k, a, z in FAIXAS_AREA:
+        rt = resumo([v for v in aptos if a <= v[4] < z], com_mensal=False)
+        if rt.get("n12", 0) >= minimo:
+            out[k] = {c: rt[c] for c in ("n12", "m2_12", "q", "ticket12", "area12", "n12_ant", "m2_12_ant") if c in rt}
+    return out
+
+
 def agregar(b: Base, meta: dict) -> dict:
     vendas = b.v
     m2 = [v[3] / v[4] for v in vendas]
@@ -706,6 +720,9 @@ def agregar(b: Base, meta: dict) -> dict:
                 pt[t] = {c: rt[c] for c in ("n12", "m2_12", "q", "ticket12", "area12", "hist", "n12_ant", "m2_12_ant") if c in rt}
         if pt:
             r["pt"] = pt
+        pf = por_faixa([v for v in lista if v[5] == "apto"], resumo)
+        if pf:
+            r["pf"] = pf
         bairros[k] = r
     # mês com falha na base (muito abaixo dos vizinhos, como dez/2025 no Recife): fica em branco, não como queda
     cidade = resumo(vendas)
@@ -721,6 +738,7 @@ def agregar(b: Base, meta: dict) -> dict:
         b.dbg["hexagonos"] = len(cal["cel"])
     res.update({"meses": meses, "ultimo_mes": ultimo, "cidade": cidade,
                 "por_tipo": {t: resumo([v for v in vendas if v[5] == t]) for t in ("apto", "casa")},
+                "por_faixa": por_faixa([v for v in vendas if v[5] == "apto"], resumo),
                 "bairros": bairros,
                 "gerado_em": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")})
     if falhos:

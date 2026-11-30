@@ -320,6 +320,44 @@ def grafico_m2(meses, m2, aria, rotulo="m² construído") -> str:
                   svg_linha(m2), aria)
 
 
+# Cidades cuja base traz a área privativa da unidade (nas outras é a área construída do cadastro, com parte das áreas comuns)
+AREA_PRIVATIVA = {"porto-alegre"}
+FAIXAS_ROT = (("ate60", "Até 60 m²"), ("60a90", "60 a 90 m²"), ("90a130", "90 a 130 m²"), ("mais130", "Mais de 130 m²"))
+
+
+def frase_area(s: str) -> str:
+    """Explica qual área entra na conta do m², conforme a cidade."""
+    if s in AREA_PRIVATIVA:
+        return ("Metro quadrado = valor ÷ área privativa da unidade registrada na prefeitura (a área do apartamento, sem as áreas comuns), "
+                "a mesma medida dos anúncios.")
+    return ("Metro quadrado = valor ÷ área construída do cadastro da prefeitura, que nos apartamentos costuma incluir parte das áreas comuns do prédio. "
+            "Por isso o m² daqui fica abaixo do m² dos anúncios, que usam a área útil: compare bairros e meses entre si, não com o anúncio.")
+
+
+def tamanho_html(pf: dict, onde: str, s: str, media: bool = False) -> str:
+    """Apartamentos por faixa de área: preço mediano, m² e vendas nos últimos 12 meses."""
+    if not pf or len(pf) < 2:
+        return ""
+    ls = []
+    for k, rot in FAIXAS_ROT:
+        d = pf.get(k)
+        if not d:
+            continue
+        ls.append(f'<tr><td>{rot}</td><td class="r num"><strong>{brl_curto(d.get("ticket12"))}</strong></td>'
+                  f'<td class="r num">R$ {nf(d.get("m2_12"))}</td><td class="r num">{nf(d["n12"])}</td></tr>')
+    falta = [rot for k, rot in FAIXAS_ROT if k not in pf]
+    if s in AREA_PRIVATIVA:
+        area = "Tamanho pela área privativa registrada na prefeitura, a mesma medida dos anúncios."
+    else:
+        area = ("Tamanho pela área construída do cadastro da prefeitura, que inclui parte das áreas comuns do prédio "
+                "e por isso costuma ser bem maior que a área útil do anúncio.")
+    nota = f" Faltam vendas para mostrar: {', '.join(x.lower() for x in falta)} (mínimo de 10 em 12 meses)." if falta else ""
+    return f"""<section class="card" id="tamanho"><h2>Quanto custa um apartamento {esc(em_(onde)) if onde else ''} por tamanho</h2>
+<div class="tw"><table><thead><tr><th>Tamanho</th><th class="r">Preço mediano</th><th class="r">m² {'privativo' if s in AREA_PRIVATIVA else 'construído'}</th><th class="r">Vendas (12 meses)</th></tr></thead>
+<tbody>{"".join(ls)}</tbody></table></div>
+<p class="small">Apartamentos vendidos nos últimos 12 meses. As prefeituras não publicam o número de quartos; a área é o substituto possível. {area}{nota}</p></section>"""
+
+
 def tipo_bairro_html(b: dict, nb: str) -> str:
     """Apartamento e casa separados no bairro (últimos 12 meses)."""
     pt = b.get("pt") or {}
@@ -1416,10 +1454,11 @@ class Site:
 {tabela_html}
 <p class="small">Últimos 12 meses. Entram os bairros com pelo menos 20 vendas desde {mes_nome(meses[0])}. A variação só aparece com 30 vendas ou mais em cada período.{nota_tipo}</p></section>
 {ranks}
+{tamanho_html(c.get('por_faixa'), nome, s)}
 {tipo_html}
 {extras_html}
 <section class="card"><h2>Sobre estes números</h2>
-<p>O valor de cada venda é {vtxt[1]}. Metro quadrado = valor ÷ área construída do cadastro da prefeitura, que nos apartamentos costuma incluir parte das áreas comuns do prédio. Por isso o m² daqui fica abaixo do m² dos anúncios, que usam a área útil: compare bairros e meses entre si, não com o anúncio. Valores em reais da época, sem correção pela inflação.</p>
+<p>O valor de cada venda é {vtxt[1]}. {frase_area(s)} Valores em reais da época, sem correção pela inflação.</p>
 <p class="small">Fonte: <a href="{esc(c['fonte_url'])}" rel="noopener">{esc(c['fonte'])}</a>.</p></section>"""
         self.busca.append([f"{nome} (cidade)", f"/{s}/", "Cidade"])
         self.pagina(f"/{s}/", f"Preço dos imóveis {em_(nome)} por bairro: vendas reais do ITBI",
@@ -1563,11 +1602,17 @@ class Site:
             (f"Quanto custa um imóvel em {nb}?",
              f"Nos últimos 12 meses, metade dos apartamentos e casas vendidos em {nb}, {nome_c}, custou menos de {brl_curto(b.get('ticket12'))} e metade custou mais"
              f" ({nf(b['n12'])} vendas registradas no ITBI)."),
+            *([(f"Quanto custa um apartamento em {nb} por tamanho?",
+                f"Preço mediano dos apartamentos vendidos em {nb} nos últimos 12 meses: "
+                + "; ".join(f"{rot.lower()}, {brl_curto(b['pf'][k].get('ticket12'))}" for k, rot in FAIXAS_ROT if k in b["pf"])
+                + (". Tamanho pela área privativa registrada na prefeitura." if s in AREA_PRIVATIVA
+                   else ". Tamanho pela área construída do cadastro da prefeitura, que inclui parte das áreas comuns e costuma ser maior que a área do anúncio."))]
+              if len(b.get("pf") or {}) >= 2 else []),
             (f"Quanto custa o metro quadrado em {nb}?",
              f"Nos últimos 12 meses, o metro quadrado construído mediano das vendas em {nb}, {nome_c}, foi de R$ {nf(b.get('m2_12'))}"
              + (f", {pct(abs(rel), 0)} {'acima' if rel > 0 else 'abaixo'} da mediana da cidade." if rel is not None and abs(rel) >= 0.03 else ".")
              + (f" Metade das vendas ficou entre R$ {nf(q[1])} e R$ {nf(q[3])} por m²." if q else "")
-             + " A área é a do cadastro da prefeitura, que nos apartamentos costuma incluir parte das áreas comuns; por isso o valor fica abaixo do m² dos anúncios, que usam a área útil."),
+             + ("" if s in AREA_PRIVATIVA else " A área é a do cadastro da prefeitura, que nos apartamentos costuma incluir parte das áreas comuns; por isso o valor fica abaixo do m² dos anúncios, que usam a área útil.")),
             (f"O mercado de imóveis em {nb} está aquecido?",
              (f"Nos últimos 3 meses houve {pct(abs(t[2]), 0)} {'mais' if t[2] > 0 else 'menos'} vendas que nos mesmos meses do ano anterior ({t[1].lower()})."
               if t[0] else "Ainda não há vendas suficientes para comparar com o ano anterior.")),
@@ -1584,6 +1629,7 @@ class Site:
 <a href="{u('/sobre/#m2')}">Por que o m² é menor que nos anúncios?</a></p>
 </section>
 {tiles}
+{tamanho_html(b.get('pf'), nb, s)}
 {self.mapas[s].bairro_html(chave_k)}
 {self.mapas[s].calor_html(chave_k)}
 {curva_html(b, ci.get('m2_12'), nb) if not c.get('agregado') else ''}
@@ -1597,7 +1643,7 @@ class Site:
 {extras_html}
 {faq}
 <section class="card"><h2>Sobre estes números</h2>
-<p>O valor de cada venda é {vtxt[1]}. Metro quadrado = valor ÷ área construída do cadastro da prefeitura, que nos apartamentos costuma incluir parte das áreas comuns do prédio. Por isso o m² daqui fica abaixo do m² dos anúncios, que usam a área útil: compare bairros e meses entre si, não com o anúncio. Valores em reais da época, sem correção pela inflação.</p>
+<p>O valor de cada venda é {vtxt[1]}. {frase_area(s)} Valores em reais da época, sem correção pela inflação.</p>
 <p class="small">Fonte: <a href="{esc(c['fonte_url'])}" rel="noopener">{esc(c['fonte'])}</a>. <a href="{u('/' + s + '/#bairros')}">Ver todos os bairros {esc(de_(nome_c))}</a>.</p></section>"""
         tit_b = (f"Preço dos imóveis em {nb}, {nome_c}: {brl_curto(b.get('ticket12'))} (vendas reais)" if b.get("ticket12")
                  else f"Preço dos imóveis em {nb}, {nome_c} (vendas reais)")
@@ -1834,7 +1880,7 @@ class Site:
 <li>Valores em reais da época, sem correção pela inflação.</li>
 </ul>
 <h2 id="m2">Por que o m² é menor que nos anúncios</h2>
-<p>Dois motivos. Primeiro, a área: as prefeituras registram a <b>área construída do cadastro do IPTU</b>, que nos apartamentos costuma incluir a parte de cada unidade nas áreas comuns do prédio (garagem, corredores, lazer). Os anúncios usam a área útil (privativa), bem menor. Nenhuma das bases traz a área útil. Segundo, o preço: o anúncio é o que o vendedor pede, e o ITBI registra o que foi pago, que costuma ser menos.</p>
+<p>Dois motivos. Primeiro, a área: as prefeituras registram a <b>área construída do cadastro do IPTU</b>, que nos apartamentos costuma incluir a parte de cada unidade nas áreas comuns do prédio (garagem, corredores, lazer). Os anúncios usam a área útil (privativa), bem menor. Só Porto Alegre publica a área privativa; por isso lá o m² fica mais perto do dos anúncios. Segundo, o preço: o anúncio é o que o vendedor pede, e o ITBI registra o que foi pago, que costuma ser menos.</p>
 <p>Na prática, o m² daqui fica bem abaixo do m² dos portais e índices de anúncio, em algumas cidades menos da metade. <b>Por isso o número principal de cada bairro é o preço mediano do imóvel</b>, que não depende da área. O m² serve para comparar bairros da mesma cidade e acompanhar a evolução ao longo do tempo. Não compare o m² de uma cidade com o de outra: cada prefeitura cadastra a área de um jeito, e o Rio publica médias por bairro, não as vendas.</p>
 <h2>Limitações</h2><ul>
 <li>Em São Paulo e em Porto Alegre, apartamentos de prédios novos vendidos antes de cada unidade ter cadastro próprio aparecem como fração do terreno e ficam de fora.</li>
