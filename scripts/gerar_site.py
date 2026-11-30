@@ -1139,6 +1139,31 @@ def e_bairro(nome: str) -> bool:
     return not NAO_BAIRRO.search(str(nome or "").strip())
 
 
+CITAR_BTN = ('<button type="button" class="btn" onclick="var t=document.getElementById(\'citar-txt\').textContent,m=this.nextElementSibling;'
+             'try{navigator.clipboard.writeText(t).then(function(){m.textContent=\'Fonte copiada.\'},function(){m.textContent=\'Selecione o texto e copie.\'})}'
+             'catch(e){m.textContent=\'Selecione o texto e copie.\'}">Copiar fonte</button> <span class="small" aria-live="polite"></span>')
+
+
+def citar_caixa(texto: str) -> str:
+    """Caixa "Como citar": a fonte pronta para copiar, com o endereço da página escrito por extenso
+    (o endereço como texto sobrevive quando alguém, ou uma IA, resume a página e cola o texto em outro lugar)."""
+    return (f'<section class="card citar"><h2>Como citar</h2><p class="small">Usou algum número desta página? Copie a fonte com o link:</p>'
+            f'<p class="citar-txt" id="citar-txt">{esc(texto)}</p><p>{CITAR_BTN}</p></section>')
+
+
+SEM_CITAR = ("/sobre/", "/contato/", "/privacidade/", "/404")
+
+
+def citar_html(caminho: str, titulo: str, quando: str) -> str:
+    if caminho.startswith(SEM_CITAR):
+        return ""
+    nome = titulo.split(" | Imóveis em Números")[0]
+    fonte = ("Banco Central do Brasil (taxas de juros dos bancos)" if caminho.startswith("/financiamento/") else
+             "leis do ITBI de cada prefeitura e vendas registradas no ITBI" if "/itbi/" in caminho else
+             "ITBI das prefeituras (dados abertos)")
+    return citar_caixa(f"Fonte: {fonte}, via Imóveis em Números. {nome}. Atualizado em {quando}. {URL}{caminho}")
+
+
 class Site:
     def __init__(self):
         self.cidades: dict[str, dict] = {}
@@ -1213,6 +1238,7 @@ class Site:
 <main>
 {bc}
 {corpo}
+{citar_html(caminho, titulo, self.gerado.strftime("%d/%m/%Y"))}
 </main>
 <footer><div>
 <span><strong>Imóveis em Números</strong> · versão beta</span>
