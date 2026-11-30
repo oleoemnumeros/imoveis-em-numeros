@@ -315,7 +315,7 @@ def grafico_valor(meses, valor, aria) -> str:
                    "suf": " mi", "u": "R$ milhões", "z": 1}, svg_barras(mi), aria)
 
 
-def grafico_m2(meses, m2, aria, rotulo="m² mediano") -> str:
+def grafico_m2(meses, m2, aria, rotulo="m² construído") -> str:
     return fam_gr({"t": "l", "p": meses, "s": [{"n": rotulo, "v": m2}], "d": 0, "pre": "R$ ", "u": "R$ por m²"},
                   svg_linha(m2), aria)
 
@@ -339,7 +339,7 @@ def tipo_bairro_html(b: dict, nb: str) -> str:
     falta = [rot[t].lower() for t in ("apto", "casa") if t not in pt]
     nota = f" Não há vendas suficientes de {falta[0]} para mostrar (mínimo de 10 em 12 meses)." if falta else ""
     return f"""<section class="card" id="tipos"><h2>Apartamento ou casa em {esc(nb)}</h2>
-<div class="tw"><table><thead><tr><th>Tipo</th><th class="r">m² mediano</th><th class="r m-esc">Em 1 ano</th><th class="r m-esc">Metade das vendas (m²)</th><th class="r">Preço mediano</th><th class="r m-esc">Área mediana</th><th class="r">Vendas (12 meses)</th></tr></thead>
+<div class="tw"><table><thead><tr><th>Tipo</th><th class="r">m² construído</th><th class="r m-esc">Em 1 ano</th><th class="r m-esc">Metade das vendas (m²)</th><th class="r">Preço mediano</th><th class="r m-esc">Área mediana</th><th class="r">Vendas (12 meses)</th></tr></thead>
 <tbody>{"".join(ls)}</tbody></table></div>
 <p class="small">Últimos 12 meses. "Metade das vendas" é a faixa do meio do preço do m²: um quarto saiu abaixo e um quarto acima.{nota}</p></section>"""
 
@@ -554,7 +554,7 @@ class Mapa:
         lista_html = (f'<div class="mapa-lista"><div><h3>Mais vendas</h3><ol>{"".join(lista[:len(mais_vendas)])}</ol></div>'
                       f'<div><h3>Mais caros</h3><ol>{"".join(lista[len(mais_vendas):])}</ol></div></div>') if lista else ""
         nome = self.c["nome"]
-        return f"""<section class="card" id="mapa"><h2>Mapa do preço do m² {esc(em_(nome))}</h2>
+        return f"""<section class="card" id="mapa"><h2>Mapa do m² construído {esc(em_(nome))}</h2>
 <p class="small">Quanto mais escuro, mais caro o metro quadrado (mediana dos últimos 12 meses). Os números marcam os 5 bairros com mais vendas e os 5 mais caros. Toque num bairro para abrir a página dele.</p>
 <div class="mapa-m2"><svg viewBox="0 0 {self.W} {self.H:.0f}" role="img" aria-label="Mapa do preço do metro quadrado por bairro {esc(em_(nome))}">{PADRAO_SD}{"".join(partes)}<g class="rotulos">{rot}</g></svg></div>
 {self.legenda()}
@@ -647,7 +647,7 @@ class Mapa:
                    f'{fundo}{"".join(partes)}{contorno}</svg></div><ul class="legenda-m2">{leg}</ul>')
             return svg
         base = f"calor-{slug(nb)}"
-        abas = (f'<div class="abas" role="tablist"><button type="button" role="tab" data-aba="{base}-p" aria-selected="true">Preço do m²</button>'
+        abas = (f'<div class="abas" role="tablist"><button type="button" role="tab" data-aba="{base}-p" aria-selected="true">m² construído</button>'
                 f'<button type="button" role="tab" data-aba="{base}-n" aria-selected="false">Quantidade de vendas</button></div>')
         p = mapa(3, CORES_MAPA, lambda v: f"R$ {nf(v)}", f"Mapa do preço do metro quadrado dentro de {nb}, em hexágonos")
         n = mapa(2, CORES_N, lambda v: nf(v), f"Mapa da quantidade de vendas dentro de {nb}, em hexágonos")
@@ -1266,8 +1266,8 @@ class Site:
             t = termometro(ci["n"], c["meses"])
             vm = var(ci.get("m2_12"), ci.get("m2_12_ant"))
             cards.append(f"""<a href="{u('/' + s + '/')}"><h3>{esc(c['nome'])}</h3>
-<span class="big num">R$ {nf(ci.get('m2_12'))}<small class="s">/m²</small></span>
-<span class="s">metro quadrado mediano, últimos 12 meses {('· ' + seta(vm)) if vm is not None else ''}</span>
+<span class="big num">{brl_curto(ci.get('ticket12'))}</span>
+<span class="s">preço {'médio' if c.get('agregado') else 'mediano'} dos imóveis vendidos, últimos 12 meses</span>
 <span class="s num">{nf(ci.get('n12'))} vendas em 12 meses · {len(c['bairros'])} bairros</span>
 {termo_html(t)}</a>""")
         corpo = f"""<section class="hero">
@@ -1284,17 +1284,17 @@ class Site:
 </ul></section>
 <section class="grid2">
 <div class="card"><h2>O que você encontra</h2><ul>
-<li><b>Preço do m² por bairro</b>, com a curva de todas as vendas: dá para ver se um anúncio está caro ou barato.</li>
+<li><b>Preço dos imóveis por bairro</b>: o valor mediano das vendas e o metro quadrado construído, com a curva de todas as vendas.</li>
 <li><b>Mercado aquecendo ou esfriando</b>: vendas dos últimos 3 meses contra os mesmos meses do ano anterior.</li>
-<li><b>Mês a mês</b>: quantidade de vendas, dinheiro movimentado e preço do m².</li>
+<li><b>Mês a mês</b>: quantidade de vendas, dinheiro movimentado e metro quadrado.</li>
 </ul></div>
 <div class="card"><h2>De onde vêm os números</h2>
 <p>Toda compra de imóvel paga o ITBI à prefeitura. Algumas prefeituras publicam essas guias como dados abertos, sem nome de comprador ou vendedor. O robô do site baixa as bases, separa as compras de apartamentos e casas e calcula as medianas. <a href="{u('/sobre/')}">Veja como funciona</a>.</p>
 <p class="small">Hoje: {", ".join(c["nome"] for c in self.cidades.values())}. Outras capitais entram quando abrirem os dados.</p></div>
 </section>"""
-        self.pagina("/", "Imóveis em Números: preço real do m² por bairro, pelas vendas do ITBI",
+        self.pagina("/", "Imóveis em Números: preço real dos imóveis por bairro, pelas vendas do ITBI",
                     "Preço real dos imóveis por bairro em " + ", ".join(c["nome"] for c in self.cidades.values())
-                    + ": metro quadrado mediano, vendas mês a mês e mercado aquecendo ou esfriando, com dados do ITBI das prefeituras.",
+                    + ": valor mediano das vendas, metro quadrado, vendas mês a mês e mercado aquecendo ou esfriando, com dados do ITBI das prefeituras.",
                     corpo, ativo="/")
 
     # ------------------------------------------------------------ cidade
@@ -1311,9 +1311,9 @@ class Site:
         n_rank = self.ranking(s, c) if RANKING else 0
 
         tiles = '<div class="tiles">' + "".join([
-            tile("m² mediano (12 meses)", f"R$ {nf(ci.get('m2_12'))}", (seta(vm) + " em 1 ano") if vm is not None else ""),
+            tile("Preço mediano do imóvel", brl_curto(ci.get("ticket12")), f"área construída mediana {nf(ci.get('area12'), 0)} m²" if ci.get("area12") else ""),
             tile("Vendas em 12 meses", nf(ci.get("n12")), (seta(vn) + " em 1 ano") if vn is not None else ""),
-            tile("Preço mediano", brl_curto(ci.get("ticket12")), f"área mediana {nf(ci.get('area12'), 0)} m²" if ci.get("area12") else ""),
+            tile("m² construído (mediana)", f"R$ {nf(ci.get('m2_12'))}", (seta(vm) + " em 1 ano") if vm is not None else ""),
             tile("Dinheiro movimentado", brl_curto(ci.get("valor12")), "últimos 12 meses"),
         ]) + "</div>"
 
@@ -1327,11 +1327,11 @@ class Site:
                 extra = ' class="mais" hidden' if i_b >= 40 else ""
                 vb = var(b.get("m2_12"), b.get("m2_12_ant")) if (b.get("n12", 0) >= 30 and b.get("n12_ant", 0) >= 30) else None
                 ls.append(f'<tr{extra}><td><a href="{u(f"/{s}/{slug(b["nome"])}/")}">{esc(nome_bonito(b["nome"]))}</a></td>'
-                          f'<td class="r num">{nf(b.get("m2_12"))}</td><td class="r num">{seta(vb)}</td>'
-                          f'<td class="r num">{nf(b["n12"])}</td><td class="r num m-esc">{brl_curto(b.get("ticket12"))}</td></tr>')
+                          f'<td class="r num">{brl_curto(b.get("ticket12"))}</td><td class="r num">{nf(b.get("m2_12"))}</td><td class="r num m-esc">{seta(vb)}</td>'
+                          f'<td class="r num">{nf(b["n12"])}</td></tr>')
             return (f'<input class="filtro" type="search" placeholder="Filtrar bairro" aria-label="Filtrar bairro ({rotulo})" data-filtro="{tid}">'
-                    f'<div class="tw"><table id="{tid}"><thead><tr><th>Bairro</th><th class="r">m² mediano</th><th class="r">Em 1 ano</th>'
-                    f'<th class="r">Vendas (12 meses)</th><th class="r m-esc">Preço mediano</th></tr></thead><tbody>{"".join(ls)}</tbody></table></div>'
+                    f'<div class="tw"><table id="{tid}"><thead><tr><th>Bairro</th><th class="r">Preço mediano</th><th class="r">m² construído</th><th class="r m-esc">m² em 1 ano</th>'
+                    f'<th class="r">Vendas (12 meses)</th></tr></thead><tbody>{"".join(ls)}</tbody></table></div>'
                     + (f'<button class="btn sec" type="button" data-mais="{tid}">Mostrar os {len(lista)} bairros</button>' if len(lista) > 40 else ""))
 
         todos_b = [b for _, b in bairros]
@@ -1364,10 +1364,10 @@ class Site:
         for b in alta:
             b["_v"] = b["m2_12"] / b["m2_12_ant"] - 1
         ranks = f"""<section class="grid2">
-<div class="card"><h2>Bairros mais caros</h2><ol class="rank">{top(bl, lambda b: b["m2_12"], lambda b: f"R$ {nf(b['m2_12'])}/m²")}</ol></div>
-<div class="card"><h2>Bairros mais em conta</h2><ol class="rank">{top(bl, lambda b: b["m2_12"], lambda b: f"R$ {nf(b['m2_12'])}/m²", rev=False)}</ol></div>
+<div class="card"><h2>Bairros com o m² mais caro</h2><ol class="rank">{top(bl, lambda b: b["m2_12"], lambda b: f"R$ {nf(b['m2_12'])}/m²")}</ol></div>
+<div class="card"><h2>Bairros com o m² mais em conta</h2><ol class="rank">{top(bl, lambda b: b["m2_12"], lambda b: f"R$ {nf(b['m2_12'])}/m²", rev=False)}</ol></div>
 <div class="card"><h2>Onde o m² mais subiu</h2><ol class="rank">{top(alta, lambda b: b["_v"], lambda b: pct(b["_v"], 1, True))}</ol>
-<p class="small">m² mediano dos últimos 12 meses contra os 12 anteriores; bairros com pelo menos 30 vendas em cada período.</p></div>
+<p class="small">m² construído mediano dos últimos 12 meses contra os 12 anteriores; bairros com pelo menos 30 vendas em cada período.</p></div>
 <div class="card"><h2>Onde mais se vende</h2><ol class="rank">{top(bl, lambda b: b["n12"], lambda b: f"{nf(b['n12'])} vendas")}</ol></div>
 </section>"""
 
@@ -1376,7 +1376,7 @@ class Site:
         if tipos.get("apto", {}).get("n12") and tipos.get("casa", {}).get("n12"):
             a, cs = tipos["apto"], tipos["casa"]
             tipo_html = f"""<section class="card"><h2>Apartamento ou casa</h2>
-<div class="tw"><table><thead><tr><th>Tipo</th><th class="r">m² mediano</th><th class="r">Preço mediano</th><th class="r">Área mediana</th><th class="r">Vendas (12 meses)</th></tr></thead><tbody>
+<div class="tw"><table><thead><tr><th>Tipo</th><th class="r">m² construído</th><th class="r">Preço mediano</th><th class="r">Área mediana</th><th class="r">Vendas (12 meses)</th></tr></thead><tbody>
 <tr><td>Apartamentos</td><td class="r num">R$ {nf(a.get('m2_12'))}</td><td class="r num">{brl_curto(a.get('ticket12'))}</td><td class="r num">{nf(a.get('area12'), 0)} m²</td><td class="r num">{nf(a['n12'])}</td></tr>
 <tr><td>Casas</td><td class="r num">R$ {nf(cs.get('m2_12'))}</td><td class="r num">{brl_curto(cs.get('ticket12'))}</td><td class="r num">{nf(cs.get('area12'), 0)} m²</td><td class="r num">{nf(cs['n12'])}</td></tr>
 </tbody></table></div></section>"""
@@ -1399,13 +1399,13 @@ class Site:
         corpo = f"""<section class="hero">
 <span class="kicker">{esc(nome)} · dados até {mes_nome(ult)}</span>
 <h1>Preço real dos imóveis {esc(em_(nome))}</h1>
-<p class="lead">Nos últimos 12 meses, {nf(ci.get('n12'))} apartamentos e casas foram vendidos {esc(em_(nome))}, com metro quadrado mediano de <strong>R$ {nf(ci.get('m2_12'))}</strong>{f" ({pct(vm, 1, True)} em um ano)" if vm is not None else ""}. {termo_html(t)}</p>
+<p class="lead">Nos últimos 12 meses, {nf(ci.get('n12'))} apartamentos e casas foram vendidos {esc(em_(nome))}, por <strong>{brl_curto(ci.get('ticket12'))}</strong> na mediana. O metro quadrado construído saiu a R$ {nf(ci.get('m2_12'))}{f" ({pct(vm, 1, True)} em um ano)" if vm is not None else ""}. <a href="{u('/sobre/#m2')}">Por que o m² é menor que nos anúncios?</a> {termo_html(t)}</p>
 </section>
 {tiles}
 <section class="card"><h2>Vendas por mês</h2>{grafico_vendas(meses, ci['n'], f'Vendas de imóveis por mês {em_(nome)}')}
 <p class="small">Compras de apartamentos e casas registradas no ITBI, pelo mês em que o imposto foi {'declarado' if c['valor'] == 'base' and s == 'fortaleza' else 'pago'}.</p></section>
 <section class="grid2">
-<div class="card"><h2>Preço do m² mês a mês</h2>{grafico_m2(meses, m2_mm, f'Metro quadrado mediano {em_(nome)}, média móvel de 3 meses')}
+<div class="card"><h2>m² construído mês a mês</h2>{grafico_m2(meses, m2_mm, f'Metro quadrado construído mediano {em_(nome)}, média móvel de 3 meses')}
 <p class="small">Mediana do m² de cada mês, em média móvel de 3 meses. Valor usado: {vtxt[0]}.</p></div>
 <div class="card"><h2>Dinheiro movimentado</h2>{grafico_valor(meses, ci['valor'], f'Valor movimentado por mês {em_(nome)}')}</div>
 </section>
@@ -1419,11 +1419,11 @@ class Site:
 {tipo_html}
 {extras_html}
 <section class="card"><h2>Sobre estes números</h2>
-<p>O valor de cada venda é {vtxt[1]}. Metro quadrado = valor ÷ área construída. Valores em reais da época, sem correção pela inflação.</p>
+<p>O valor de cada venda é {vtxt[1]}. Metro quadrado = valor ÷ área construída do cadastro da prefeitura, que nos apartamentos costuma incluir parte das áreas comuns do prédio. Por isso o m² daqui fica abaixo do m² dos anúncios, que usam a área útil: compare bairros e meses entre si, não com o anúncio. Valores em reais da época, sem correção pela inflação.</p>
 <p class="small">Fonte: <a href="{esc(c['fonte_url'])}" rel="noopener">{esc(c['fonte'])}</a>.</p></section>"""
         self.busca.append([f"{nome} (cidade)", f"/{s}/", "Cidade"])
-        self.pagina(f"/{s}/", f"Preço do m² {em_(nome)} por bairro: vendas reais do ITBI",
-                    f"Metro quadrado mediano {em_(nome)}: R$ {nf(ci.get('m2_12'))} nos últimos 12 meses, com {nf(ci.get('n12'))} vendas. "
+        self.pagina(f"/{s}/", f"Preço dos imóveis {em_(nome)} por bairro: vendas reais do ITBI",
+                    f"Imóveis vendidos {em_(nome)}: preço mediano de {brl_curto(ci.get('ticket12'))} nos últimos 12 meses, com {nf(ci.get('n12'))} vendas. "
                     f"Preço real por bairro, vendas mês a mês e mercado aquecendo ou esfriando, com dados do ITBI.",
                     corpo, ativo=f"/{s}/", migalhas=[(None, nome)], media=bool(c.get("agregado")))
         for k, b in bairros:
@@ -1490,7 +1490,7 @@ class Site:
 <button class="btn sec" type="button" id="pesos-reset">Voltar ao padrão</button></section>
 <section class="card"><h2>Ranking</h2>
 <input class="filtro" type="search" placeholder="Achar um bairro" aria-label="Achar um bairro" data-filtro="tab-rank" data-col="1">
-<div class="tw"><table id="tab-rank" data-rank='{esc(dados)}' data-pesos='{json.dumps(pesos)}' data-parte="{PARTE_RENDA}"><thead><tr><th>#</th><th>Bairro</th><th class="r">Pontos</th><th class="r">Renda média</th><th class="r m-esc">m² mediano</th></tr></thead>
+<div class="tw"><table id="tab-rank" data-rank='{esc(dados)}' data-pesos='{json.dumps(pesos)}' data-parte="{PARTE_RENDA}"><thead><tr><th>#</th><th>Bairro</th><th class="r">Pontos</th><th class="r">Renda média</th><th class="r m-esc">m² construído</th></tr></thead>
 <tbody>{"".join(tab)}</tbody></table></div>
 <button class="btn sec" type="button" data-mais="tab-rank">Mostrar os {len(linhas)} bairros</button></section>
 <section class="card"><h2>Como a conta é feita</h2>
@@ -1521,17 +1521,17 @@ class Site:
         vm = var(b.get("m2_12"), b.get("m2_12_ant")) if (b.get("n12", 0) >= 30 and b.get("n12_ant", 0) >= 30) else None
         rel = var(b.get("m2_12"), ci.get("m2_12"))
         tiles = '<div class="tiles">' + "".join([
-            tile("m² mediano (12 meses)", f"R$ {nf(b.get('m2_12'))}", (seta(vm) + " em 1 ano") if vm is not None else ""),
+            tile("Preço mediano do imóvel", brl_curto(b.get("ticket12")), f"área construída mediana {nf(b.get('area12'), 0)} m²" if b.get("area12") else ""),
             tile("Vendas em 12 meses", nf(b.get("n12")), termo_html(t)),
-            tile("Preço mediano", brl_curto(b.get("ticket12")), f"área mediana {nf(b.get('area12'), 0)} m²" if b.get("area12") else ""),
-            tile(f"Contra a média {de_(nome_c)}", pct(rel, 0, True) if rel is not None else "–", f"cidade: R$ {nf(ci.get('m2_12'))}/m²"),
+            tile("m² construído (mediana)", f"R$ {nf(b.get('m2_12'))}", (seta(vm) + " em 1 ano") if vm is not None else ""),
+            tile(f"m² contra a mediana {de_(nome_c)}", pct(rel, 0, True) if rel is not None else "–", f"cidade: R$ {nf(ci.get('m2_12'))}/m² construído"),
         ]) + "</div>"
         frase_rel = ""
         if rel is not None:
             frase_rel = (f"{pct(abs(rel), 0)} {'acima' if rel > 0 else 'abaixo'} da mediana {esc(de_(nome_c))}" if abs(rel) >= 0.03
                          else f"praticamente igual à mediana {esc(de_(nome_c))}")
         q = b.get("q")
-        faixa = (f" Metade das vendas ficou entre <strong>R$ {nf(q[1])}</strong> e <strong>R$ {nf(q[3])}</strong> por m²." if q else "")
+        faixa = (f" Metade das vendas ficou entre R$ {nf(q[1])} e R$ {nf(q[3])} por m² construído." if q else "")
         m2_mm = media_movel(b["m2"])
         extras = []
         cen = self.censo.get(s, {})
@@ -1560,10 +1560,14 @@ class Site:
             extras.append(f'<li>Financiando 80% de {brl_curto(b["ticket12"])} em 30 anos: <a href="{u("/financiamento/")}?valor={round(b["ticket12"])}&amp;cidade={s}">simule a parcela com os juros de cada banco →</a></li>')
         extras_html = f'<section class="card"><h2>Outros números de {esc(nb)}</h2><ul>{"".join(extras)}</ul></section>' if extras else ""
         perguntas = [
+            (f"Quanto custa um imóvel em {nb}?",
+             f"Nos últimos 12 meses, metade dos apartamentos e casas vendidos em {nb}, {nome_c}, custou menos de {brl_curto(b.get('ticket12'))} e metade custou mais"
+             f" ({nf(b['n12'])} vendas registradas no ITBI)."),
             (f"Quanto custa o metro quadrado em {nb}?",
-             f"Nos últimos 12 meses, o metro quadrado mediano das vendas de apartamentos e casas em {nb}, {nome_c}, foi de R$ {nf(b.get('m2_12'))}"
+             f"Nos últimos 12 meses, o metro quadrado construído mediano das vendas em {nb}, {nome_c}, foi de R$ {nf(b.get('m2_12'))}"
              + (f", {pct(abs(rel), 0)} {'acima' if rel > 0 else 'abaixo'} da mediana da cidade." if rel is not None and abs(rel) >= 0.03 else ".")
-             + (f" Metade das vendas ficou entre R$ {nf(q[1])} e R$ {nf(q[3])} por m²." if q else "")),
+             + (f" Metade das vendas ficou entre R$ {nf(q[1])} e R$ {nf(q[3])} por m²." if q else "")
+             + " A área é a do cadastro da prefeitura, que nos apartamentos costuma incluir parte das áreas comuns; por isso o valor fica abaixo do m² dos anúncios, que usam a área útil."),
             (f"O mercado de imóveis em {nb} está aquecido?",
              (f"Nos últimos 3 meses houve {pct(abs(t[2]), 0)} {'mais' if t[2] > 0 else 'menos'} vendas que nos mesmos meses do ano anterior ({t[1].lower()})."
               if t[0] else "Ainda não há vendas suficientes para comparar com o ano anterior.")),
@@ -1575,8 +1579,9 @@ class Site:
             {"@type": "Question", "name": p, "acceptedAnswer": {"@type": "Answer", "text": r}} for p, r in perguntas]}
         corpo = f"""<section class="hero">
 <span class="kicker">{esc(nb)} · {esc(nome_c)}</span>
-<h1>Preço do m² em {esc(nb)}</h1>
-<p class="lead">Nos últimos 12 meses, {nf(b['n12'])} imóveis foram vendidos em {esc(nb)} com metro quadrado mediano de <strong>R$ {nf(b.get('m2_12'))}</strong>{', ' + frase_rel if frase_rel else ''}.{faixa}</p>
+<h1>Preço dos imóveis em {esc(nb)}</h1>
+<p class="lead">Nos últimos 12 meses, {nf(b['n12'])} imóveis foram vendidos em {esc(nb)}, por <strong>{brl_curto(b.get('ticket12'))}</strong> na mediana. O metro quadrado construído saiu a R$ {nf(b.get('m2_12'))}{', ' + frase_rel if frase_rel else ''}.{faixa}
+<a href="{u('/sobre/#m2')}">Por que o m² é menor que nos anúncios?</a></p>
 </section>
 {tiles}
 {self.mapas[s].bairro_html(chave_k)}
@@ -1585,18 +1590,20 @@ class Site:
 {tipo_bairro_html(b, nb)}
 <section class="grid2">
 <div class="card"><h2>Vendas por mês</h2>{grafico_vendas(meses, b['n'], f'Vendas por mês em {nb}')}</div>
-<div class="card"><h2>Preço do m² mês a mês</h2>{grafico_m2(meses, m2_mm, f'Metro quadrado mediano em {nb}, média móvel de 3 meses')}
+<div class="card"><h2>m² construído mês a mês</h2>{grafico_m2(meses, m2_mm, f'Metro quadrado construído mediano em {nb}, média móvel de 3 meses')}
 <p class="small">Média móvel de 3 meses; meses com menos de 5 vendas ficam de fora.</p></div>
 </section>
 {entorno_html(self.entorno.get(s, {}).get(chave_k, {}), nb, nome_c, s, self.posicoes.get(s, {}).get(chave_k), u(f"/{s}/melhores-bairros/"))}
 {extras_html}
 {faq}
 <section class="card"><h2>Sobre estes números</h2>
-<p>O valor de cada venda é {vtxt[1]}. Metro quadrado = valor ÷ área construída. Valores em reais da época, sem correção pela inflação.</p>
+<p>O valor de cada venda é {vtxt[1]}. Metro quadrado = valor ÷ área construída do cadastro da prefeitura, que nos apartamentos costuma incluir parte das áreas comuns do prédio. Por isso o m² daqui fica abaixo do m² dos anúncios, que usam a área útil: compare bairros e meses entre si, não com o anúncio. Valores em reais da época, sem correção pela inflação.</p>
 <p class="small">Fonte: <a href="{esc(c['fonte_url'])}" rel="noopener">{esc(c['fonte'])}</a>. <a href="{u('/' + s + '/#bairros')}">Ver todos os bairros {esc(de_(nome_c))}</a>.</p></section>"""
-        self.pagina(f"/{s}/{bs}/", f"Preço do m² em {nb}, {nome_c}: R$ {nf(b.get('m2_12'))} (vendas reais)",
-                    f"Metro quadrado mediano em {nb} ({nome_c}): R$ {nf(b.get('m2_12'))}, com {nf(b['n12'])} vendas nos últimos 12 meses. "
-                    "Curva de preços, vendas mês a mês e comparação com a cidade, pelos dados do ITBI.",
+        tit_b = (f"Preço dos imóveis em {nb}, {nome_c}: {brl_curto(b.get('ticket12'))} (vendas reais)" if b.get("ticket12")
+                 else f"Preço dos imóveis em {nb}, {nome_c} (vendas reais)")
+        self.pagina(f"/{s}/{bs}/", tit_b,
+                    f"Imóveis vendidos em {nb} ({nome_c}) nos últimos 12 meses: preço mediano de {brl_curto(b.get('ticket12'))} em {nf(b['n12'])} vendas, "
+                    f"m² construído de R$ {nf(b.get('m2_12'))}. Curva de preços e vendas mês a mês, pelo ITBI.",
                     corpo, ativo=f"/{s}/", migalhas=[(f"/{s}/", nome_c), (None, nb)], jsonld=[ld], media=bool(c.get("agregado")))
 
     # ------------------------------------------------------------ fixas
@@ -1674,7 +1681,7 @@ class Site:
 <div class="card"><h2>ITBI de um imóvel típico por bairro</h2><div class="tw"><table><thead><tr><th>Bairro</th><th class="r">Preço mediano</th><th class="r">ITBI à vista</th></tr></thead><tbody>{tb}</tbody></table></div>
 <p class="small">Preço mediano das compras de cada bairro nos últimos 12 meses (ITBI da prefeitura). Bairros com mais vendas.</p></div>
 </section>
-{cart_txt}<section class="card"><p><a href="{u("/itbi/")}">Calculadora para as outras cidades →</a> · <a href="{u(f"/{k}/")}">Preço do m² {esc(em_(nome))} por bairro →</a></p></section>"""
+{cart_txt}<section class="card"><p><a href="{u("/itbi/")}">Calculadora para as outras cidades →</a> · <a href="{u(f"/{k}/")}">Preço dos imóveis {esc(em_(nome))} por bairro →</a></p></section>"""
             self.busca.append([f"ITBI {nome}", f"/{k}/itbi/", "Calculadora"])
             self.pagina(f"/{k}/itbi/", f"ITBI {em_(nome)} 2026: alíquota, calculadora e quanto se paga por bairro",
                         f"ITBI {em_(nome)}: {r['geral']}% sobre o valor do imóvel" + (", com alíquota menor para a parte financiada" if r.get("fin") else "")
@@ -1826,8 +1833,9 @@ class Site:
 <li><b>Aquecendo ou esfriando</b>: vendas dos últimos 3 meses contra os mesmos 3 meses do ano anterior. Acima de +10%, aquecendo; abaixo de −10%, esfriando.</li>
 <li>Valores em reais da época, sem correção pela inflação.</li>
 </ul>
-<h2>Por que é diferente do preço de anúncio</h2>
-<p>Anúncio é o que o vendedor pede; o ITBI registra o que foi pago (ou o valor que a prefeitura usou). O preço fechado costuma ficar abaixo do pedido, e a área cadastrada na prefeitura pode ser maior que a área "privativa" dos anúncios, porque às vezes inclui a parte das áreas comuns do prédio. Por isso o m² daqui tende a sair menor que o dos portais de anúncio.</p>
+<h2 id="m2">Por que o m² é menor que nos anúncios</h2>
+<p>Dois motivos. Primeiro, a área: as prefeituras registram a <b>área construída do cadastro do IPTU</b>, que nos apartamentos costuma incluir a parte de cada unidade nas áreas comuns do prédio (garagem, corredores, lazer). Os anúncios usam a área útil (privativa), bem menor. Nenhuma das bases traz a área útil. Segundo, o preço: o anúncio é o que o vendedor pede, e o ITBI registra o que foi pago, que costuma ser menos.</p>
+<p>Na prática, o m² daqui fica bem abaixo do m² dos portais e índices de anúncio, em algumas cidades menos da metade. <b>Por isso o número principal de cada bairro é o preço mediano do imóvel</b>, que não depende da área. O m² serve para comparar bairros da mesma cidade e acompanhar a evolução ao longo do tempo. Não compare o m² de uma cidade com o de outra: cada prefeitura cadastra a área de um jeito, e o Rio publica médias por bairro, não as vendas.</p>
 <h2>Limitações</h2><ul>
 <li>Em São Paulo e em Porto Alegre, apartamentos de prédios novos vendidos antes de cada unidade ter cadastro próprio aparecem como fração do terreno e ficam de fora.</li>
 <li>No Rio, a prefeitura publica só médias por bairro e mês: lá não há curva de preços nem mediana.</li>
