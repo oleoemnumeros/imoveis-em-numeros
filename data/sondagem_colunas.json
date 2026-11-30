@@ -1,0 +1,208 @@
+{
+ "belo-horizonte": {
+  "colunas": [
+   "ENDERECO",
+   "BAIRRO",
+   "ANO DE CONSTRUCAO UNIDADE",
+   "AREA TERRENO TOTAL",
+   "AREA CONSTRUIDA ADQUIRIDA",
+   "AREA ADQUIRIDA UNIDADES SOMADAS",
+   "PADRAO ACABAMENTO UNIDADE",
+   "FRACAO IDEAL ADQUIRIDA",
+   "TIPO CONSTRUTIVO PREPONDERANTE",
+   "DESCRICAO TIPO OCUPACAO UNIDADE",
+   "VALOR DECLARADO",
+   "VALOR BASE CALCULO",
+   "ZONA USO",
+   "DATA QUITACAO"
+  ],
+  "colunas_area": [
+   "AREA TERRENO TOTAL",
+   "AREA CONSTRUIDA ADQUIRIDA",
+   "AREA ADQUIRIDA UNIDADES SOMADAS",
+   "FRACAO IDEAL ADQUIRIDA"
+  ],
+  "n_apto_amostra": 1995,
+  "medianas_apto": {
+   "AREA TERRENO TOTAL": {
+    "mediana": 1387.38,
+    "n": 1995
+   },
+   "AREA CONSTRUIDA ADQUIRIDA": {
+    "mediana": 99.29,
+    "n": 1995
+   },
+   "AREA ADQUIRIDA UNIDADES SOMADAS": {
+    "mediana": 99.32,
+    "n": 1995
+   },
+   "FRACAO IDEAL ADQUIRIDA": {
+    "mediana": 0.02536,
+    "n": 1995
+   },
+   "VALOR DECLARADO": {
+    "mediana": 450000.0,
+    "n": 1995
+   },
+   "VALOR BASE CALCULO": {
+    "mediana": 500000.0,
+    "n": 1995
+   }
+  }
+ },
+ "fortaleza": {
+  "colunas": [
+   "VERSAO",
+   "ID AVALIACAO",
+   "INSCRICAO IMOVEL",
+   "DIGITO",
+   "NUM DTI",
+   "EXERCICIO",
+   "DATA CADASTRAMENTO GI IMOVEL",
+   "TIPO TRANSMITENTE",
+   "TIPO ADQUIRENTE",
+   "NUMERO CEP",
+   "BAIRRO",
+   "LOGRADOURO",
+   "NUMERO",
+   "XSIRGAS2000",
+   "YSIRGAS2000",
+   "QTD FRENTES",
+   "FRACAO IDEAL",
+   "AREA TERRENO",
+   "AREA EDIFICADA",
+   "DATA CONSTRUCAO",
+   "NUMERO PAVIMENTOS",
+   "TIPO USO IMOVEL",
+   "PADRAO CONSTRUCAO",
+   "TIPO TERRENO",
+   "ANO MES DEBITO",
+   "NOME ZONEAMENTO",
+   "ZONA CARTORIO",
+   "DATA DA TRANSACAO ITBI",
+   "ID IMOVEL",
+   "CARTOGRAFIA",
+   "VL BASE CALCULO",
+   "VL VENAL",
+   "VL LANCAMENTO IPTU",
+   "IND COMPRA VIA PROGRAMA HABITACIONAL"
+  ],
+  "colunas_area": [
+   "FRACAO IDEAL",
+   "AREA TERRENO",
+   "AREA EDIFICADA"
+  ],
+  "n_apto_amostra": 31067,
+  "medianas_apto": {
+   "FRACAO IDEAL": {
+    "mediana": 0.00699294,
+    "n": 31067
+   },
+   "AREA TERRENO": {
+    "mediana": 5063.0,
+    "n": 31067
+   },
+   "AREA EDIFICADA": {
+    "mediana": 87.52,
+    "n": 31060
+   },
+   "VL BASE CALCULO": {
+    "mediana": 283540.0,
+    "n": 28817
+   },
+   "VL VENAL": {
+    "mediana": 82236.68,
+    "n": 30844
+   }
+  }
+ },
+ "recife": {
+  "colunas": [
+   "LOGRADOURO",
+   "NUMERO",
+   "COMPLEMENTO",
+   "VALOR AVALIACAO",
+   "BAIRRO",
+   "CIDADE",
+   "UF",
+   "ANO CONSTRUCAO",
+   "AREA TERRENO",
+   "AREA CONSTRUIDA",
+   "FRACAO IDEAL",
+   "PADRAO ACABAMENTO",
+   "TIPO CONSTRUCAO",
+   "TIPO OCUPACAO",
+   "DATA TRANSACAO",
+   "ESTADO CONSERVACAO",
+   "TIPO IMOVEL",
+   "SFH",
+   "COD LOGRADOURO",
+   "LATITUDE",
+   "LONGITUDE",
+   "ANO"
+  ],
+  "colunas_area": [
+   "AREA TERRENO",
+   "AREA CONSTRUIDA",
+   "FRACAO IDEAL"
+  ],
+  "n_apto_amostra": 12474,
+  "medianas_apto": {
+   "AREA TERRENO": {
+    "mediana": 2315.07,
+    "n": 12464
+   },
+   "AREA CONSTRUIDA": {
+    "mediana": 85.34,
+    "n": 12474
+   },
+   "FRACAO IDEAL": {
+    "mediana": 0.00841,
+    "n": 12474
+   },
+   "VALOR AVALIACAO": {
+    "mediana": 360000.0,
+    "n": 12471
+   }
+  }
+ },
+ "sao-paulo": {
+  "colunas": [
+   "N DO CADASTRO SQL",
+   "NOME DO LOGRADOURO",
+   "NUMERO",
+   "COMPLEMENTO",
+   "BAIRRO",
+   "REFERENCIA",
+   "CEP",
+   "NATUREZA DE TRANSACAO",
+   "VALOR DE TRANSACAO DECLARADO PELO CONTRIBUINTE",
+   "DATA DE TRANSACAO",
+   "VALOR VENAL DE REFERENCIA",
+   "PROPORCAO TRANSMITIDA",
+   "VALOR VENAL DE REFERENCIA PROPORCIONAL",
+   "BASE DE CALCULO ADOTADA",
+   "TIPO DE FINANCIAMENTO",
+   "VALOR FINANCIADO",
+   "CARTORIO DE REGISTRO",
+   "MATRICULA DO IMOVEL",
+   "SITUACAO DO SQL",
+   "AREA DO TERRENO M2",
+   "TESTADA M",
+   "FRACAO IDEAL",
+   "AREA CONSTRUIDA M2",
+   "USO IPTU",
+   "DESCRICAO DO USO IPTU",
+   "PADRAO IPTU",
+   "DESCRICAO DO PADRAO IPTU",
+   "ACC IPTU"
+  ],
+  "colunas_area": [
+   "AREA DO TERRENO M2",
+   "FRACAO IDEAL",
+   "AREA CONSTRUIDA M2"
+  ],
+  "n_apto_amostra": 0,
+  "medianas_apto": {}
+ }
+}
