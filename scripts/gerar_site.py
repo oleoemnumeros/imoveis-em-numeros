@@ -43,6 +43,7 @@ FAMILIA = [
     ("Voo em Números", "Pontualidade aérea", "https://vooemnumeros.com.br/", "#4FB8EE"),
     ("Economia em Números", "Macroeconomia", "https://economiaemnumeros.com.br/", "#D9A514"),
     ("Imóveis em Números", "Preço real dos imóveis", URL + "/", "#7A52C7"),
+    ("Investimento em Números", "Ações e dividendos", "https://investimentoemnumeros.com.br/", "#3FB37F"),
 ]
 ATUAL = "Imóveis em Números"
 
