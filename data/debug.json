@@ -356,109 +356,7 @@
   ]
  },
  "belo-horizonte": {
-  "contagens": {
-   "nao_residencial": 92808,
-   "fora_do_periodo": 300144,
-   "outro_tipo": 14373,
-   "ok": 108921,
-   "valor_baixo_ou_vazio": 480,
-   "area_fora": 9,
-   "m2_extremo_descartado": 2178,
-   "vendas_no_site": 106743,
-   "bairros_no_site": 232,
-   "bairros_total": 292
-  },
-  "valores": {
-   "ocupacao": [
-    [
-     "RESIDENCIAL",
-     423927
-    ],
-    [
-     "NAO RESIDENCIAL",
-     70304
-    ],
-    [
-     "TERRITORIAL",
-     22494
-    ],
-    [
-     "VALOR NULO",
-     10
-    ]
-   ],
-   "tipo_construtivo": [
-    [
-     "AP",
-     350067
-    ],
-    [
-     "CA",
-     60590
-    ],
-    [
-     "SL",
-     28799
-    ],
-    [
-     "LV",
-     22500
-    ],
-    [
-     "VC",
-     16820
-    ],
-    [
-     "LJ",
-     16058
-    ],
-    [
-     "VR",
-     8163
-    ],
-    [
-     "BA",
-     5848
-    ],
-    [
-     "GP",
-     3910
-    ],
-    [
-     "AC",
-     2914
-    ],
-    [
-     "CC",
-     902
-    ],
-    [
-     "BC",
-     136
-    ],
-    [
-     "VV",
-     18
-    ],
-    [
-     "-3",
-     10
-    ]
-   ]
-  },
-  "meses": [
-   "2026-07",
-   "2026-08",
-   "2026-09"
-  ],
-  "n_ultimos": [
-   1902,
-   1807,
-   2204,
-   2465,
-   2084,
-   1808
-  ]
+  "erro": "RuntimeError('https://ckan.pbh.gov.br/dataset/0e13bf71-5355-47ce-8607-966413b08c0a/resource/1520a5dc-858a-4eca-89bd-54964c273ce7/download/pda_itbi_relatorio_202407_corrigido.csv -> HTTP 500')"
  },
  "fortaleza": {
   "contagens": {
@@ -610,15 +508,16 @@
  },
  "porto-alegre": {
   "contagens": {
-   "guia_nao_paga": 91404,
-   "nao_residencial_ou_vaga": 62438,
-   "ok": 75676,
-   "parte_do_imovel": 10131,
-   "valor_baixo_ou_vazio": 7525,
-   "area_fora": 88,
+   "guia_nao_paga": 91938,
+   "nao_residencial_ou_vaga": 62939,
+   "ok": 76117,
+   "parte_do_imovel": 10200,
+   "valor_baixo_ou_vazio": 7475,
+   "area_fora": 89,
    "fora_do_periodo": 1,
-   "m2_extremo_descartado": 1514,
-   "vendas_no_site": 74162,
+   "m2_extremo_descartado": 1524,
+   "ultimo_mes_incompleto_descartado": "2026-12",
+   "vendas_no_site": 74386,
    "bairros_no_site": 85,
    "bairros_total": 93
   },
@@ -626,87 +525,87 @@
    "finalidade": [
     [
      "APARTAMENTO",
-     66587
+     66903
     ],
     [
      "ESPACO DE ESTACIONAMENTO RESIDENCIAL",
-     36203
+     36439
     ],
     [
      "RESIDENCIA ISOLADA",
-     8398
+     8442
     ],
     [
      "SALA COMERCIAL",
-     7115
+     7176
     ],
     [
      "",
-     5428
+     5450
     ],
     [
      "ESPACO DE ESTACIONAMENTO RESIDENCIAL DESCOBERTO",
-     5329
+     5449
     ],
     [
      "ESPACO DE ESTACIONAMENTO NAO RESIDENCIAL",
-     3512
+     3531
     ],
     [
      "RESIDENCIA PADRONIZADA EM COND HORIZONTAL FECHADO",
-     2963
+     2976
     ],
     [
      "APARTAMENTO DE COBERTURA",
-     1743
+     1730
     ],
     [
      "RESIDENCIA CONDOM HORIZ ABERTO SEM AREA USO COMUM",
-     1419
+     1433
     ],
     [
      "RESIDENCIA NAO PADRONIZ EM CONDOM HORIZONTAL FECHADO",
-     1175
+     1184
     ],
     [
      "LOJA TERREA EM EDIFICIO",
-     983
+     988
     ],
     [
      "UNIDADE DE COMERCIO E SERVICO ISOLADA",
-     957
+     959
     ],
     [
      "APART HOTEL FLAT",
-     628
+     644
     ],
     [
      "RESIDENCIA DE FRENTE COM INTERIORES",
-     524
+     514
     ],
     [
      "ESPACO DE ESTACIONAMENTO NAO RESIDENC DESCOBERTO",
-     412
+     423
     ],
     [
      "UNIDADE DE COMERCIO OU SERVICOS DE FRENTE NAO ISOLADA",
-     289
+     283
     ],
     [
      "DEPOSITO ARMAZEM PREDIO INDUSTRIAL",
-     263
-    ],
-    [
-     "ESPACO ESTACIONAMENTO VINCULADO RESID COBERTO",
-     250
+     262
     ],
     [
      "RESIDENCIA PADRONIZADA COND HORIZ ABERTO C AREA USO COMUM",
-     244
+     246
+    ],
+    [
+     "ESPACO ESTACIONAMENTO VINCULADO RESID COBERTO",
+     243
     ],
     [
      "LOJA EM GALERIA",
-     239
+     241
     ],
     [
      "LOJA EM SHOPPING",
@@ -714,11 +613,11 @@
     ],
     [
      "RESIDENCIA DE INTERIOR",
-     147
+     164
     ],
     [
      "GARAGEM COLETIVA",
-     112
+     114
     ],
     [
      "HOTEL OU SIMILAR",
@@ -730,34 +629,34 @@
     ],
     [
      "SALA DE COBERTURA",
-     80
+     81
     ],
     [
      "TERRENO",
-     68
+     69
     ],
     [
      "EDIFICIO GARAGEM",
-     57
+     58
     ],
     [
      "ESPACO ESTACIONAMENTO VINCULADO RESID DESCOBERTO",
-     44
+     51
     ],
     [
      "CONSTRUCAO EM AREA PROJETADA DE GLEBA",
-     37
+     38
     ],
     [
      "ESPACO ESTACIONAMENTO VINCULADO NAO RESID COBERTO",
-     33
-    ],
-    [
-     "POSTO DE COMBUSTIVEL",
-     31
+     34
     ],
     [
      "IMOVEL ESPECIAL",
+     32
+    ],
+    [
+     "POSTO DE COMBUSTIVEL",
      31
     ],
     [
@@ -766,11 +665,11 @@
     ],
     [
      "LOJA DE INTERIOR",
-     10
+     18
     ],
     [
      "GLEBA",
-     7
+     6
     ],
     [
      "TERRENO EM CONDOMINIO HORIZONTAL ABERTO",
@@ -781,8 +680,8 @@
      3
     ],
     [
-     "ESPACO ESTACIONAMENTO VINCULADO NAO RESID DESCOBERTO",
-     3
+     "AREA A VISTORIAR",
+     1
     ]
    ]
   },
@@ -797,23 +696,24 @@
    1381,
    1244,
    1288,
-   1120
+   1342
   ]
  },
  "recife": {
   "contagens": {
-   "com_coordenada": 41207,
-   "ok": 64485,
-   "sem_coordenada": 23526,
-   "valor_baixo_ou_vazio": 174,
-   "outro_tipo": 9428,
-   "area_fora": 74,
-   "m2_extremo_descartado": 1290,
+   "com_coordenada": 42168,
+   "ok": 66090,
+   "sem_coordenada": 24174,
+   "valor_baixo_ou_vazio": 176,
+   "outro_tipo": 9583,
+   "area_fora": 76,
+   "m2_extremo_descartado": 1321,
+   "ultimo_mes_incompleto_descartado": "2026-12",
    "hexagonos": 486,
    "meses_falhos": [
     "2025-12"
    ],
-   "vendas_no_site": 63195,
+   "vendas_no_site": 64498,
    "bairros_no_site": 71,
    "bairros_total": 88
   },
@@ -821,43 +721,43 @@
    "tipo_imovel": [
     [
      "APARTAMENTO",
-     59131
+     60603
     ],
     [
      "CASA",
-     5602
+     5739
     ],
     [
      "SALA",
-     5567
+     5665
     ],
     [
      "LOJA",
-     1858
+     1882
     ],
     [
      "EDIFICACAO ESPECIAL",
-     539
+     551
     ],
     [
      "GALPAO",
-     408
+     416
     ],
     [
      "CENTRO COMERCIAL SERVICOS",
-     255
+     258
     ],
     [
      "MOCAMBO",
-     243
+     244
     ],
     [
      "INSTITUICAO FINANCEIRA",
-     124
+     126
     ],
     [
      "HOTEL",
-     117
+     119
     ],
     [
      "GARAGEM COMERCIAL",
@@ -865,15 +765,15 @@
     ],
     [
      "GARAGEM RESIDENCIAL",
-     64
+     66
     ],
     [
      "INDUSTRIA",
-     52
+     53
     ],
     [
      "HOSPITAL",
-     34
+     35
     ],
     [
      "INSTITUICAO EDUCACIONAL",
@@ -881,7 +781,7 @@
     ],
     [
      "POSTO DE ABASTECIMENTO",
-     22
+     23
     ],
     [
      "TEMPLO RELIGIOSO",
@@ -902,35 +802,35 @@
    ]
   },
   "meses": [
-   "2026-08",
    "2026-09",
-   "2026-10"
+   "2026-10",
+   "2026-11"
   ],
   "n_ultimos": [
-   1178,
-   1494,
-   1509,
-   1528,
-   1216,
-   1179
+   1493,
+   1508,
+   1522,
+   1209,
+   1047,
+   1459
   ]
  },
  "rio": {
-  "registros": 38092,
+  "registros": 38300,
   "usos": [
    [
     "RESIDENCIAL",
-    25803
+    25946
    ],
    [
     "NAO RESIDENCIAL",
-    12289
+    12354
    ]
   ],
   "mercado": [
    [
     "COMPRA E VENDA",
-    38004
+    38212
    ],
    [
     "PROMESSA DE COMPRA E VENDA",
@@ -939,64 +839,64 @@
   ],
   "exemplo": [
    {
-    "objectid": 6029043,
-    "codbairro": "147",
-    "bairro": "Cosmos                    ",
-    "area_planejamento": "5",
-    "cod_rp": "5.2",
-    "rp": "Campo Grande",
-    "codra": 18,
-    "ra": "CAMPO GRANDE            ",
-    "total_transações": 9,
+    "objectid": 6067135,
+    "codbairro": "092",
+    "bairro": "Zumbi                     ",
+    "area_planejamento": "3",
+    "cod_rp": "3.7",
+    "rp": "Ilha do Governador",
+    "codra": 20,
+    "ra": "ILHA DO GOVERNADOR      ",
+    "total_transações": 3,
+    "uso": "RESIDENCIAL",
+    "média_percentual_transferido": 75.0,
+    "média_área_construída": 57.666666,
+    "média_valor_transação": 193152.483333,
+    "média_valor_imóvel": 206556.373333,
+    "principal_transação_mercado": "COMPRA E VENDA",
+    "ano_transação": 2014,
+    "mês_transação": 2
+   },
+   {
+    "objectid": 6067136,
+    "codbairro": "092",
+    "bairro": "Zumbi                     ",
+    "area_planejamento": "3",
+    "cod_rp": "3.7",
+    "rp": "Ilha do Governador",
+    "codra": 20,
+    "ra": "ILHA DO GOVERNADOR      ",
+    "total_transações": 2,
     "uso": "RESIDENCIAL",
     "média_percentual_transferido": 100.0,
-    "média_área_construída": 61.888888,
-    "média_valor_transação": 94203.661111,
-    "média_valor_imóvel": 94203.661111,
+    "média_área_construída": 91.5,
+    "média_valor_transação": 434043.94,
+    "média_valor_imóvel": 434043.94,
     "principal_transação_mercado": "COMPRA E VENDA",
-    "ano_transação": 2023,
+    "ano_transação": 2014,
     "mês_transação": 9
    },
    {
-    "objectid": 6029044,
-    "codbairro": "147",
-    "bairro": "Cosmos                    ",
-    "area_planejamento": "5",
-    "cod_rp": "5.2",
-    "rp": "Campo Grande",
-    "codra": 18,
-    "ra": "CAMPO GRANDE            ",
-    "total_transações": 10,
-    "uso": "RESIDENCIAL",
-    "média_percentual_transferido": 100.0,
-    "média_área_construída": 57.6,
-    "média_valor_transação": 95032.912,
-    "média_valor_imóvel": 95032.912,
-    "principal_transação_mercado": "COMPRA E VENDA",
-    "ano_transação": 2023,
-    "mês_transação": 12
-   },
-   {
-    "objectid": 6029045,
-    "codbairro": "155",
-    "bairro": "Jacarezinho               ",
+    "objectid": 6067137,
+    "codbairro": "107",
+    "bairro": "Anchieta                  ",
     "area_planejamento": "3",
-    "cod_rp": "3.2",
-    "rp": "Méier",
-    "codra": 28,
-    "ra": "JACAREZINHO             ",
-    "total_transações": 1,
+    "cod_rp": "3.6",
+    "rp": "Pavuna",
+    "codra": 22,
+    "ra": "ANCHIETA                ",
+    "total_transações": 5,
     "uso": "RESIDENCIAL",
     "média_percentual_transferido": 100.0,
-    "média_área_construída": 42.0,
-    "média_valor_transação": 39173.62,
-    "média_valor_imóvel": 39173.62,
+    "média_área_construída": 95.6,
+    "média_valor_transação": 134312.232,
+    "média_valor_imóvel": 134312.232,
     "principal_transação_mercado": "COMPRA E VENDA",
-    "ano_transação": 2023,
-    "mês_transação": 8
+    "ano_transação": 2014,
+    "mês_transação": 4
    }
   ],
   "bairros_no_site": 140
  },
- "gerado_em": "2026-11-30T22:07:31Z"
+ "gerado_em": "2026-12-07T10:47:00Z"
 }
