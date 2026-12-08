@@ -1029,6 +1029,86 @@ ITBI_REGRAS = {
 }
 
 
+# ITBI: como funciona em cada cidade (conferido nas páginas das prefeituras e na legislação em dez/2026). Só fatos com fonte.
+# pagar: quando e como emitir e pagar a guia; base: o que a prefeitura usa como base; isencoes: isenções e pedidos; fontes.
+ITBI_GUIA = {
+    "sao-paulo": {
+        "pagar": "A guia (Damsp) sai só pela internet, no site da Secretaria da Fazenda, depois de preencher a Declaração de Transações "
+                 "Imobiliárias (DTI). O imposto vence até a data da escritura pública ou, se a compra for por contrato particular "
+                 "(como o contrato de financiamento do banco), em até 10 dias da assinatura. Pago fora do prazo, tem acréscimos, entre eles "
+                 "juros pela Selic. A prefeitura não envia guia por WhatsApp nem por SMS: guia recebida por esses canais é golpe.",
+        "base": "A prefeitura calcula o imposto sobre o maior valor entre o preço da compra e o valor venal de referência (VVR) que ela "
+                "atribui a cada imóvel (Lei 11.154/1991 e Decreto 55.196/2014). Dá para consultar o VVR pelo número do IPTU (SQL) antes "
+                "de fechar negócio e, se ele estiver acima do mercado, pedir a Avaliação Especial.",
+        "isencoes": "O primeiro imóvel residencial de pessoa física de até R$ 245.527,77 (valor de 2026) é isento: basta levar ao cartório "
+                    "a Declaração para Isenção do ITBI-IV, preenchida e assinada. A mesma declaração vale para imóveis do Minha Casa, "
+                    "Minha Vida. Na compra financiada pelo SFH, a parte financiada tem alíquota menor (a calculadora já aplica).",
+        "fontes": [("Prefeitura de São Paulo: ITBI", "https://prefeitura.sp.gov.br/web/fazenda/servicos/itbi/"),
+                   ("Isenções do ITBI", "https://prefeitura.sp.gov.br/web/fazenda/w/servicos/itbi/2517"),
+                   ("Prazo de pagamento", "https://prefeitura.sp.gov.br/web/fazenda/w/servicos/itbi/2519")]},
+    "rio-de-janeiro": {
+        "pagar": "A guia é pedida online no Carioca Digital, no serviço “ITBI – Simulação de valor e pedido de guia”, que é o caminho do "
+                 "pagamento antecipado, antes da escritura. Ela fica disponível para impressão a partir de 2 dias úteis depois do pedido; "
+                 "imóveis que exigem análise individual demoram mais. Depois de pagar, a certidão de pagamento leva em média 2 dias úteis, "
+                 "o tempo da compensação bancária.",
+        "base": "A prefeitura sugere um valor venal para cada compra. Atenção: pagar a guia significa concordar com o valor que está nela. "
+                "Se você discorda, peça a revisão do valor venal antes de pagar (serviço “ITBI – Revisão de valor venal”).",
+        "isencoes": "Isenção, imunidade e não incidência são pedidas por processo administrativo no Carioca Digital. Há reduções para casos "
+                    "específicos, como famílias de baixa renda; confira na prefeitura se a sua compra se enquadra.",
+        "fontes": [("Simulação de valor e pedido de guia", "https://carioca.rio/servicos/itbi-simulacao-de-valor-e-pedido-de-guia/"),
+                   ("Revisão de valor venal", "https://carioca.rio/servicos/itbi-revisao-de-valor-venal/"),
+                   ("Impressão da guia", "https://carioca.rio/servicos/itbi-impressao-de-guia-para-pagamento/")]},
+    "belo-horizonte": {
+        "pagar": "A guia sai da Declaração do ITBI, feita online no portal da prefeitura, e a declaração deve ser apresentada antes da "
+                 "escritura. A guia é paga nos bancos credenciados até o vencimento impresso nela, e há opção de parcelamento. A partir do "
+                 "3º dia útil depois do pagamento, dá para pedir a certidão de quitação do ITBI.",
+        "base": "A alíquota é de 3% desde maio de 2014; antes era 2,5%, e a prefeitura cobrou a diferença das compras de maio de 2014 a "
+                "abril de 2015 depois de decisão do Tribunal de Justiça de Minas Gerais.",
+        "isencoes": "A lei municipal (Lei 5.492/1988) prevê isenções e casos de não incidência; a consulta e o pedido são feitos no portal "
+                    "da prefeitura.",
+        "fontes": [("Prefeitura de Belo Horizonte: ITBI", "https://prefeitura.pbh.gov.br/fazenda/tributos/itbi"),
+                   ("Ajuste da alíquota para 3%", "https://fazenda.pbh.gov.br/itbi/revisao/")]},
+    "fortaleza": {
+        "pagar": "O comprador, ou quem o representa, entrega à Secretaria das Finanças (Sefin) a Guia de Informação do ITBI (GI), com a "
+                 "descrição do imóvel e os dados de comprador e vendedor. A Sefin avalia o imóvel e estima a base de cálculo; o documento "
+                 "de pagamento (DAM) só pode ser emitido enquanto essa estimativa estiver válida.",
+        "base": "",
+        "isencoes": "Imóvel comprado pelo Minha Casa, Minha Vida tem isenção, pedida por requerimento à Sefin. Na compra pelo SFH, a "
+                    "alíquota é de 0,5% sobre o financiado e 2% sobre o restante (a calculadora já aplica).",
+        "fontes": [("Sefin Fortaleza", "https://www.sefin.fortaleza.ce.gov.br/"),
+                   ("Instrução Normativa Sefin 7/2012 (Guia de Informação)", "https://www.legisweb.com.br/legislacao/?id=249474")]},
+    "recife": {
+        "pagar": "Os serviços do ITBI ficam no portal Recife em Dia, da Secretaria de Finanças. Pela Lei 17.904/2013, o comprador pode "
+                 "pagar antecipado, em até 30 dias da assinatura do contrato; pela regra de 2013, isso dava alíquota de 1,8% em vez de 3%.",
+        "base": "A alíquota geral é de 3%, com 1% sobre a parte financiada pelo SFH. A redução temporária para 2% valeu até 31 de janeiro "
+                "de 2026. Em março de 2026, a Lei 19.490 mudou regras do imposto para adaptá-lo à reforma tributária (Lei Complementar "
+                "227/2026): confirme a alíquota e o desconto do pagamento antecipado no Recife em Dia antes de pagar.",
+        "isencoes": "Isenções e outros benefícios fiscais são pedidos pelo portal Recife em Dia.",
+        "fontes": [("Recife em Dia", "https://recifeemdia.recife.pe.gov.br/"),
+                   ("Lei 19.490/2026", "https://www.legisweb.com.br/legislacao/?id=492095"),
+                   ("Lei 17.904/2013 (pagamento antecipado)", "https://www.contabeis.com.br/legislacao/62518/lei-17904-2013/")]},
+    "porto-alegre": {
+        "pagar": "O ITBI é pago antes da escritura pública ou do registro do contrato de financiamento. Quando a compra é feita por "
+                 "escritura, ou por contrato com força de escritura, o próprio tabelionato, o banco ou a incorporadora pede a guia de "
+                 "estimativa à prefeitura.",
+        "base": "A prefeitura usa o maior valor entre o preço da compra e o valor venal que ela apura (o valor de mercado estimado pela "
+                "Secretaria da Fazenda). Se você discorda, há pedido de reestimativa e impugnação nos serviços online do ITBI.",
+        "isencoes": "Isenção, imunidade e não incidência são pedidas nos serviços online do ITBI da prefeitura.",
+        "fontes": [("Prefeitura de Porto Alegre: ITBI", "https://prefeitura.poa.br/carta-de-servicos/imposto-sobre-transmissao-de-bens-imoveis-itbi")]},
+}
+
+STJ_TEMA_1113 = ("Em 2022, o Superior Tribunal de Justiça decidiu (Tema 1.113) que a base do ITBI é o valor do imóvel em condições "
+                 "normais de mercado, sem ligação com o valor venal do IPTU; que o preço declarado pelo comprador se presume verdadeiro "
+                 "e só pode ser contestado pela prefeitura em processo administrativo; e que a prefeitura não pode fixar a base de "
+                 "antemão por um valor de referência definido só por ela.")
+STJ_FONTE = ("STJ, Tema 1.113 (REsp 1.937.821/SP)", "https://juris.damasio.com.br/temas/stj/1113")
+
+
+def quando_fin(f_: dict) -> str:
+    """Condição da alíquota menor, sem repetir as alíquotas que algumas regras trazem depois de ':'."""
+    return f_["quando"].split(":")[0].strip()
+
+
 def itbi_calc(regra: dict, valor: float, financiado: float = 0) -> float:
     """Mesma conta da calculadora em JavaScript (imoveis.js)."""
     f = regra.get("fin")
@@ -1036,6 +1116,54 @@ def itbi_calc(regra: dict, valor: float, financiado: float = 0) -> float:
         return valor * regra["geral"] / 100
     fin = min(financiado, valor, f["teto_fin"] or financiado)
     return fin * f["taxa"] / 100 + (valor - fin) * f["resto"] / 100
+
+
+def itbi_como_funciona(k: str, r: dict, nome: str, ci: dict):
+    """Seções 'Como funciona o ITBI', 'Passo a passo' e perguntas frequentes da página de ITBI de uma cidade."""
+    g = ITBI_GUIA.get(k)
+    if not g:
+        return "", "", None
+    f_ = r.get("fin")
+    aliq = f"{nf(r['geral'], 0)}% sobre o valor do imóvel"
+    if f_:
+        aliq += (f"; com {quando_fin(f_)}, {nf(f_['taxa'], 1 if f_['taxa'] % 1 else 0)}% sobre a parte financiada"
+                 + (f" (até R$ {nf(f_['teto_fin'])})" if f_.get("teto_fin") else "") + f" e {nf(f_['resto'], 0)}% sobre o restante")
+    dados_base = ""
+    if ci.get("base_acima") is not None:
+        dados_base = (f" Nos dados do site, em <b>{pct(ci['base_acima'], 0)}</b> das compras {esc(em_(nome))} nos últimos 12 meses "
+                      f"a prefeitura cobrou o imposto sobre um valor maior que o declarado.")
+    fin_txt = ""
+    if f_ and ci.get("ticket12"):
+        t = ci["ticket12"]
+        fin_txt = (f'<h3>Financiar reduz o imposto?</h3><p>Sim, com {esc(quando_fin(f_))}. Num imóvel de '
+                   f'{brl_curto(t)} (o preço mediano das compras na cidade), o ITBI à vista é de R$ {nf(itbi_calc(r, t))}; financiando '
+                   f'80%, cai para R$ {nf(itbi_calc(r, t, t * 0.8))}.</p>')
+    fontes = list(g["fontes"]) + [STJ_FONTE]
+    links = " · ".join(f'<a href="{esc(url)}" rel="noopener">{esc(rot)}</a>' for rot, url in fontes)
+    como = f"""<section class="card"><h2>Como funciona o ITBI {esc(em_(nome))}</h2>
+<h3>Quando e como pagar</h3><p>{esc(g["pagar"])}</p>
+<h3>Sobre qual valor o imposto é calculado</h3><p>{esc(g["base"]) + " " if g["base"] else ""}{esc(STJ_TEMA_1113)}{dados_base}</p>
+{fin_txt}<h3>Isenções e casos especiais</h3><p>{esc(g["isencoes"])}</p>
+<p class="small">Fontes: {links}. Regras conferidas em dezembro de 2026; leis e valores mudam, então confirme na prefeitura antes de pagar.</p></section>
+<section class="card"><h2>Passo a passo da compra</h2><ol>
+<li><b>Confira o imposto antes de fechar:</b> use a calculadora acima{" e consulte o valor de referência que a prefeitura atribui ao imóvel" if g["base"] else ""}.</li>
+<li><b>Declare a compra e emita a guia</b> na prefeitura {esc(de_(nome))}. Em muitas compras, o cartório ou o banco faz esse pedido.</li>
+<li><b>Pague antes da escritura</b> (ou do registro do contrato do banco, na compra financiada).</li>
+<li><b>Leve o comprovante ao cartório.</b> Sem o ITBI pago, a transferência não é registrada e o imóvel continua no nome do vendedor.</li>
+<li><b>Escritura e registro:</b> são custos à parte, do cartório.</li></ol></section>"""
+    v500 = itbi_calc(r, 500000)
+    perguntas = [
+        (f"Qual é a alíquota do ITBI {em_(nome)}?", aliq[0].upper() + aliq[1:] + "."),
+        (f"Quando se paga o ITBI {em_(nome)}?", g["pagar"]),
+        (f"Quanto é o ITBI de um imóvel de R$ 500 mil {em_(nome)}?",
+         f"Pela regra geral, R$ {nf(v500)} à vista" + (f"; financiando 80%, R$ {nf(itbi_calc(r, 500000, 400000))}" if f_ else "") + "."),
+        (f"Existe isenção do ITBI {em_(nome)}?", g["isencoes"]),
+    ]
+    faq = ('<section class="card"><h2>Perguntas frequentes</h2>'
+           + "".join(f"<h3>{esc(p_)}</h3><p>{esc(r_)}</p>" for p_, r_ in perguntas) + "</section>")
+    ld = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
+        {"@type": "Question", "name": p_, "acceptedAnswer": {"@type": "Answer", "text": r_}} for p_, r_ in perguntas]}
+    return como, faq, ld
 
 
 def itbi_caixa(regras: dict, s0: str = "") -> str:
@@ -1663,7 +1791,7 @@ class Site:
             f_ = r.get("fin")
             t = f"<b>{nf(r['geral'], 0)}%</b> sobre o valor do imóvel"
             if f_:
-                t += f"; com {esc(f_['quando'])}, {nf(f_['taxa'], 1)}% sobre a parte financiada"
+                t += f"; com {esc(quando_fin(f_))}, {nf(f_['taxa'], 1 if f_['taxa'] % 1 else 0)}% sobre a parte financiada"
                 if f_.get("teto_fin"):
                     t += f" (até R$ {nf(f_['teto_fin'])})"
                 t += f" e {nf(f_['resto'], 0)}% sobre o restante"
@@ -1716,6 +1844,7 @@ class Site:
                 cart_txt = (f'<section class="card"><h2>E o cartório?</h2><p>Além do ITBI, quem compra paga a escritura e o registro. '
                             f'Num imóvel de {brl_curto(ci["ticket12"])}, isso dá cerca de <b>R$ {nf(cc["total"])}</b> {esc(em_uf(uf))}. '
                             f'<a href="{u(f"/cartorio/{uf.lower()}/")}">Calcule escritura e registro →</a></p></section>')
+            como, faq, ld_faq = itbi_como_funciona(k, r, nome, ci)
             corpo = f"""<section class="hero">
 <span class="kicker">{esc(nome)} · ITBI</span>
 <h1>ITBI {esc(em_(nome))}: alíquota e calculadora</h1>
@@ -1723,17 +1852,19 @@ class Site:
 </section>
 <section class="card"><h2>Calcule o ITBI {esc(em_(nome))}</h2>{itbi_caixa({k: r}, k)}
 <p class="small">{esc(r.get("nota", ""))} Fonte: <a href="{esc(r["url"])}" rel="noopener">prefeitura {esc(de_(nome))}</a>. Estimativa pelas regras gerais; isenções e casos especiais não entram na conta.</p></section>
+{como}
 <section class="grid2">
 <div class="card"><h2>Exemplos</h2><div class="tw"><table><thead><tr><th>Valor do imóvel</th><th class="r">À vista</th>{cab_ex}</tr></thead><tbody>{exemplos}</tbody></table></div></div>
 <div class="card"><h2>ITBI de um imóvel típico por bairro</h2><div class="tw"><table><thead><tr><th>Bairro</th><th class="r">Preço mediano</th><th class="r">ITBI à vista</th></tr></thead><tbody>{tb}</tbody></table></div>
 <p class="small">Preço mediano das compras de cada bairro nos últimos 12 meses (ITBI da prefeitura). Bairros com mais vendas.</p></div>
 </section>
-{cart_txt}<section class="card"><p><a href="{u("/itbi/")}">Calculadora para as outras cidades →</a> · <a href="{u(f"/{k}/")}">Preço dos imóveis {esc(em_(nome))} por bairro →</a></p></section>"""
+{cart_txt}{faq}<section class="card"><p><a href="{u("/itbi/")}">Calculadora para as outras cidades →</a> · <a href="{u(f"/{k}/")}">Preço dos imóveis {esc(em_(nome))} por bairro →</a></p></section>"""
             self.busca.append([f"ITBI {nome}", f"/{k}/itbi/", "Calculadora"])
             self.pagina(f"/{k}/itbi/", f"ITBI {em_(nome)} 2026: alíquota, calculadora e quanto se paga por bairro",
                         f"ITBI {em_(nome)}: {r['geral']}% sobre o valor do imóvel" + (", com alíquota menor para a parte financiada" if r.get("fin") else "")
                         + ". Calcule o imposto e veja quanto se paga num imóvel típico de cada bairro.",
-                        corpo, ativo=f"/{k}/", migalhas=[(f"/{k}/", nome), (None, "ITBI")], media=bool(c.get("agregado")))
+                        corpo, ativo=f"/{k}/", migalhas=[(f"/{k}/", nome), (None, "ITBI")], media=bool(c.get("agregado")),
+                        jsonld=[ld_faq] if ld_faq else None)
 
 
     # ------------------------------------------------------------ cartório
