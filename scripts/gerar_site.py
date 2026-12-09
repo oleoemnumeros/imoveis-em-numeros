@@ -1097,6 +1097,15 @@ ITBI_GUIA = {
         "fontes": [("Prefeitura de Porto Alegre: ITBI", "https://prefeitura.poa.br/carta-de-servicos/imposto-sobre-transmissao-de-bens-imoveis-itbi")]},
 }
 
+ITBI_ONDE = {
+    "sao-paulo": "Guia pela internet (Declaração de Transações Imobiliárias). Paga até a escritura ou em até 10 dias do contrato particular.",
+    "rio-de-janeiro": "Pedido de guia no Carioca Digital, disponível em 2 dias úteis. Pago antes da escritura; quem discorda do valor pede revisão antes de pagar.",
+    "belo-horizonte": "Declaração do ITBI no portal da prefeitura, antes da escritura. Guia paga até o vencimento; há parcelamento.",
+    "fortaleza": "Guia de Informação (GI) entregue à Sefin, que estima o valor do imóvel. O pagamento (DAM) sai dentro da validade da estimativa.",
+    "recife": "Serviços no portal Recife em Dia. O pagamento pode ser antecipado, em até 30 dias da assinatura do contrato.",
+    "porto-alegre": "Pago antes da escritura ou do registro do financiamento. Em geral o cartório, o banco ou a incorporadora pede a guia.",
+}
+
 STJ_TEMA_1113 = ("Em 2022, o Superior Tribunal de Justiça decidiu (Tema 1.113) que a base do ITBI é o valor do imóvel em condições "
                  "normais de mercado, sem ligação com o valor venal do IPTU; que o preço declarado pelo comprador se presume verdadeiro "
                  "e só pode ser contestado pela prefeitura em processo administrativo; e que a prefeitura não pode fixar a base de "
@@ -1140,7 +1149,7 @@ def itbi_como_funciona(k: str, r: dict, nome: str, ci: dict):
                    f'80%, cai para R$ {nf(itbi_calc(r, t, t * 0.8))}.</p>')
     fontes = list(g["fontes"]) + [STJ_FONTE]
     links = " · ".join(f'<a href="{esc(url)}" rel="noopener">{esc(rot)}</a>' for rot, url in fontes)
-    como = f"""<section class="card"><h2>Como funciona o ITBI {esc(em_(nome))}</h2>
+    como = f"""<section class="card" id="como-funciona"><h2>Como funciona o ITBI {esc(em_(nome))}</h2>
 <h3>Quando e como pagar</h3><p>{esc(g["pagar"])}</p>
 <h3>Sobre qual valor o imposto é calculado</h3><p>{esc(g["base"]) + " " if g["base"] else ""}{esc(STJ_TEMA_1113)}{dados_base}</p>
 {fin_txt}<h3>Isenções e casos especiais</h3><p>{esc(g["isencoes"])}</p>
@@ -1798,6 +1807,41 @@ class Site:
             return t
         linhas = "".join(f'<tr><td><a href="{u(f"/{k}/itbi/")}">{esc(NOMES_CIDADE[k])}</a></td><td>{regra_txt(k, r)}</td>'
                          f'<td class="r num">R$ {nf(itbi_calc(r, 500000))}</td></tr>' for k, r in regras.items())
+        com_fin = [NOMES_CIDADE[k] for k, r in regras.items() if r.get("fin")]
+        onde = "".join(f'<tr><td><a href="{u(f"/{k}/itbi/")}">{esc(NOMES_CIDADE[k])}</a></td><td>{esc(ITBI_ONDE[k])} '
+                       f'<a href="{u(f"/{k}/itbi/")}#como-funciona">Detalhes →</a></td></tr>' for k in regras if k in ITBI_ONDE)
+        perguntas = [
+            ("Quem paga o ITBI?", "Quem compra o imóvel, salvo acordo diferente no contrato. Sem o imposto pago, o cartório não registra a "
+             "transferência e o imóvel continua no nome do vendedor."),
+            ("Quando se paga o ITBI?", "Antes da escritura pública ou, na compra financiada, antes do registro do contrato do banco, que tem força "
+             "de escritura. Cada prefeitura tem o seu prazo e o seu sistema para emitir a guia."),
+            ("Sobre qual valor o ITBI é calculado?", "Sobre o valor do imóvel em condições normais de mercado. O Superior Tribunal de Justiça decidiu "
+             "em 2022 (Tema 1.113) que o preço declarado pelo comprador se presume verdadeiro e só pode ser contestado pela prefeitura em processo "
+             "administrativo, e que ela não pode fixar a base de antemão por um valor de referência definido só por ela."),
+            ("Financiar reduz o ITBI?", f"Em {len(com_fin)} das {len(regras)} cidades do site ({', '.join(com_fin)}), sim: a parte paga com "
+             "financiamento habitacional tem alíquota menor. A calculadora já aplica essa regra."),
+        ]
+        ld_itbi = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
+            {"@type": "Question", "name": p_, "acceptedAnswer": {"@type": "Answer", "text": r_}} for p_, r_ in perguntas]}
+        como_itbi = f"""<section class="card" id="como-funciona"><h2>Como funciona o ITBI</h2>
+<p>O ITBI (Imposto sobre a Transmissão de Bens Imóveis) é cobrado pela prefeitura da cidade onde fica o imóvel, toda vez que ele é vendido.
+Quem paga é o comprador, e o imposto precisa estar pago antes da escritura (ou do registro do contrato do banco, na compra financiada): sem ele,
+o cartório não transfere o imóvel. Cada prefeitura define a alíquota, as isenções e o sistema para emitir a guia.</p>
+<h3>Sobre qual valor o imposto é calculado</h3><p>{esc(STJ_TEMA_1113)} Mesmo assim, algumas prefeituras ainda cobram sobre uma avaliação
+própria quando ela é maior que o preço declarado. Quem discorda pode pedir revisão à prefeitura. Na página de cada cidade mostramos em quantas
+compras isso aconteceu.</p>
+<h3>Financiamento e isenções</h3><p>Em {len(com_fin)} das {len(regras)} cidades do site, a parte paga com financiamento habitacional tem alíquota menor
+(veja a tabela de alíquotas acima). As isenções variam muito: em São Paulo, por exemplo, o primeiro imóvel residencial de pessoa física de até
+R$ 245.527,77 (valor de 2026) é isento; em Fortaleza, a compra pelo Minha Casa, Minha Vida. Sempre confira na prefeitura da sua cidade.</p>
+<h3>Passo a passo</h3><ol>
+<li><b>Calcule o imposto antes de fechar negócio</b>, com a calculadora acima.</li>
+<li><b>Declare a compra e emita a guia</b> na prefeitura. Em muitas compras, o cartório ou o banco faz esse pedido.</li>
+<li><b>Pague antes da escritura</b> (ou do registro do contrato do banco).</li>
+<li><b>Leve o comprovante ao cartório</b> para a escritura e o registro, que são custos à parte.</li></ol>
+<p class="small">Fonte da tese sobre a base de cálculo: <a href="{esc(STJ_FONTE[1])}" rel="noopener">{esc(STJ_FONTE[0])}</a>. Regras das prefeituras conferidas em dezembro de 2026.</p></section>
+<section class="card"><h2>Onde emitir a guia e quando pagar, cidade por cidade</h2>
+<div class="tw"><table><thead><tr><th>Cidade</th><th>Como funciona</th></tr></thead><tbody>{onde}</tbody></table></div></section>
+<section class="card"><h2>Perguntas frequentes</h2>{"".join(f"<h3>{esc(p_)}</h3><p>{esc(r_)}</p>" for p_, r_ in perguntas)}</section>"""
         corpo = f"""<section class="hero">
 <span class="kicker">Calculadora</span>
 <h1>Calculadora de ITBI: quanto você paga de imposto na compra do imóvel</h1>
@@ -1807,15 +1851,12 @@ class Site:
 <p class="small">Estimativa pelas regras gerais de cada prefeitura. Isenções e casos especiais (primeiro imóvel de baixo valor, programas habitacionais) não entram na conta.</p></section>
 <section class="card"><h2>Alíquota do ITBI em cada cidade</h2>
 <div class="tw"><table><thead><tr><th>Cidade</th><th>Regra geral</th><th class="r">Imóvel de R$ 500 mil, à vista</th></tr></thead><tbody>{linhas}</tbody></table></div></section>
-<section class="card"><h2>Perguntas comuns</h2>
-<h3>Quem paga o ITBI?</h3><p>Quem compra, salvo acordo diferente no contrato. Sem o imposto pago, o cartório não registra a transferência.</p>
-<h3>Sobre qual valor o imposto é calculado?</h3><p>Sobre o valor da compra. Algumas prefeituras usam uma avaliação própria quando ela é maior que o preço declarado; quem discorda pode pedir revisão. Nas páginas de cada cidade mostramos com que frequência isso acontece.</p>
-<h3>Financiar reduz o ITBI?</h3><p>Em algumas cidades, sim: a parte paga com financiamento habitacional tem alíquota menor. A calculadora já aplica essa regra onde ela existe.</p>
-</section>"""
+{como_itbi}"""
         self.busca.append(["Calculadora de ITBI", "/itbi/", "Ferramenta"])
         self.pagina("/itbi/", "Calculadora de ITBI 2026: São Paulo, Rio, BH, Fortaleza, Recife e Porto Alegre",
                     "Calcule o ITBI na compra do imóvel em São Paulo, Rio de Janeiro, Belo Horizonte, Fortaleza, Recife e Porto Alegre, "
-                    "com a alíquota de cada prefeitura e a redução para financiamento.", corpo, ativo="/itbi/", migalhas=[(None, "Calculadora de ITBI")])
+                    "com a alíquota de cada prefeitura e a redução para financiamento.", corpo, ativo="/itbi/", migalhas=[(None, "Calculadora de ITBI")],
+                    jsonld=[ld_itbi])
         for k, r in regras.items():
             c = self.cidades[k]
             nome = c["nome"]
