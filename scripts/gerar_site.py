@@ -1867,9 +1867,18 @@ R$ 245.527,77 (valor de 2026) é isento; em Fortaleza, a compra pelo Minha Casa,
                 for v in (300000, 500000, 800000, 1200000))
             cab_ex = '<th class="r">Financiando 80%</th>' if r.get("fin") else ""
             # imposto de um imóvel típico nos bairros com mais vendas
-            bs = sorted((b for b in c["bairros"].values() if b.get("ticket12")), key=lambda b: -b["n12"])[:15]
-            tb = "".join(f'<tr><td><a href="{u(f"/{k}/{slug(b["nome"])}/")}">{esc(nome_bonito(b["nome"]))}</a></td>'
-                         f'<td class="r num">{brl_curto(b["ticket12"])}</td><td class="r num">R$ {nf(itbi_calc(r, b["ticket12"]))}</td></tr>' for b in bs)
+            # todos os bairros com vendas: os 15 com mais vendas à mostra, o resto num "ver todos"
+            bs = sorted((b for b in c["bairros"].values() if b.get("ticket12")), key=lambda b: -b["n12"])
+            lin_b = lambda b: (f'<tr><td><a href="{u(f"/{k}/{slug(b["nome"])}/")}">{esc(nome_bonito(b["nome"]))}</a></td>'
+                               f'<td class="r num"><b>R$ {nf(itbi_calc(r, b["ticket12"]))}</b></td><td class="r num">{brl_curto(b["ticket12"])}</td>'
+                               f'<td class="r num">{"R$ " + nf(b["m2_12"]) if b.get("m2_12") else "–"}</td></tr>')
+            # ITBI logo depois do bairro: no celular é a coluna que aparece sem rolar a tabela
+            cab_b = '<thead><tr><th>Bairro</th><th class="r">ITBI à vista</th><th class="r">Preço mediano</th><th class="r">m²</th></tr></thead>'
+            tb = f'<div class="tw"><table>{cab_b}<tbody>{"".join(lin_b(b) for b in bs[:15])}</tbody></table></div>'
+            if len(bs) > 15:
+                resto = sorted(bs[15:], key=lambda b: slug(b["nome"]))
+                tb += (f'<details class="calc"><summary>Ver os outros {len(resto)} bairros</summary><div class="tw"><table>{cab_b}'
+                       f'<tbody>{"".join(lin_b(b) for b in resto)}</tbody></table></div></details>')
             extra = []
             if ci.get("ticket12"):
                 extra.append(f"O preço mediano das compras {esc(em_(nome))} nos últimos 12 meses foi de <b>{brl_curto(ci['ticket12'])}</b>, "
@@ -1896,9 +1905,9 @@ R$ 245.527,77 (valor de 2026) é isento; em Fortaleza, a compra pelo Minha Casa,
 {como}
 <section class="grid2">
 <div class="card"><h2>Exemplos</h2><div class="tw"><table><thead><tr><th>Valor do imóvel</th><th class="r">À vista</th>{cab_ex}</tr></thead><tbody>{exemplos}</tbody></table></div></div>
-<div class="card"><h2>ITBI de um imóvel típico por bairro</h2><div class="tw"><table><thead><tr><th>Bairro</th><th class="r">Preço mediano</th><th class="r">ITBI à vista</th></tr></thead><tbody>{tb}</tbody></table></div>
-<p class="small">Preço mediano das compras de cada bairro nos últimos 12 meses (ITBI da prefeitura). Bairros com mais vendas.</p></div>
 </section>
+<section class="card"><h2>ITBI de um imóvel típico por bairro</h2>{tb}
+<p class="small">Preço mediano do m² e das compras de cada bairro nos últimos 12 meses, pelos registros de ITBI da prefeitura, e o imposto à vista sobre esse preço. Primeiro os bairros com mais vendas. O m² usa a área do cadastro do IPTU, que costuma ser maior que a área útil dos anúncios (<a href="{u("/sobre/")}">entenda</a>).</p></section>
 {cart_txt}{faq}<section class="card"><p><a href="{u("/itbi/")}">Calculadora para as outras cidades →</a> · <a href="{u(f"/{k}/")}">Preço dos imóveis {esc(em_(nome))} por bairro →</a></p></section>"""
             self.busca.append([f"ITBI {nome}", f"/{k}/itbi/", "Calculadora"])
             self.pagina(f"/{k}/itbi/", f"ITBI {em_(nome)} 2026: alíquota, calculadora e quanto se paga por bairro",
