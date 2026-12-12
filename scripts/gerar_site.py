@@ -1330,10 +1330,19 @@ def citar_caixa(texto: str) -> str:
 SEM_CITAR = ("/sobre/", "/contato/", "/privacidade/", "/404")
 
 
-def citar_html(caminho: str, titulo: str, quando: str) -> str:
+def citar_html(caminho: str, titulo: str, quando: str, cart: dict | None = None) -> str:
     if caminho.startswith(SEM_CITAR):
         return ""
     nome = titulo.split(" | Imóveis em Números")[0]
+    if caminho.startswith("/cartorio/"):
+        # custos de cartório não vêm do ITBI: a fonte é o ato do Tribunal de Justiça (ou a lei) com a tabela de emolumentos
+        uf = caminho.strip("/").split("/")[-1].upper()
+        e = (cart or {}).get(uf)
+        if e:
+            conf = dt.date.fromisoformat(e["conferido"]).strftime("%d/%m/%Y")
+            return citar_caixa(f"Fonte: {e['fonte']}, {e['vigencia']}, via Imóveis em Números. {nome}. Conferido em {conf}. {URL}{caminho}")
+        return citar_caixa(f"Fonte: tabelas de emolumentos dos cartórios publicadas pelo Tribunal de Justiça de cada estado (portarias, provimentos e leis estaduais de 2026), "
+                           f"via Imóveis em Números. {nome}. Atualizado em {quando}. {URL}{caminho}")
     fonte = ("Banco Central do Brasil (taxas de juros dos bancos)" if caminho.startswith("/financiamento/") else
              "leis do ITBI de cada prefeitura e vendas registradas no ITBI" if "/itbi/" in caminho else
              "ITBI das prefeituras (dados abertos)")
@@ -1414,7 +1423,7 @@ class Site:
 <main>
 {bc}
 {corpo}
-{citar_html(caminho, titulo, self.gerado.strftime("%d/%m/%Y"))}
+{citar_html(caminho, titulo, self.gerado.strftime("%d/%m/%Y"), getattr(self, "cart", None))}
 </main>
 <footer><div>
 <span><strong>Imóveis em Números</strong> · versão beta</span>
