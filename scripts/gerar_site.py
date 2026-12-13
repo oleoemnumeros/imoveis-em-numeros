@@ -1465,6 +1465,7 @@ class Site:
 <li><a href="{u('/financiamento/')}">Simular financiamento</a>: parcela na SAC e na Price, com os juros de cada banco.</li>
 <li><a href="{u('/itbi/')}">Calculadora de ITBI</a>: o imposto da compra em cada cidade.</li>
 <li><a href="{u('/cartorio/')}">Custos de cartório</a>: quanto custam a escritura e o registro em cada estado.</li>
+<li><a href="{u('/sao-paulo/vaga-de-garagem/')}">Vaga de garagem em São Paulo</a>: quanto custa a vaga em cada bairro, pelo preço pago.</li>
 <li><a href="https://economiaemnumeros.com.br/calculadora/reajuste-de-aluguel/">Reajuste de aluguel</a>: quanto sobe o aluguel pelo IGP-M ou pelo IPCA (no Economia em Números).</li>
 </ul></section>
 <section class="grid2">
@@ -1577,19 +1578,21 @@ class Site:
             extras.append(f'<li>Vai comprar? No preço mediano ({brl_curto(ci["ticket12"])}), o ITBI à vista fica em cerca de '
                           f'<b>R$ {nf(itbi_calc(ITBI_REGRAS[s], ci["ticket12"]))}</b>. <a href="{u(f"/{s}/itbi/")}">Calcule o seu →</a> · '
                           f'<a href="{u("/financiamento/")}?valor={round(ci["ticket12"])}&amp;cidade={s}">Simule o financiamento →</a></li>')
-        if (c.get("garagem") or {}).get("n12", 0) >= 500:
-            extras.append(f'<li>Vaga de garagem: mediana de <b>{brl_curto(c["garagem"]["med12"])}</b> em {nf(c["garagem"]["n12"])} vendas em 12 meses. '
-                          f'<a href="{u(f"/{s}/vaga-de-garagem/")}">Preço da vaga por bairro →</a></li>')
         extras_html = f'<section class="card"><h2>Outros números {esc(de_(nome))}</h2><ul>{"".join(extras)}</ul></section>' if extras else ""
 
         curva = curva_html(ci, None, nome) if not c.get("agregado") else ""
         m2_mm = media_movel(ci["m2"])
+        gv = c.get("garagem") or {}
+        vaga_destaque = (f'<section class="card"><h2>Quanto custa uma vaga de garagem {esc(em_(nome))}</h2>'
+                         f'<p>Nos 12 meses até {mes_nome(gv["ult"])}, a vaga de garagem em prédio residencial saiu por <b>{brl_curto(gv["med12"])}</b> na mediana, '
+                         f'em {nf(gv["n12"])} vendas registradas no ITBI. <a href="{u(f"/{s}/vaga-de-garagem/")}">Veja o preço da vaga em cada bairro →</a></p></section>'
+                         ) if gv.get("n12", 0) >= 500 else ""
         corpo = f"""<section class="hero">
 <span class="kicker">{esc(nome)} · dados até {mes_nome(ult)}</span>
 <h1>Preço real dos imóveis {esc(em_(nome))}</h1>
 <p class="lead">Nos últimos 12 meses, {nf(ci.get('n12'))} apartamentos e casas foram vendidos {esc(em_(nome))}, por <strong>{brl_curto(ci.get('ticket12'))}</strong> na mediana. O metro quadrado construído saiu a R$ {nf(ci.get('m2_12'))}{f" ({pct(vm, 1, True)} em um ano)" if vm is not None else ""}. <a href="{u('/sobre/#m2')}">Por que o m² é menor que nos anúncios?</a> {termo_html(t)}</p>
 </section>
-{tiles}
+{tiles}{vaga_destaque}
 <section class="card"><h2>Vendas por mês</h2>{grafico_vendas(meses, ci['n'], f'Vendas de imóveis por mês {em_(nome)}')}
 <p class="small">Compras de apartamentos e casas registradas no ITBI, pelo mês em que o imposto foi {'declarado' if c['valor'] == 'base' and s == 'fortaleza' else 'pago'}.</p></section>
 <section class="grid2">
@@ -2097,7 +2100,7 @@ R$ 245.527,77 (valor de 2026) é isento; em Fortaleza, a compra pelo Minha Casa,
             shutil.copy(f, SAIDA / "assets" / f.name)
         shutil.copy(SITE / "estilo.css", SAIDA / "assets" / "estilo.css")
         (SAIDA / "favicon.svg").write_text(FAVICON, encoding="utf-8")
-        (SAIDA / "busca.json").write_text(json.dumps([[t, u(h), k] for t, h, k in self.busca], ensure_ascii=False,
+        (SAIDA / "busca.json").write_text(json.dumps([[x[0], u(x[1]), *x[2:]] for x in self.busca], ensure_ascii=False,
                                                      separators=(",", ":")), encoding="utf-8")
         if PREVIA:
             (SAIDA / "robots.txt").write_text("User-agent: *\nDisallow: /\n", encoding="utf-8")
@@ -2186,6 +2189,9 @@ R$ 245.527,77 (valor de 2026) é isento; em Fortaleza, a compra pelo Minha Casa,
 <li><a href="{u(f"/{s}/itbi/")}">ITBI {esc(em_(nome))}: calcule o imposto da compra</a></li>
 <li><a href="{u("/cartorio/")}">Custos de cartório: escritura e registro</a></li>
 </ul></section>"""
+        # busca interna: o 4º campo são palavras escondidas que também acham a página
+        self.busca.append([f"Vaga de garagem em {nome}: quanto custa", f"/{s}/vaga-de-garagem/", "Preço",
+                           "vaga garagem estacionamento box preco da vaga"])
         self.pagina(f"/{s}/vaga-de-garagem/", f"Quanto custa uma vaga de garagem em {nome}: {brl_curto(g['med12'])} (preço pago, por bairro)",
                     f"Preço mediano pago por uma vaga de garagem em {nome}: {brl_curto(g['med12'])} nos 12 meses até {mes_nome(ult)}, em {nf(g['n12'])} vendas registradas no ITBI. "
                     f"Preço por bairro e mês a mês.",
