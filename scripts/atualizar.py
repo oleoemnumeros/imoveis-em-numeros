@@ -232,6 +232,7 @@ class Base:
         self.v = []  # tuplas (chave_bairro, nome_bairro, mes, valor, area, tipo, extras)
         self.dbg = Counter()
         self.valores = defaultdict(Counter)
+        self.gar = []  # só São Paulo: vendas de vaga de garagem (chave_bairro, cep, mes, valor)
 
     def add(self, bairro, mes, valor, area, tipo, **ex):
         if not mes or mes < f"{ANO_INICIO}-01":
@@ -347,6 +348,15 @@ def sao_paulo() -> Base:
                 elif uso.startswith("RESIDENCIA"):
                     tipo = "casa"
                 else:
+                    if uso.startswith("GARAGEM UNIDADE AUTONOMA EM EDIFICIO EM CONDOMINIO DE USO EX"):
+                        # vaga de garagem com matrícula própria em prédio residencial: vai para a página de vaga de garagem
+                        val = num(row[i_val])
+                        if val is None or not 5000 <= val <= 500000:
+                            b.dbg["garagem_valor_fora"] += 1   # abaixo de R$ 5 mil ou acima de R$ 500 mil: erro ou vaga junto com o apartamento
+                        elif mes >= f"{ANO_INICIO}-01":
+                            b.gar.append((chave_bairro(str(row[i_bairro] or "").strip()) if i_bairro is not None else "",
+                                          re.sub(r"\D", "", str(row[i_cep] or "")).zfill(8) if i_cep is not None and row[i_cep] else "",
+                                          mes, val))
                     b.dbg["nao_residencial"] += 1
                     continue
                 fin = str(row[i_fin] or "").strip() if i_fin is not None else ""
@@ -389,7 +399,44 @@ def sao_paulo() -> Base:
                 b.dbg["bairro_desconhecido"] += 1
         novos.append((k, nome, mes, val, area, tipo, ex))
     b.v = novos
+    gar = []
+    for k, cep, mes, val in b.gar:   # o bairro da vaga segue a mesma regra: digitado, se válido; senão, o do CEP
+        if not valido(k) or ocorr[k] < 30:
+            alvo = por8.get(cep) or por5.get(cep[:5])
+            k = alvo.most_common(1)[0][0][0] if alvo else ""
+        gar.append((k, mes, val))
+    b.gar = gar
     return b
+
+
+def agregar_garagem(b: Base, dados: dict) -> dict | None:
+    """Vagas de garagem vendidas em prédios residenciais de São Paulo (ITBI): preço mediano da cidade e por bairro nos
+    últimos 12 meses, e mês a mês. Só bairros com pelo menos 15 vendas de vaga em 12 meses."""
+    if len(b.gar) < 500:
+        return None
+    meses = sorted({m for _, m, _ in b.gar})
+    ult = meses[-1]
+    ini12 = f"{int(ult[:4]) - 1}-{ult[5:]}"
+    def q(vs, p):
+        vs = sorted(vs)
+        return vs[min(len(vs) - 1, int(p * (len(vs) - 1) + 0.5))]
+    v12 = [v for _, m, v in b.gar if m > ini12]
+    por_mes = defaultdict(list)
+    for _, m, v in b.gar:
+        por_mes[m].append(v)
+    por_b = defaultdict(list)
+    for k, m, v in b.gar:
+        if k and m > ini12:
+            por_b[k].append(v)
+    nomes = {k: x.get("nome") for k, x in (dados.get("bairros") or {}).items()}
+    bairros = {k: {"nome": nomes.get(k) or k.title(), "n": len(vs), "med": round(q(vs, .5)), "p25": round(q(vs, .25)), "p75": round(q(vs, .75))}
+               for k, vs in por_b.items() if len(vs) >= 15}
+    anos = defaultdict(list)
+    for _, m, v in b.gar:
+        anos[m[:4]].append(v)
+    return {"ult": ult, "ini": meses[0], "n12": len(v12), "med12": round(q(v12, .5)), "p25": round(q(v12, .25)), "p75": round(q(v12, .75)),
+            "n_total": len(b.gar), "meses": {m: [len(vs), round(q(vs, .5))] for m, vs in sorted(por_mes.items())},
+            "anos": {a: [len(vs), round(q(vs, .5))] for a, vs in sorted(anos.items())}, "bairros": bairros}
 
 
 # ------------------------------------------------------------------ CSV comum
@@ -903,6 +950,10 @@ def main():
         try:
             b = f()
             dados = agregar(b, meta)
+            if b.gar:
+                g = agregar_garagem(b, dados)
+                if g:
+                    dados["garagem"] = g
             (SAIDA / f"{slug}.json").write_text(json.dumps(dados, ensure_ascii=False, separators=(",", ":")),
                                                 encoding="utf-8")
             DBG[slug] = {"contagens": dict(b.dbg),
