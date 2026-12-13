@@ -1577,6 +1577,9 @@ class Site:
             extras.append(f'<li>Vai comprar? No preço mediano ({brl_curto(ci["ticket12"])}), o ITBI à vista fica em cerca de '
                           f'<b>R$ {nf(itbi_calc(ITBI_REGRAS[s], ci["ticket12"]))}</b>. <a href="{u(f"/{s}/itbi/")}">Calcule o seu →</a> · '
                           f'<a href="{u("/financiamento/")}?valor={round(ci["ticket12"])}&amp;cidade={s}">Simule o financiamento →</a></li>')
+        if (c.get("garagem") or {}).get("n12", 0) >= 500:
+            extras.append(f'<li>Vaga de garagem: mediana de <b>{brl_curto(c["garagem"]["med12"])}</b> em {nf(c["garagem"]["n12"])} vendas em 12 meses. '
+                          f'<a href="{u(f"/{s}/vaga-de-garagem/")}">Preço da vaga por bairro →</a></li>')
         extras_html = f'<section class="card"><h2>Outros números {esc(de_(nome))}</h2><ul>{"".join(extras)}</ul></section>' if extras else ""
 
         curva = curva_html(ci, None, nome) if not c.get("agregado") else ""
@@ -2106,6 +2109,88 @@ R$ 245.527,77 (valor de 2026) é isento; em Fortaleza, a compra pelo Minha Casa,
         (SAIDA / "sitemap.xml").write_text(f'<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{sm}</urlset>', encoding="utf-8")
         (SAIDA / ".nojekyll").write_text("", encoding="utf-8")
 
+    def garagem(self):
+        """Quanto custa uma vaga de garagem em São Paulo: vendas de vaga com matrícula própria em prédio residencial, pelo ITBI."""
+        s = "sao-paulo"
+        c = self.cidades.get(s)
+        g = (c or {}).get("garagem")
+        if not g or g.get("n12", 0) < 500:
+            return
+        nome = c["nome"]
+        ult, ini = g["ult"], g["ini"]
+        anos = sorted(g["anos"].items())
+        a0, (n0, m0) = anos[0]
+        # ano corrente pode estar incompleto: compara o 1º ano cheio com os 12 meses mais recentes
+        vz = (g["med12"] / m0 - 1) if m0 else None   # fração (pct() multiplica por 100)
+        bs = sorted(((k, b) for k, b in g["bairros"].items() if b["n"] >= 20), key=lambda kb: -kb[1]["med"])
+        def peso(k, b):
+            ap = (c["bairros"].get(k) or {}).get("ticket12")
+            return pct(b["med"] / ap, 0) if ap else "–"
+        def lin(k, b):
+            nm = esc(nome_bonito(b["nome"]))
+            lk = f'<a href="{u(f"/{s}/{slug(b["nome"])}/")}">{nm}</a>' if k in c["bairros"] else nm
+            return (f'<tr><td>{lk}</td><td class="r num"><b>{brl_curto(b["med"])}</b></td><td class="r num">{brl_curto(b["p25"])} a {brl_curto(b["p75"])}</td>'
+                    f'<td class="r num">{nf(b["n"])}</td><td class="r num">{peso(k, b)}</td></tr>')
+        cab_t = ('<thead><tr><th>Bairro</th><th class="r">Vaga (mediana)</th><th class="r">Metade das vendas entre</th>'
+                 '<th class="r">Vendas</th><th class="r">% do apê típico</th></tr></thead>')
+        tab = f'<div class="tw"><table>{cab_t}<tbody>{"".join(lin(k, b) for k, b in bs[:20])}</tbody></table></div>'
+        if len(bs) > 20:
+            tab += (f'<details class="calc"><summary>Ver os outros {len(bs) - 20} bairros</summary><div class="tw"><table>{cab_t}'
+                    f'<tbody>{"".join(lin(k, b) for k, b in bs[20:])}</tbody></table></div></details>')
+        caro, barato = bs[0][1], bs[-1][1]
+        meses = [m for m in sorted(g["meses"]) if m >= ini]
+        graf = fam_gr({"t": "l", "p": meses, "s": [{"n": "Preço mediano da vaga", "v": [g["meses"][m][1] for m in meses]}], "d": 0, "pre": "R$ ", "u": "R$"},
+                      svg_linha([g["meses"][m][1] for m in meses]), f"Preço mediano das vagas de garagem vendidas em {nome}, mês a mês")
+        por_ano = "".join(f'<tr><td>{a}{" (até " + mes_nome(ult) + ")" if a == ult[:4] else ""}</td><td class="r num">{brl_curto(m)}</td><td class="r num">{nf(n)}</td></tr>'
+                          for a, (n, m) in anos)
+        perguntas = [
+            (f"Quanto custa uma vaga de garagem em {nome}?",
+             f"Nos 12 meses até {mes_nome(ult)}, o preço mediano pago por uma vaga de garagem em prédio residencial foi de {brl_curto(g['med12'])}, "
+             f"em {nf(g['n12'])} vendas registradas no ITBI. Metade das vagas saiu entre {brl_curto(g['p25'])} e {brl_curto(g['p75'])}."),
+            ("Onde a vaga de garagem é mais cara?",
+             f"Entre os bairros com pelo menos 20 vendas de vaga em 12 meses, a mais cara é {nome_bonito(caro['nome'])}, com mediana de {brl_curto(caro['med'])}, "
+             f"e a mais barata é {nome_bonito(barato['nome'])}, com {brl_curto(barato['med'])}."),
+            ("Vaga de garagem paga ITBI?",
+             f"Sim. Quando a vaga tem matrícula própria e é vendida separada, a compra paga ITBI como qualquer imóvel: em {nome}, 3% do valor. "
+             f"Numa vaga de {brl_curto(g['med12'])}, são R$ {nf(g['med12'] * 0.03)}."),
+            ("Toda vaga aparece nesses números?",
+             "Não. Só entram as vagas com matrícula própria, vendidas como unidade autônoma em prédio residencial. A vaga que vem junto com o apartamento, "
+             "na mesma matrícula, não aparece separada no ITBI."),
+        ]
+        faq = ('<section class="card"><h2>Perguntas frequentes</h2>'
+               + "".join(f"<h3>{esc(p_)}</h3><p>{esc(r_)}</p>" for p_, r_ in perguntas) + "</section>")
+        ld = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
+            {"@type": "Question", "name": p_, "acceptedAnswer": {"@type": "Answer", "text": r_}} for p_, r_ in perguntas]}
+        corpo = f"""<section class="hero">
+<span class="kicker">{esc(nome)} · vendas registradas até {mes_nome(ult)}</span>
+<h1>Quanto custa uma vaga de garagem em {esc(nome)}</h1>
+<p class="lead">Nos 12 meses até {mes_nome(ult)}, uma vaga de garagem em prédio residencial foi vendida por <strong>{brl_curto(g['med12'])}</strong> (preço mediano), em {nf(g['n12'])} compras registradas no ITBI da prefeitura. Metade das vagas saiu entre {brl_curto(g['p25'])} e {brl_curto(g['p75'])}.{f" Em {a0}, a mediana era {brl_curto(m0)}: alta de {pct(vz, 0)}." if vz is not None else ""}</p>
+</section>
+<div class="tiles">{tile("Vaga (mediana, 12 meses)", brl_curto(g["med12"]), f"até {mes_nome(ult)}")}{tile("Vagas vendidas em 12 meses", nf(g["n12"]), "compras com ITBI")}{tile("Metade das vendas entre", f"{brl_curto(g['p25'])} e {brl_curto(g['p75'])}", "")}{tile(f"Desde {a0}", pct(vz, 0, sinal=True) if vz is not None else "–", f"mediana de {brl_curto(m0)} em {a0}")}</div>
+<section class="card"><h2>Preço da vaga por bairro</h2>
+<p>Preço mediano das vagas vendidas em cada bairro nos últimos 12 meses (bairros com pelo menos 20 vendas de vaga), do mais caro para o mais barato. A última coluna compara a vaga com o preço mediano dos apartamentos e casas vendidos no mesmo bairro.</p>
+{tab}</section>
+<section class="card"><h2>Preço da vaga mês a mês</h2>{graf}
+<div class="tw"><table><thead><tr><th>Ano</th><th class="r">Vaga (mediana)</th><th class="r">Vendas</th></tr></thead><tbody>{por_ano}</tbody></table></div></section>
+<section class="card" id="metodologia"><h2>De onde vêm esses números</h2><ul>
+<li><b>Fonte:</b> guias de ITBI da Prefeitura de São Paulo (Secretaria da Fazenda), que registram cada compra de imóvel com o valor declarado, o bairro e o tipo de uso do cadastro do IPTU. Vendas de {mes_nome(ini)} a {mes_nome(ult)}: {nf(g['n_total'])} vagas.</li>
+<li><b>O que entra:</b> compra e venda (sem doação, herança ou outras transmissões) da vaga inteira, com o uso "garagem (unidade autônoma) em edifício em condomínio de uso exclusivamente residencial". Vagas em prédios comerciais e de escritórios ficam de fora.</li>
+<li><b>Valores fora da faixa:</b> vagas declaradas abaixo de R$ 5 mil ou acima de R$ 500 mil ficam de fora. Em geral são erro de digitação ou o preço do apartamento inteiro lançado na guia da vaga.</li>
+<li><b>Bairro:</b> o bairro digitado na guia; quando ele vem em branco ou com o nome do prédio, vale o bairro mais comum do mesmo CEP.</li>
+<li><b>Mediana:</b> metade das vagas foi vendida por menos e metade por mais. A mediana não se deixa levar por poucas vendas muito caras ou muito baratas.</li>
+<li><b>O que não aparece:</b> a vaga que vem na mesma matrícula do apartamento não é vendida separada, então não tem guia própria de ITBI.</li>
+</ul></section>
+{faq}
+<section class="card"><h2>Veja também</h2><ul>
+<li><a href="{u(f"/{s}/")}">Preço dos imóveis vendidos em {esc(nome)}, por bairro</a></li>
+<li><a href="{u(f"/{s}/itbi/")}">ITBI {esc(em_(nome))}: calcule o imposto da compra</a></li>
+<li><a href="{u("/cartorio/")}">Custos de cartório: escritura e registro</a></li>
+</ul></section>"""
+        self.pagina(f"/{s}/vaga-de-garagem/", f"Quanto custa uma vaga de garagem em {nome}: {brl_curto(g['med12'])} (preço pago, por bairro)",
+                    f"Preço mediano pago por uma vaga de garagem em {nome}: {brl_curto(g['med12'])} nos 12 meses até {mes_nome(ult)}, em {nf(g['n12'])} vendas registradas no ITBI. "
+                    f"Preço por bairro e mês a mês.",
+                    corpo, f"/{s}/", migalhas=[(f"/{s}/", nome), (None, "Vaga de garagem")], jsonld=[ld])
+
     def gerar(self):
         if SAIDA.exists():
             shutil.rmtree(SAIDA)
@@ -2119,6 +2204,7 @@ R$ 245.527,77 (valor de 2026) é isento; em Fortaleza, a compra pelo Minha Casa,
         for s, c in self.cidades.items():
             self.cidade(s, c)
         self.itbi()
+        self.garagem()
         self.cartorio()
         self.financiamento()
         self.sobre()
