@@ -8,6 +8,7 @@
    "sem_bairro": 138589,
    "nao_residencial": 98514,
    "valor_baixo_ou_vazio": 5084,
+   "garagem_valor_fora": 1113,
    "area_fora": 58,
    "aba_sem_cabecalho_reaproveitado": 2,
    "bairro_pelo_cep": 232552,
@@ -898,5 +899,5 @@
   ],
   "bairros_no_site": 140
  },
- "gerado_em": "2026-12-07T10:47:00Z"
+ "gerado_em": "2026-12-13T21:10:40Z"
 }
