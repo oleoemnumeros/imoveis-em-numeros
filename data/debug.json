@@ -357,7 +357,7 @@
   ]
  },
  "belo-horizonte": {
-  "erro": "RuntimeError('https://ckan.pbh.gov.br/dataset/0e13bf71-5355-47ce-8607-966413b08c0a/resource/1520a5dc-858a-4eca-89bd-54964c273ce7/download/pda_itbi_relatorio_202407_corrigido.csv -> HTTP 500')"
+  "erro": "ReadTimeout(ReadTimeoutError(\"HTTPSConnectionPool(host='ckan.pbh.gov.br', port=443): Read timed out. (read timeout=600)\"))"
  },
  "fortaleza": {
   "contagens": {
@@ -701,120 +701,7 @@
   ]
  },
  "recife": {
-  "contagens": {
-   "com_coordenada": 42168,
-   "ok": 66090,
-   "sem_coordenada": 24174,
-   "valor_baixo_ou_vazio": 176,
-   "outro_tipo": 9583,
-   "area_fora": 76,
-   "m2_extremo_descartado": 1321,
-   "ultimo_mes_incompleto_descartado": "2026-12",
-   "hexagonos": 486,
-   "meses_falhos": [
-    "2025-12"
-   ],
-   "vendas_no_site": 64498,
-   "bairros_no_site": 71,
-   "bairros_total": 88
-  },
-  "valores": {
-   "tipo_imovel": [
-    [
-     "APARTAMENTO",
-     60603
-    ],
-    [
-     "CASA",
-     5739
-    ],
-    [
-     "SALA",
-     5665
-    ],
-    [
-     "LOJA",
-     1882
-    ],
-    [
-     "EDIFICACAO ESPECIAL",
-     551
-    ],
-    [
-     "GALPAO",
-     416
-    ],
-    [
-     "CENTRO COMERCIAL SERVICOS",
-     258
-    ],
-    [
-     "MOCAMBO",
-     244
-    ],
-    [
-     "INSTITUICAO FINANCEIRA",
-     126
-    ],
-    [
-     "HOTEL",
-     119
-    ],
-    [
-     "GARAGEM COMERCIAL",
-     97
-    ],
-    [
-     "GARAGEM RESIDENCIAL",
-     66
-    ],
-    [
-     "INDUSTRIA",
-     53
-    ],
-    [
-     "HOSPITAL",
-     35
-    ],
-    [
-     "INSTITUICAO EDUCACIONAL",
-     25
-    ],
-    [
-     "POSTO DE ABASTECIMENTO",
-     23
-    ],
-    [
-     "TEMPLO RELIGIOSO",
-     10
-    ],
-    [
-     "GALPAO FECHADO",
-     5
-    ],
-    [
-     "LOJA MULTIPLA",
-     4
-    ],
-    [
-     "TERRENO EM COND RESIDENCIAL",
-     4
-    ]
-   ]
-  },
-  "meses": [
-   "2026-09",
-   "2026-10",
-   "2026-11"
-  ],
-  "n_ultimos": [
-   1493,
-   1508,
-   1522,
-   1209,
-   1047,
-   1459
-  ]
+  "erro": "ConnectionError(MaxRetryError('HTTPSConnectionPool(host=\\'dados.recife.pe.gov.br\\', port=443): Max retries exceeded with url: /dataset/ae32808e-ab98-4fe4-bacf-a72b2ac14551/resource/756d9a7e-33aa-4fdd-a541-0f5dc97c7502/download/itbi-2024-imposto-sobre-a-transmissao-de-bens-imoveis.csv (Caused by NewConnectionError(\"HTTPSConnection(host=\\'dados.recife.pe.gov.br\\', port=443): Failed to establish a new connection: [Errno 111] Connection refused\"))'))"
  },
  "rio": {
   "registros": 38300,
@@ -899,5 +786,5 @@
   ],
   "bairros_no_site": 140
  },
- "gerado_em": "2026-12-13T21:10:40Z"
+ "gerado_em": "2026-12-14T11:58:09Z"
 }
