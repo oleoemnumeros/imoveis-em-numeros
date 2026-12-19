@@ -2107,6 +2107,8 @@ R$ 245.527,77 (valor de 2026) é isento; em Fortaleza, a compra pelo Minha Casa,
         else:
             (SAIDA / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {URL}/sitemap.xml\n", encoding="utf-8")
             (SAIDA / "CNAME").write_text(DOMINIO + "\n", encoding="utf-8")
+            # Google AdSense: autoriza a conta de anúncios (a conta ainda não foi submetida ao AdSense)
+            (SAIDA / "ads.txt").write_text("google.com, pub-6821901461220676, DIRECT, f08c47fec0942fa0\n", encoding="utf-8")
         hoje = self.gerado.strftime("%Y-%m-%d")
         sm = "".join(f"<url><loc>{URL}{p}</loc><lastmod>{hoje}</lastmod></url>" for p in self.paginas)
         (SAIDA / "sitemap.xml").write_text(f'<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{sm}</urlset>', encoding="utf-8")
