@@ -1301,7 +1301,7 @@ def familia_html() -> str:
         itens.append(f'<li>{miolo} <em>você está aqui</em></li>' if nome == ATUAL else f'<li><a href="{url}">{miolo}</a></li>')
     return ('<div class="familia"><p><b>Família em Números</b> · portais independentes que organizam dados públicos do Brasil · '
             '<a href="https://x.com/familianumeros" rel="noopener" target="_blank">Siga no X</a> · '
-            '<a href="https://www.instagram.com/familiaemnumeros/" rel="noopener" target="_blank">Siga no Instagram</a> · '
+            'Instagram: <a href="https://www.instagram.com/familiaemnumeros/" rel="noopener" target="_blank"><b>@familiaemnumeros</b></a> · '
             '<a href="https://www.linkedin.com/company/familiaemnumeros/" rel="noopener" target="_blank">Siga no LinkedIn</a> · <a href="https://apoia.se/familiaemnumeros" rel="noopener" target="_blank" data-goatcounter-click="apoio/rodape-imoveis"><b>Apoie a Família em Números</b></a></p>'
             f'<ul>{"".join(itens)}</ul></div>')
 
@@ -2107,6 +2107,8 @@ R$ 245.527,77 (valor de 2026) é isento; em Fortaleza, a compra pelo Minha Casa,
         else:
             (SAIDA / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {URL}/sitemap.xml\n", encoding="utf-8")
             (SAIDA / "CNAME").write_text(DOMINIO + "\n", encoding="utf-8")
+            # Google AdSense: autoriza a conta de anúncios (a conta ainda não foi submetida ao AdSense)
+            (SAIDA / "ads.txt").write_text("google.com, pub-6821901461220676, DIRECT, f08c47fec0942fa0\n", encoding="utf-8")
         hoje = self.gerado.strftime("%Y-%m-%d")
         sm = "".join(f"<url><loc>{URL}{p}</loc><lastmod>{hoje}</lastmod></url>" for p in self.paginas)
         (SAIDA / "sitemap.xml").write_text(f'<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{sm}</urlset>', encoding="utf-8")
